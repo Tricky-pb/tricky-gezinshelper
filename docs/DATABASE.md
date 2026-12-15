@@ -59,7 +59,7 @@ create policy "gezin wist"      on public.taken for delete using (public.is_gezi
 | `glutenvrij` | boolean, default false | Alleen gerechten die glutenvrij zijn of een alternatief hebben |
 | `created_at` | timestamptz | |
 
-RLS: lezen en wijzigen als `is_gezinslid(id)`; wijzigen van de code alleen door een beheerder. Een nieuw gezin maak je via `gezin_maken`, niet met een gewone insert.
+RLS: lezen en wijzigen als `is_gezinslid(id)`. Rechtstreeks wijzigen kan alleen voor `naam`, `menu_aantallen` en `glutenvrij`; de code vernieuwt de beheerder met `gezin_code_vernieuwen`. Een nieuw gezin maak je via `gezin_maken`, niet met een gewone insert.
 
 ### `gezinsleden`
 
@@ -75,11 +75,19 @@ RLS: lezen en wijzigen als `is_gezinslid(id)`; wijzigen van de code alleen door 
 | `volgorde` | smallint | Volgorde in de lijsten |
 | `created_at` | timestamptz | |
 
+RLS: iedereen in het gezin leest de leden. De beheerder voegt leden toe, wijzigt en wist ze (niet zichzelf). Een lid wijzigt zijn eigen rij. Rechtstreeks aanpassen kan alleen voor `naam`, `kleur`, `rol`, `sport_doel` en `volgorde`; `user_id` en `gezin_id` veranderen alleen via de functies. Een trigger (`gezinsleden_rol_bewaken`) laat alleen de beheerder de rol veranderen en zorgt dat er altijd een beheerder met een account overblijft.
+
 ### Functies
 
-- `gezin_maken(naam text, leden jsonb) returns uuid` – security definer. Maakt het gezin, een uitnodigingscode, de gezinsleden, koppelt de aanroeper als beheerder, en zet de standaard taaksjablonen, sporten, streak en beloningen klaar.
-- `gezin_joinen(code text, gezinslid_id uuid default null) returns uuid` – security definer. Zoekt het gezin bij de code, koppelt `auth.uid()` aan het gekozen gezinslid zonder login (of maakt een nieuw lid). Faalt als de gebruiker al in een gezin zit.
-- `gezin_info(code text)` – security definer, voor de join-pagina: geeft alleen de gezinsnaam en de namen van de leden zonder login terug.
+Migratie: `supabase/migrations/20261215163031_gezinnen.sql` (stap 1.4).
+
+- `is_gezinslid(g uuid)` en `is_beheerder(g uuid)` – security definer, voor de RLS-regels.
+- `gezin_maken(naam text, leden jsonb) returns uuid` – security definer. Maakt het gezin, een uitnodigingscode, de gezinsleden, koppelt de aanroeper als beheerder, en zet de standaard taaksjablonen, sporten, streak en beloningen klaar (dat laatste komt erbij in stap 4.1 en 5.1; nu een TODO in de functie). `leden` is een lijst zoals `[{"naam":"Patriek","kleur":0,"sport_doel":3,"ik":true},{"naam":"Lotte","kleur":1}]`; het lid met `"ik": true` is de aanroeper (zonder `ik` het eerste lid). Hoogstens 12 leden. Faalt als de gebruiker al in een gezin zit.
+- `gezin_joinen(code text, gezinslid_id uuid default null) returns uuid` – security definer. Zoekt het gezin bij de code, koppelt `auth.uid()` aan het gekozen gezinslid zonder login (of maakt een nieuw lid). Faalt als de gebruiker al in een gezin zit. Een nieuw lid krijgt als naam `naam` uit de gebruikersgegevens of het deel van het e-mailadres voor de `@`; hij past dat daarna zelf aan. De code is niet hoofdlettergevoelig.
+- `gezin_info(code text) returns jsonb` – security definer, voor de join-pagina (na het inloggen): `{"naam": "Gezin Bleys", "leden": [{"id": "…", "naam": "Lotte", "kleur": 1}]}` met alleen de leden zonder login, of `null` bij een onbekende code.
+- `gezin_code_vernieuwen(gezin uuid) returns text` – security definer, alleen voor de beheerder: maakt een nieuwe uitnodigingscode (de oude link werkt dan niet meer).
+- Uitnodigingscodes zijn 10 tekens uit `A–Z` en `2–9` zonder `I` en `O`, gemaakt met `gen_random_bytes`.
+- Alle functies zijn alleen voor ingelogde gebruikers (`authenticated`), niet voor `anon`.
 
 ---
 
