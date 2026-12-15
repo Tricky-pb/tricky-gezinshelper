@@ -17,7 +17,7 @@ Antwoord en schrijf in het Nederlands.
 - `src/lib/supabase` – Supabase-client (browser, server, proxy) en `database.types.ts`
 - `src/lib/menu` – het weekmenu-algoritme (pure functies, met tests)
 - `src/components` – gedeelde onderdelen (Button, Card, Tile, Avatar, Sheet, NavBar)
-- `supabase/` – `config.toml`, migraties en `seed.sql` (standaardgerechten)
+- `supabase/` – `config.jsonc`, migraties en `seed.sql` (standaardgerechten)
 - `public/gerechten/` – foto's van de standaardgerechten (`<id>.jpg`)
 - `docs/` – plan, database, app-specificatie, instructies voor het Claude-project
 - `design/` – de HTML-mockup uit het artifact "Tricky Gezinshelper" (bron voor schermen en huisstijl)

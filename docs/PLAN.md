@@ -125,13 +125,13 @@ Doel: een lege maar werkende app met database, login en gezin, online op Vercel.
 
 **Database**
 
-- [ ] **1.3** Supabase-project "tricky-gezinshelper" maken in de EU (Ierland, eu-west-1). Lokaal `supabase init` en `supabase link`.
+- [x] **1.3** Supabase-project "tricky-gezinshelper" maken in de EU (Ierland, eu-west-1), ref `jfoveaywpvxcyoanjlzp`. Lokaal `supabase init` en `supabase link` (de CLI maakt `supabase/config.jsonc`).
 - [ ] **1.4** Eerste migratie: `gezinnen` en `gezinsleden`, de functie `is_gezinslid()`, RLS, en de functies `gezin_maken` en `gezin_joinen` (zie `docs/DATABASE.md`).
 - [ ] **1.5** `src/lib/supabase`: client voor browser, server en proxy, plus gegenereerde types. Script `pnpm gen-types`.
 
 **Login en gezin**
 
-- [ ] **1.6** Supabase Auth met magic link. Redirect-URL's: `http://localhost:3010` en later het Vercel-adres. Instellingen in `supabase/config.toml`.
+- [ ] **1.6** Supabase Auth met magic link. Redirect-URL's: `http://localhost:3010` en later het Vercel-adres. Instellingen in `supabase/config.jsonc`.
 - [ ] **1.7** Inlogpagina, en na de eerste login een korte onboarding: gezin maken (naam, gezinsleden met naam en kleur) of een uitnodigingslink openen.
 - [ ] **1.8** Uitnodigen: knop "Nodig uit via WhatsApp" met een link `/join/<code>`. Wie de link opent en inlogt, kiest welk gezinslid hij is.
 
