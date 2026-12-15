@@ -1,0 +1,128 @@
+# Tricky Gezinshelper – specificatie
+
+Weekmenu, gerechtenboek, winkellijst, taken, agenda en sport voor het hele gezin.
+Bron: de werkende demo `design/gezinshelper.html` (artifact "Tricky Gezinshelper", 8/12/2026). Waar dit bestand iets niet zegt, volg de demo.
+Marketing en toon: het marketingplan "Tricky Gezinshelper marketingplan" in het Claude-project. Hoofdslogan: "Eten, plannen, samen. Zonder gedoe."
+
+## Schermen
+
+Zwevende onderbalk met vijf knoppen: **Vandaag**, **Menu**, **Taken**, **Agenda**, **Sport**. De actieve knop is breder en toont zijn naam. Gerechten, Winkellijst en Instellingen open je vanuit Menu en de kop.
+
+| Scherm | Route | Inhoud |
+| --- | --- | --- |
+| Vandaag | `/vandaag` | Woordmerk, datum, groot kaartje met het gerecht van vandaag (foto rechts, knop Recept), taken van vandaag, agenda van vandaag, sportringen |
+| Weekmenu | `/menu` | 7 tegels in twee kolommen vanaf vandaag; vandaag groot met badge "Vandaag" en bereidingstijd. Onderaan: Winkellijst (aantal gerechten) en Nieuw voorstel; daaronder "Alle gerechten" |
+| Recept | `/gerechten/[id]` | Foto in een cirkel, chips, ingrediënten afvinken (doorstrepen), genummerde stappen, glutenvrije aanpassing, frequentie, favoriet |
+| Gerechten | `/gerechten` | Zoekveld, chips per soort en "♥ Favorieten (n)", tegels met foto, tijd, glutenvrij of glutenvrij*; plus-knop (toevoegen) en camera-knop (importeren) |
+| Winkellijst | `/winkellijst` | Items per afdeling, afvinken, eigen item toevoegen, WhatsApp-knop |
+| Taken | `/taken` | Filter per gezinslid (avatars), taken per dag, afvinken, sjablonen, plusknop |
+| Agenda | `/agenda` | Weekbalk met 7 dagen en stippen (oranje = open, groen = klaar), activiteiten per dag met uur en avatars, link naar Google Agenda |
+| Sport | `/sport` | Ring per gezinslid (gedaan/doel), sporten afvinken, vlammetjes van de streak, beloning en voortgang |
+| Instellingen | `/instellingen` | Gezin en leden (naam, kleur, sportdoel), uitnodigen, menu-aantallen en voorkeuzes, glutenvrij, thema (licht, donker, systeem), uitloggen |
+
+## Gerechten
+
+- Soorten: `vis` (Vis 🐟), `veg` (Vegetarisch 🥗), `kip` (Kip 🍗), `vlees` (Vlees 🥩), `friet` (Vrijdag 🍟).
+- 45 standaardgerechten uit de demo, de meeste met een recept van Colruyt en een foto. Ingrediënten en stappen staan in de demo in één lijst `R[id]` gescheiden door `|`; de eerste `NI[id]` elementen zijn ingrediënten, de rest stappen. Bereidingstijd in `TM`, glutenvrije alternatieven in `ALT`.
+- Glutenvrij: een gerecht is `glutenvrij` of heeft een `glutenvrij_alternatief` ("glutenvrij te maken", in tegels `glutenvrij*`). Staat glutenvrij aan voor het gezin, dan komen alleen die gerechten in aanmerking en toont het menu de aanpassing.
+- Zoeken: op naam of op ingrediënt; bij een treffer op ingrediënt toont de tegel "bevat: <ingrediënt>".
+- Frequentie per gerecht: `2w` Elke 2 weken (gewicht 6), `m` Maandelijks (gewicht 3, standaard), `s` Sporadisch (gewicht 1).
+
+## Weekmenu-algoritme (`src/lib/menu`)
+
+Overgenomen uit `gen()` en `pick()` in de demo. Dag 0 = maandag, dag 4 = vrijdag.
+
+1. **Vastgezette dagen blijven.** Elke dag met `vast = true` en een gerecht houdt dat gerecht. Hun gerechten tellen als "gebruikt", en hun soort telt af van het aantal per soort (behalve friet).
+2. **Soorten verdelen.** Uit `menu_aantallen` (standaard vis 2, veg 2, kip 1, vlees 1) maak je een lijst soorten voor de vrije dagen ma, di, wo, do, za, zo. Te veel soorten: willekeurig inkorten. Te weinig: aanvullen met een willekeurige soort uit de oorspronkelijke lijst (of `veg`).
+3. **Niet twee keer dezelfde soort na elkaar.** Schud de lijst tot 60 keer tot er geen twee dezelfde soorten naast elkaar staan; lukt het niet, neem de eerste schudding.
+4. **Gerecht kiezen per soort.** Kandidaten: gerechten van die soort, nog niet gebruikt deze week, en bij glutenvrij alleen `glutenvrij` of met alternatief. Kies gewogen naar frequentie (6, 3, 1). Geen kandidaat: de dag blijft leeg ("Geen gerecht").
+5. **Vrijdag is frietdag.** Is vrijdag niet vastgezet, kies dan een `friet`-gerecht (gewogen, zonder rekening te houden met de rest van de week).
+6. Bij elk gekozen gerecht: `glutenvrij_aangepast = glutenvrij aan en gerecht niet glutenvrij en wel een alternatief`.
+7. Een menu is 7 dagen geldig. Is het ouder, maak dan automatisch een nieuw voorstel bij het openen.
+
+Voorkeuzes voor de aantallen: Standaard (vis 2, veg 2, kip 1, vlees 1), Meer vis (3, 1, 1, 1), Meer vegetarisch (1, 3, 1, 1), Meer kip (1, 2, 2, 1).
+
+Handelingen per dag: **Wissel** (ander gerecht van dezelfde soort), **Kies** (zelf een gerecht kiezen uit de lijst), **Recept**, **punaise** (vast of los), **verslepen** (twee dagen wisselen; met het toetsenbord via de pijltjes), **op winkellijst** aan of uit.
+De knop Nieuw voorstel toont "vervangt alle 7" of "5 nieuwe, 2 blijven staan".
+
+Tests: vastgezette dagen blijven, vrijdag is friet, geen twee dezelfde soorten na elkaar als het kan, geen gerecht twee keer in een week, glutenvrij-filter, gewichten (statistisch over 1000 trekkingen).
+
+## Winkellijst
+
+- Ingrediënten van alle gerechten in het menu met `op_winkellijst = true`, plus eigen items.
+- Afdeling bepalen met trefwoorden (uit `WAG` in de demo, hoofdletterongevoelig):
+  - 🥦 **Groenten en fruit**: witloof, champignon, mango, bessen, sjalot, prei, ui, tomaat, paprika, wortel, courgette, aubergine, sla, salade, spinazie, broccoli, bloemkool, asperge, komkommer, aardappel, look, citroen, appel, peterselie, bieslook, basilicum, munt, selder, pompoen, mais, erwt, boon, avocado, banaan, fruit, gember, spruit, koolrabi, rucola, lente-ui
+  - 🥩 **Vlees en vis**: kip, gehakt, vlees, worst, spek, ham, zalm, kabeljauw, vis, garnaal, tonijn, balletjes, steak, filet, burger, bacon, scampi
+  - 🥛 **Zuivel en eieren**: melk, room, boter, kaas, yoghurt, ei, eieren, eitjes, mozzarella, parmezaan, feta, mascarpone, crème, slagroom
+  - 🥫 **Droog, sauzen en overig**: al de rest
+- De eerste afdeling die past wint. Afgevinkt = in huis, en gaat niet mee in het WhatsApp-bericht.
+
+## WhatsApp-teksten
+
+Elk bericht begint met dezelfde kop en scheidingslijn:
+
+```
+❤️ *TRICKY GEZINSHELPER* ❤️
+_<titel> · <datums>_
+━━━━━━━━━━━━━━━━
+```
+
+Lijnen in een lijst beginnen met `> `. Datums in het Nederlands (België), bv. "15 – 21 december".
+
+Winkellijst:
+
+```
+❤️ *TRICKY GEZINSHELPER* ❤️
+_🛒 Winkellijst · 15 – 21 december_
+━━━━━━━━━━━━━━━━
+
+🥦 *Groenten en fruit*
+> 2 stronken prei
+> 4 tomaten
+
+🥩 *Vlees en vis*
+> 4 zalmfilets
+
+💜 _Fijne boodschappen!_ 💜
+```
+
+Is alles in huis: `_Alles is al in huis._`. Het weekmenu, de taken en de agenda volgen hetzelfde patroon, met per dag "Maandag 15" en de emoji van de soort (🐟 🥦 🍗 🥩 🍟). Delen gaat via `https://wa.me/?text=<tekst>`.
+
+## Taken en agenda
+
+- Elk gezinslid heeft een kleur; taken en activiteiten tonen de avatars (initialen) van wie het doet. Klaar = volle kleur, open = lichte kleur.
+- Standaard taaksjablonen: Hout naar binnen halen, Hout klieven, Gras maaien, Afspraak maken elektricien, Bladeren opruimen, Vuilnis buiten zetten, Ramen wassen, Auto naar garage.
+- Herhalende taken staan elke maandag weer open.
+- Google Agenda-link: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=<titel>&details=<namen>&dates=<begin>/<eind>` (met uur: `YYYYMMDDTHHMM00`, zonder uur: de hele dag).
+
+## Sport en streak
+
+- Elk gezinslid heeft een weekdoel (aantal keer sporten). In de demo: Patriek 0, Ineke 0, Laurie 3, Leni 3. Een doel 0 telt niet mee.
+- Een week is **gehaald** als elk gezinslid met een doel minstens zijn doel haalde. Heeft niemand een doel, dan telt de week niet.
+- Bij het afsluiten van een week (maandag, of later bij het openen van de app):
+  - gehaald: `goed + 1`, anders `gemist + 1`; de week komt in `reeks`
+  - `gemist > max_gemist` (standaard 2): streak gebroken, `goed`, `gemist` en `reeks` terug op 0, bericht "De streak is gebroken. Jullie beginnen opnieuw."
+  - `goed >= weken van de beloning`: beloning gewonnen, `beste` bijwerken
+  - Weken waarin de app niet geopend werd, tellen als gemist (hoogstens 8).
+- Beloningen: 🍣 Sushi-avond (5 weken), 🎳 Bowling (5), 🎬 Film-avond (4), 🏰 Maand Disney+ (6), 📺 Maand Netflix (6). Het gezin kan ze aanpassen.
+
+## Huisstijl
+
+Uit de demo en de mockups "Donkere modus en naam" en "Logo-ideeën".
+
+| Token | Licht | Donker |
+| --- | --- | --- |
+| `bg` | `#FFF4E4` | `#111722` |
+| `card` | `#FFFCF7` | `#1A2230` |
+| `ink` | `#3A2410` | `#E9EFFA` |
+| `muted` | `#7A6250` | `#98A8C2` |
+| `line` | `#EBD9BF` | `#2F3B50` |
+| `accent` | `#C9401A` | `#FF7A59` |
+| `on-accent` | `#FFFFFF` | `#1A1008` |
+
+- Soortkleuren (licht, achtergrond/tekst): vis `#DCE9F2`/`#1F4E6B`, veg `#DDEBDD`/`#256036`, kip `#F6E6C8`/`#7A4E0C`, vlees `#F2D9D2`/`#8A2F1D`, friet `#F6E9B8`/`#6B5410`. Donkere varianten staan in de demo.
+- Gezinskleuren (licht, fel, tekst): 0 blauw `#D6E4FA`/`#4A90E2`/`#1B4A8A`, 1 roze `#F8DCEB`/`#E5509A`/`#8A2260`, 2 oranje `#FBE3CC`/`#F28C28`/`#8A4A0E`, 3 turquoise `#D3EEE9`/`#1FA894`/`#14665A`.
+- Letters: Nunito Sans voor alles; het woordmerk "TRICKY" (klein, ruim gespatieerd) boven "GEZINSHELPER" (accentkleur) in Chakra Petch 600/700.
+- Logo: een hart in vier kwadranten in de vier gezinskleuren, met een kruis in de achtergrondkleur.
+- Tegels met afgeronde hoeken (20–26 px), foto van het gerecht als bord in een cirkel rechtsboven, WhatsApp-knop groen `#25D366`.
+- Mobiel eerst: max-breedte 520 px, raakvlakken minstens 44 px, `prefers-reduced-motion` respecteren, alle knoppen met een `aria-label`.
