@@ -126,8 +126,8 @@ Doel: een lege maar werkende app met database, login en gezin, online op Vercel.
 **Database**
 
 - [x] **1.3** Supabase-project "tricky-gezinshelper" maken in de EU (Ierland, eu-west-1), ref `jfoveaywpvxcyoanjlzp`. Lokaal `supabase init` en `supabase link` (de CLI maakt `supabase/config.jsonc`).
-- [ ] **1.4** Eerste migratie: `gezinnen` en `gezinsleden`, de functie `is_gezinslid()`, RLS, en de functies `gezin_maken` en `gezin_joinen` (zie `docs/DATABASE.md`).
-- [ ] **1.5** `src/lib/supabase`: client voor browser, server en proxy, plus gegenereerde types. Script `pnpm gen-types`.
+- [x] **1.4** Eerste migratie (`20261215163031_gezinnen.sql`): `gezinnen` en `gezinsleden`, de functie `is_gezinslid()`, RLS, en de functies `gezin_maken`, `gezin_joinen`, `gezin_info` en `gezin_code_vernieuwen` (zie `docs/DATABASE.md`). Getest met PGlite (geen Docker) en online gezet.
+- [x] **1.5** `src/lib/supabase`: client voor browser, server en proxy, plus gegenereerde types. Script `pnpm gen-types`.
 
 **Login en gezin**
 

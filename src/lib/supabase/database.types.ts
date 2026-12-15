@@ -1,35 +1,267 @@
-// VOORLOPIG met de hand geschreven; wordt vervangen door `pnpm gen-types`
-// zodra de migratie online staat.
-export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "17.1"
+  }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
   public: {
     Tables: {
       gezinnen: {
-        Row: { created_at: string; glutenvrij: boolean; id: string; menu_aantallen: Json; naam: string; uitnodigingscode: string };
-        Insert: { created_at?: string; glutenvrij?: boolean; id?: string; menu_aantallen?: Json; naam: string; uitnodigingscode: string };
-        Update: { created_at?: string; glutenvrij?: boolean; id?: string; menu_aantallen?: Json; naam?: string; uitnodigingscode?: string };
-        Relationships: [];
-      };
+        Row: {
+          created_at: string
+          glutenvrij: boolean
+          id: string
+          menu_aantallen: NonNullable<Json>
+          naam: string
+          uitnodigingscode: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          glutenvrij?: boolean
+          id?: string
+          menu_aantallen?: NonNullable<Json>
+          naam: string
+          uitnodigingscode: string
+        }
+        Update: {
+          created_at?: string
+          glutenvrij?: boolean
+          id?: string
+          menu_aantallen?: NonNullable<Json>
+          naam?: string
+          uitnodigingscode?: string
+        }
+        Relationships: []
+      }
       gezinsleden: {
-        Row: { created_at: string; gezin_id: string; id: string; kleur: number; naam: string; rol: string; sport_doel: number; user_id: string | null; volgorde: number };
-        Insert: { created_at?: string; gezin_id: string; id?: string; kleur?: number; naam: string; rol?: string; sport_doel?: number; user_id?: string | null; volgorde?: number };
-        Update: { created_at?: string; gezin_id?: string; id?: string; kleur?: number; naam?: string; rol?: string; sport_doel?: number; user_id?: string | null; volgorde?: number };
+        Row: {
+          created_at: string
+          gezin_id: string
+          id: string
+          kleur: number
+          naam: string
+          rol: string
+          sport_doel: number
+          user_id: string | null
+          volgorde: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          gezin_id: string
+          id?: string
+          kleur?: number
+          naam: string
+          rol?: string
+          sport_doel?: number
+          user_id?: string | null
+          volgorde?: number
+        }
+        Update: {
+          created_at?: string
+          gezin_id?: string
+          id?: string
+          kleur?: number
+          naam?: string
+          rol?: string
+          sport_doel?: number
+          user_id?: string | null
+          volgorde?: number
+        }
         Relationships: [
-          { foreignKeyName: "gezinsleden_gezin_id_fkey"; columns: ["gezin_id"]; isOneToOne: false; referencedRelation: "gezinnen"; referencedColumns: ["id"] },
-        ];
-      };
-    };
-    Views: { [_ in never]: never };
+          {
+            foreignKeyName: "gezinsleden_gezin_id_fkey"
+            columns: ["gezin_id"]
+            isOneToOne: false
+            referencedRelation: "gezinnen"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
     Functions: {
-      gezin_code_vernieuwen: { Args: { gezin: string }; Returns: string };
-      gezin_info: { Args: { code: string }; Returns: Json };
-      gezin_joinen: { Args: { code: string; gezinslid_id?: string }; Returns: string };
-      gezin_maken: { Args: { leden: Json; naam: string }; Returns: string };
-      is_beheerder: { Args: { g: string }; Returns: boolean };
-      is_gezinslid: { Args: { g: string }; Returns: boolean };
-    };
-    Enums: { [_ in never]: never };
-    CompositeTypes: { [_ in never]: never };
-  };
-};
+      gezin_code_vernieuwen: { Args: { gezin: string }; Returns: string }
+      gezin_info: { Args: { code: string }; Returns: Json }
+      gezin_joinen: {
+        Args: { code: string; gezinslid_id?: string }
+        Returns: string
+      }
+      gezin_maken: { Args: { leden: Json; naam: string }; Returns: string }
+      is_beheerder: { Args: { g: string }; Returns: boolean }
+      is_gezinslid: { Args: { g: string }; Returns: boolean }
+      nieuwe_uitnodigingscode: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
+  public: {
+    Enums: {},
+  },
+} as const

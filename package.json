@@ -10,7 +10,7 @@
     "check-types": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "gen-types": "supabase gen types typescript --linked > src/lib/supabase/database.types.ts"
+    "gen-types": "supabase gen types typescript --remote > src/lib/supabase/database.types.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
