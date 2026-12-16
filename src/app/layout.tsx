@@ -12,6 +12,8 @@ const chakraPetch = Chakra_Petch({
 export const metadata: Metadata = {
   title: "Tricky Gezinshelper",
   description: "Eten, plannen, samen. Zonder gedoe.",
+  applicationName: "Gezinshelper",
+  appleWebApp: { capable: true, title: "Gezinshelper", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

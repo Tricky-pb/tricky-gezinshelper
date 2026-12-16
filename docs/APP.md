@@ -139,6 +139,6 @@ Uit de demo en de mockups "Donkere modus en naam" en "Logo-ideeën".
 - Soortkleuren (licht, achtergrond/tekst): vis `#DCE9F2`/`#1F4E6B`, veg `#DDEBDD`/`#256036`, kip `#F6E6C8`/`#7A4E0C`, vlees `#F2D9D2`/`#8A2F1D`, friet `#F6E9B8`/`#6B5410`. Donkere varianten staan in de demo.
 - Gezinskleuren (licht, fel, tekst): 0 blauw `#D6E4FA`/`#4A90E2`/`#1B4A8A`, 1 roze `#F8DCEB`/`#E5509A`/`#8A2260`, 2 oranje `#FBE3CC`/`#F28C28`/`#8A4A0E`, 3 turquoise `#D3EEE9`/`#1FA894`/`#14665A`.
 - Letters: Nunito Sans voor alles; het woordmerk "TRICKY" (klein, ruim gespatieerd) boven "GEZINSHELPER" (accentkleur) in Chakra Petch 600/700.
-- Logo: een hart in vier kwadranten in de vier gezinskleuren, met een kruis in de achtergrondkleur.
+- Logo: een hart in vier kwadranten in de vier gezinskleuren, met een kruis in de achtergrondkleur. Component `src/components/Logo.tsx`; favicon `src/app/icon.svg`; app-icoon op de gsm `src/app/apple-icon.png` (iPhone, 180 px) en `public/icons/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (Android), op een crème achtergrond `#FFF4E4`. Manifest `src/app/manifest.ts`: naam "Tricky Gezinshelper", op het startscherm "Gezinshelper".
 - Tegels met afgeronde hoeken (20–26 px), foto van het gerecht als bord in een cirkel rechtsboven, WhatsApp-knop groen `#25D366`.
 - Mobiel eerst: max-breedte 520 px, raakvlakken minstens 44 px, `prefers-reduced-motion` respecteren, alle knoppen met een `aria-label`.
