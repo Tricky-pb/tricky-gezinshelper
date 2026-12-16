@@ -186,12 +186,17 @@
     "enabled": true,
     // The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
     // in emails.
-    "site_url": "http://localhost:3010",
+    "site_url": "https://tricky-gezinshelper.vercel.app",
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-    // Stap 1.6: de app lokaal. Het Vercel-adres komt erbij in stap 1.10.
-    "additional_redirect_urls": ["http://localhost:3010/**", "http://127.0.0.1:3010/**"],
+    // Stap 1.6 en 1.10: de app lokaal, online op Vercel, en de previews per branch.
+    "additional_redirect_urls": [
+      "http://localhost:3010/**",
+      "http://127.0.0.1:3010/**",
+      "https://tricky-gezinshelper.vercel.app/**",
+      "https://tricky-gezinshelper-*-tricky10.vercel.app/**"
+    ],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
     // JWT issuer URL. If not set, defaults to auth.external_url.

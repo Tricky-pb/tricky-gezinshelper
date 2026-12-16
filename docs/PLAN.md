@@ -141,7 +141,7 @@ Doel: een lege maar werkende app met database, login en gezin, online op Vercel.
 
 **Online zetten**
 
-- [ ] **1.10** Vercel-project op de repo met de Supabase-sleutels als environment variables. Vercel-adres toevoegen bij de redirect-URL's.
+- [ ] **1.10** Vercel-project op de repo met de Supabase-sleutels als environment variables. Vercel-adres toevoegen bij de redirect-URL's. *Gedaan op 16/12/2026 (voor 1.8, om op de gsm te testen): project `tricky-gezinshelper` in team `tricky10`, `NEXT_PUBLIC_SUPABASE_URL` en `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` voor Production, Preview en Development, `vercel.json` met framework Next.js, online op https://tricky-gezinshelper.vercel.app (met `vercel deploy --prod`). Redirect-URL's in Supabase bijgewerkt. Nog te doen: de GitHub-repo koppelen (de Vercel-app op GitHub toegang geven tot de repo), zodat elke push naar `main` automatisch online gaat.*
 
 **Klaar als:** je op je gsm inlogt, een gezin maakt, een tweede persoon uitnodigt, en jullie allebei de gezinsnaam en de vier gezinsleden zien.
 

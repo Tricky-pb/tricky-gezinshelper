@@ -34,7 +34,7 @@ Geen wachtwoord. Je typt je e-mailadres en krijgt een mail met een link.
 - Wie niet ingelogd is, stuurt de proxy (`src/proxy.ts`) naar `/login?next=<pad>`.
 - Hoogstens één mail per minuut per adres. Met de ingebouwde mailserver van Supabase kunnen er maar een paar mails per uur; voor de lancering (fase 7) komt er een eigen SMTP-dienst.
 - Mailteksten (klaar voor eigen SMTP, nog niet actief): `supabase/templates/magic_link.html` (bestaand account) en `confirmation.html` (eerste keer). Onderwerpen: "Je inloglink voor de Gezinshelper" en "Welkom bij de Gezinshelper". Het blok `template` in `config.jsonc` staat in commentaar tot `smtp` ingesteld is.
-- Instellingen in `supabase/config.jsonc` (`auth`): `site_url` `http://localhost:3010`, redirect-URL's `http://localhost:3010/**` en `http://127.0.0.1:3010/**`; het Vercel-adres komt erbij in stap 1.10. Online gezet op 16/12/2026 met `supabase config push`.
+- Instellingen in `supabase/config.jsonc` (`auth`): `site_url` `https://tricky-gezinshelper.vercel.app`, redirect-URL's `http://localhost:3010/**`, `http://127.0.0.1:3010/**`, `https://tricky-gezinshelper.vercel.app/**` en de previews `https://tricky-gezinshelper-*-tricky10.vercel.app/**`. Online gezet op 16/12/2026 met `supabase config push`.
 
 ## Gerechten
 
