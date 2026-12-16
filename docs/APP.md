@@ -20,6 +20,19 @@ Zwevende onderbalk met vijf knoppen: **Vandaag**, **Menu**, **Taken**, **Agenda*
 | Sport | `/sport` | Ring per gezinslid (gedaan/doel), sporten afvinken, vlammetjes van de streak, beloning en voortgang |
 | Instellingen | `/instellingen` | Gezin en leden (naam, kleur, sportdoel), uitnodigen, menu-aantallen en voorkeuzes, glutenvrij, thema (licht, donker, systeem), uitloggen |
 
+## Inloggen (magic link)
+
+Geen wachtwoord. Je typt je e-mailadres en krijgt een mail met een knop **en** een code van 8 cijfers.
+
+- **Knop in de mail:** gaat naar `/auth/confirm?next=…&token_hash=…&type=email`. De route logt je in met `verifyOtp` en stuurt je naar `next` (bv. `/join/<code>`). Dit werkt ook als je de mail opent in een andere browser of app dan waar je de mail vroeg.
+- **Code:** typ je in de app zelf (handig als de app op het startscherm staat). Server-actie `verifyCode` in `src/lib/supabase/auth.ts`.
+- Een mislukte link stuurt naar `/login?fout=link`.
+- `next` is altijd een pad binnen de app (`veiligNext`), nooit een ander domein.
+- Wie niet ingelogd is, stuurt de proxy (`src/proxy.ts`) naar `/login?next=<pad>`.
+- Hoogstens één mail per minuut per adres. Met de ingebouwde mailserver van Supabase kunnen er maar een paar mails per uur; voor de lancering (fase 7) komt er een eigen SMTP-dienst.
+- Mailteksten: `supabase/templates/magic_link.html` (bestaand account) en `confirmation.html` (eerste keer). Onderwerpen: "Je inloglink voor de Gezinshelper" en "Welkom bij de Gezinshelper".
+- Instellingen in `supabase/config.jsonc` (`auth`): `site_url` `http://localhost:3010`, redirect-URL's `http://localhost:3010/**` en `http://127.0.0.1:3010/**`; het Vercel-adres komt erbij in stap 1.10. Online zetten met `supabase config push`.
+
 ## Gerechten
 
 - Soorten: `vis` (Vis 🐟), `veg` (Vegetarisch 🥗), `kip` (Kip 🍗), `vlees` (Vlees 🥩), `friet` (Vrijdag 🍟).

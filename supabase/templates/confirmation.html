@@ -1,0 +1,13 @@
+<!-- Mail bij de eerste login (nieuw account). {{ .RedirectTo }} is altijd <app>/auth/confirm?next=… (zie src/lib/supabase/auth.ts). -->
+<div style="font-family: 'Nunito Sans', Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #2B1D14;">
+  <p style="font-size: 13px; letter-spacing: 2px; font-weight: 700; color: #C9401A; margin: 0;">TRICKY / GEZINSHELPER</p>
+  <h1 style="font-size: 22px; margin: 16px 0 8px;">Welkom bij de Gezinshelper</h1>
+  <p style="font-size: 16px; line-height: 1.5;">Tik op de knop om je e-mailadres te bevestigen en in te loggen. Je hebt geen wachtwoord nodig.</p>
+  <p style="margin: 24px 0;">
+    <a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email"
+       style="background: #C9401A; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; display: inline-block;">Bevestigen en inloggen</a>
+  </p>
+  <p style="font-size: 16px; line-height: 1.5;">Of typ deze code in de app:</p>
+  <p style="font-size: 28px; font-weight: 700; letter-spacing: 4px; margin: 8px 0 24px;">{{ .Token }}</p>
+  <p style="font-size: 13px; color: #7A6A5E;">De link en de code werken één keer en één uur lang. Heb je je niet zelf aangemeld? Dan mag je deze mail negeren.</p>
+</div>
