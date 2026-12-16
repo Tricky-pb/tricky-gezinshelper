@@ -26,7 +26,9 @@ export async function sendMagicLink(_prev: LoginState, formData: FormData): Prom
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    // De mail plakt hier &token_hash=…&type=email achter (supabase/templates).
+    // Standaardmail van Supabase: de link gaat via Supabase terug naar hier met &code=… (PKCE,
+    // alleen in dezelfde browser). Met eigen SMTP en supabase/templates komt er
+    // &token_hash=…&type=email achter, en dat werkt in elke browser.
     options: { emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(next)}` },
   });
 
@@ -43,7 +45,10 @@ export async function sendMagicLink(_prev: LoginState, formData: FormData): Prom
   };
 }
 
-/** Logt in met de code uit de mail (handig in de app op het startscherm). formData: email, code, next. */
+/**
+ * Logt in met de code uit de mail (handig in de app op het startscherm). formData: email, code, next.
+ * De standaardmail van Supabase toont geen code; dat kan pas met eigen SMTP (supabase/templates).
+ */
 export async function verifyCode(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const token = String(formData.get("code") ?? "").replace(/\s/g, "");

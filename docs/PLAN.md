@@ -131,7 +131,7 @@ Doel: een lege maar werkende app met database, login en gezin, online op Vercel.
 
 **Login en gezin**
 
-- [ ] **1.6** Supabase Auth met magic link. Redirect-URL's: `http://localhost:3010` en later het Vercel-adres. Instellingen in `supabase/config.jsonc`.
+- [ ] **1.6** Supabase Auth met magic link. Redirect-URL's: `http://localhost:3010` en later het Vercel-adres. Instellingen in `supabase/config.jsonc`. *Gedaan op 16/12/2026: instellingen online, route `/auth/confirm` en de acties in `src/lib/supabase/auth.ts`. Nog af te vinken na een echte login met de inlogpagina uit 1.7. Nederlandse mails en de code in de mail kunnen pas met een eigen SMTP-dienst (zie 7.2).*
 - [ ] **1.7** Inlogpagina, en na de eerste login een korte onboarding: gezin maken (naam, gezinsleden met naam en kleur) of een uitnodigingslink openen.
 - [ ] **1.8** Uitnodigen: knop "Nodig uit via WhatsApp" met een link `/join/<code>`. Wie de link opent en inlogt, kiest welk gezinslid hij is.
 
@@ -213,7 +213,7 @@ Doel: het gezin motiveert elkaar met weekdoelen, een vlam-streak en een beloning
 Doel: een paar bevriende gezinnen gebruiken de app en geven feedback. Volgt de promotieronde uit het marketingplan.
 
 - [ ] **7.1** Privacyverklaring volgens de GDPR (gegevens van kinderen, gezinsagenda), en een knop om je gezin en al je data te wissen.
-- [ ] **7.2** Supabase-back-ups controleren en een foutmelder instellen.
+- [ ] **7.2** Supabase-back-ups controleren en een foutmelder instellen. Een eigen SMTP-dienst (bv. Resend) instellen en het blok `template` in `supabase/config.jsonc` aanzetten: Nederlandse mails, meer mails per uur, en een link die in elke browser werkt.
 - [ ] **7.3** Marketingteksten aanpassen aan de login ("geen wachtwoord" in plaats van "geen account").
 - [ ] **7.4** Drie bevriende gezinnen uitnodigen met het kant-en-klare bericht uit het marketingplan; feedback via een kort formulier.
 - [ ] **7.5** Eigen domein (bijvoorbeeld `gezin.tricky.be`) koppelen in Vercel en Supabase Auth.

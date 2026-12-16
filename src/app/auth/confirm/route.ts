@@ -1,5 +1,6 @@
-// De link uit de mail komt hier binnen met ?token_hash=…&type=email&next=…
-// (zie supabase/templates). Een ?code=… (PKCE) werkt ook, maar alleen in dezelfde browser.
+// De link uit de mail komt hier binnen.
+// - Standaardmail van Supabase: ?next=…&code=… (PKCE). Werkt alleen in de browser waar je de mail vroeg.
+// - Eigen mail (supabase/templates, met eigen SMTP): ?next=…&token_hash=…&type=email. Werkt overal.
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 import { veiligNext } from "@/lib/supabase/next-path";

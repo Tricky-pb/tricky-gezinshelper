@@ -283,18 +283,18 @@
       //   "sender_name": "Admin"
       // },
 
-      // Stap 1.6: Nederlandse mails met een link naar /auth/confirm (werkt ook als je de mail
-      // in een andere browser opent) en de code om in de app te typen.
-      "template": {
-        "magic_link": {
-          "subject": "Je inloglink voor de Gezinshelper",
-          "content_path": "./supabase/templates/magic_link.html"
-        },
-        "confirmation": {
-          "subject": "Welkom bij de Gezinshelper",
-          "content_path": "./supabase/templates/confirmation.html"
-        }
-      },
+      // Eigen mailsjablonen (supabase/templates) kan Supabase alleen gebruiken met een eigen
+      // SMTP-dienst (gratis plan). Zet dit blok aan zodra "smtp" hierboven ingesteld is.
+      // "template": {
+      //   "magic_link": {
+      //     "subject": "Je inloglink voor de Gezinshelper",
+      //     "content_path": "./supabase/templates/magic_link.html"
+      //   },
+      //   "confirmation": {
+      //     "subject": "Welkom bij de Gezinshelper",
+      //     "content_path": "./supabase/templates/confirmation.html"
+      //   }
+      // },
 
       // Uncomment to customize notification email template
       // "notification": {
