@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
+/* Huisstijl uit docs/APP.md. Het volledige thema en de onderdelen volgen in stap 1.9. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --bg: #fff4e4;
+  --card: #fffcf7;
+  --ink: #3a2410;
+  --muted: #7a6250;
+  --line: #ebd9bf;
+  --accent: #c9401a;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #111722;
+    --card: #1a2230;
+    --ink: #e9effa;
+    --muted: #98a8c2;
+    --line: #2f3b50;
+    --accent: #ff7a59;
+    --on-accent: #1a1008;
+    --danger: #ff8a80;
+    color-scheme: dark;
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-nunito-sans);
+  --font-display: var(--font-chakra-petch);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
 }
