@@ -10,7 +10,14 @@ async function Formulier({ searchParams }: { searchParams: PageProps<"/login">["
   const next = veiligNext(typeof sp.next === "string" ? sp.next : null);
   const { userId } = await getLogin();
   if (userId) redirect(next);
-  return <LoginForm next={next} linkFout={sp.fout === "link"} />;
+  return (
+    <>
+      {next.startsWith("/join/") && (
+        <p className="rounded-2xl bg-card p-4 font-bold">Log in om bij je gezin te komen. Daarna kies je wie je bent.</p>
+      )}
+      <LoginForm next={next} linkFout={sp.fout === "link"} />
+    </>
+  );
 }
 
 export default function LoginPage(props: PageProps<"/login">) {

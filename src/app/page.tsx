@@ -1,15 +1,21 @@
-// Voorlopige startpagina: het gezin en zijn leden. Het echte scherm Vandaag komt in stap 6.1.
+// Voorlopige startpagina: het gezin, zijn leden en uitnodigen. Het echte scherm Vandaag komt in stap 6.1.
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { Uitnodigen } from "@/components/Uitnodigen";
 import { Woordmerk } from "@/components/Woordmerk";
+import { codeVernieuwen } from "@/lib/gezin/acties";
 import { gezinskleur } from "@/lib/gezin/kleuren";
 import { getMijnGezin } from "@/lib/gezin/server";
+import { siteUrl } from "@/lib/site";
 import { signOut } from "@/lib/supabase/auth";
 
 async function Gezin() {
   const { userId, email, gezin, leden } = await getMijnGezin();
   if (!userId) redirect("/login");
   if (!gezin) redirect("/welkom");
+  const ik = leden.find((l) => l.user_id === userId);
+  const beheerder = ik?.rol === "beheerder";
+  const joinUrl = `${await siteUrl()}/join/${gezin.uitnodigingscode}`;
 
   return (
     <>
@@ -37,7 +43,25 @@ async function Gezin() {
           })}
         </ul>
       </section>
-      <p className="text-sm text-muted">Uitnodigen komt in de volgende stap.</p>
+
+      <section className="flex flex-col gap-3 rounded-3xl border border-line bg-card p-5">
+        <div>
+          <h2 className="text-lg font-extrabold">Nodig je gezin uit</h2>
+          <p className="text-sm text-muted">
+            Stuur de link in jullie WhatsApp-groep. Wie hem opent en inlogt, kiest wie hij is.
+          </p>
+        </div>
+        <Uitnodigen gezinsnaam={gezin.naam} url={joinUrl} />
+        {beheerder && (
+          <form action={codeVernieuwen}>
+            <input type="hidden" name="gezin" value={gezin.id} />
+            <button type="submit" className="min-h-11 text-sm font-bold text-muted underline">
+              Nieuwe link maken (de oude werkt dan niet meer)
+            </button>
+          </form>
+        )}
+      </section>
+
       <form action={signOut} className="flex items-center justify-between gap-3">
         <span className="truncate text-sm text-muted">Ingelogd als {email}</span>
         <button type="submit" className="min-h-11 rounded-xl border border-line px-4 font-bold">
