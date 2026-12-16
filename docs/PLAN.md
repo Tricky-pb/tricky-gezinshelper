@@ -110,7 +110,7 @@ Doel: alles staat klaar voordat er code geschreven wordt. Je hebt de accounts en
 - [ ] **0.3** In claude.ai een apart project "Tricky Gezinshelper" maken. Zet de instructie uit `docs/CLAUDE-PROJECT.md` in de projectinstructies, en dit plan, `DATABASE.md`, het marketingplan en de presentatie in de projectkennis.
 - [x] **0.4** Beslissen over login: magic link met uitnodigingslink (beslist op 15/12/2026). Zie "Belangrijke keuze" hierboven.
 - [x] **0.5** De artifacts als HTML in `design/` zetten (gedaan op 15/12/2026): "Tricky Gezinshelper" (de demo, als `gezinshelper.html`), "Donkere modus en naam" en "Logo-ideeën".
-- [ ] **0.6** Het logo kiezen (het hart in vier gezinskleuren uit de demo, of een ander idee uit "Logo-ideeën").
+- [x] **0.6** Het logo kiezen (het hart in vier gezinskleuren uit de demo, of een ander idee uit "Logo-ideeën"). *Gekozen op 16/12/2026: het hart uit de demo.*
 
 **Klaar als:** de map en de lege repo bestaan en de drie HTML-bestanden in `design/` staan.
 
@@ -205,7 +205,7 @@ Doel: het gezin motiveert elkaar met weekdoelen, een vlam-streak en een beloning
 
 - [ ] **6.1** Startscherm Vandaag: het gerecht van vandaag met de knop Recept, taken en agenda van vandaag, sportstatus.
 - [ ] **6.2** Recept importeren uit een screenshot of geplakte tekst met de Claude API (server-side, `ANTHROPIC_API_KEY` alleen op Vercel). Claude vult het formulier van stap 2.5 in; jij controleert en bewaart.
-- [ ] **6.3** De app installeerbaar maken op gsm (PWA: icoon op het startscherm, werkt kort offline).
+- [ ] **6.3** De app installeerbaar maken op gsm (PWA: icoon op het startscherm, werkt kort offline). *Icoon en manifest staan er al sinds 16/12/2026 (`src/app/manifest.ts`, `src/app/apple-icon.png`, `public/icons/`); offline werken nog niet.*
 - [ ] **6.4** Bestaande demodata overnemen: een knop in de oude demo die de `localStorage` als bestand bewaart, en een import in `/instellingen`.
 
 ## Fase 7: testers en lancering
