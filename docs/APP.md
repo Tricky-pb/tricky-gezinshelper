@@ -20,6 +20,19 @@ Zwevende onderbalk met vijf knoppen: **Vandaag**, **Menu**, **Taken**, **Agenda*
 | Sport | `/sport` | Ring per gezinslid (gedaan/doel), sporten afvinken, vlammetjes van de streak, beloning en voortgang |
 | Instellingen | `/instellingen` | Gezin en leden (naam, kleur, sportdoel), uitnodigen, menu-aantallen en voorkeuzes, glutenvrij, thema (licht, donker, systeem), uitloggen |
 
+## Inloggen (magic link)
+
+Geen wachtwoord. Je typt je e-mailadres en krijgt een mail met een link.
+
+- **Nu (gratis plan, mailserver van Supabase):** de standaardmail van Supabase (Engels). De link gaat via Supabase naar `/auth/confirm?next=…&code=…`; de route logt je in met `exchangeCodeForSession` en stuurt je naar `next` (bv. `/join/<code>`). Dit werkt alleen in de browser waar je de mail vroeg: open de mail dus op hetzelfde toestel en in dezelfde browser.
+- **Later (eigen SMTP-dienst, bv. Resend):** Supabase gebruikt dan onze Nederlandse mails uit `supabase/templates` (knop plus een code van 8 cijfers). De knop gaat naar `/auth/confirm?next=…&token_hash=…&type=email` en werkt in elke browser of app. De code typ je in de app zelf (server-actie `verifyCode` in `src/lib/supabase/auth.ts`). Eigen sjablonen zonder eigen SMTP weigert Supabase op het gratis plan.
+- Een mislukte link stuurt naar `/login?fout=link`.
+- `next` is altijd een pad binnen de app (`veiligNext`), nooit een ander domein.
+- Wie niet ingelogd is, stuurt de proxy (`src/proxy.ts`) naar `/login?next=<pad>`.
+- Hoogstens één mail per minuut per adres. Met de ingebouwde mailserver van Supabase kunnen er maar een paar mails per uur; voor de lancering (fase 7) komt er een eigen SMTP-dienst.
+- Mailteksten (klaar voor eigen SMTP, nog niet actief): `supabase/templates/magic_link.html` (bestaand account) en `confirmation.html` (eerste keer). Onderwerpen: "Je inloglink voor de Gezinshelper" en "Welkom bij de Gezinshelper". Het blok `template` in `config.jsonc` staat in commentaar tot `smtp` ingesteld is.
+- Instellingen in `supabase/config.jsonc` (`auth`): `site_url` `http://localhost:3010`, redirect-URL's `http://localhost:3010/**` en `http://127.0.0.1:3010/**`; het Vercel-adres komt erbij in stap 1.10. Online gezet op 16/12/2026 met `supabase config push`.
+
 ## Gerechten
 
 - Soorten: `vis` (Vis 🐟), `veg` (Vegetarisch 🥗), `kip` (Kip 🍗), `vlees` (Vlees 🥩), `friet` (Vrijdag 🍟).
