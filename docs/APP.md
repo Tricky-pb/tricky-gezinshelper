@@ -20,8 +20,9 @@ Zwevende onderbalk met vijf knoppen: **Vandaag**, **Menu**, **Taken**, **Agenda*
 | Sport | `/sport` | Ring per gezinslid (gedaan/doel), sporten afvinken, vlammetjes van de streak, beloning en voortgang |
 | Instellingen | `/instellingen` | Gezin en leden (naam, kleur, sportdoel), uitnodigen, menu-aantallen en voorkeuzes, glutenvrij, thema (licht, donker, systeem), uitloggen |
 | Inloggen | `/login` | Woordmerk, e-mailadres, knop "Stuur mij een inloglink", daarna "Check je mail". Met `?fout=link` een melding dat de link niet werkt; met `?next=` ga je na het inloggen terug |
+| Uitnodiging | `/join/<code>` | Eerst inloggen (de proxy stuurt naar `/login?next=/join/<code>`, met de melding "Log in om bij je gezin te komen"). Dan "Kom erbij in <gezin>": kies een gezinslid zonder account of "Ik sta er niet bij", knop "Kom erbij" (roept `gezin_joinen` aan). Zit je al in een gezin, of werkt de code niet, dan een melding |
 | Welkom | `/welkom` | Na de eerste login zonder gezin: naam van het gezin, gezinsleden met naam, kleur (4 bolletjes) en "Dit ben ik", knop "Gezin maken" (roept `gezin_maken` aan) |
-| Start (voorlopig) | `/` | Naam van het gezin, de leden met kleur en of ze een account hebben, uitloggen. Wordt Vandaag in stap 6.1. Zonder login naar `/login`, zonder gezin naar `/welkom` |
+| Start (voorlopig) | `/` | Naam van het gezin, de leden met kleur en of ze een account hebben, kaart "Nodig je gezin uit" (WhatsApp-knop, de link en Kopieer; voor de beheerder "Nieuwe link maken"), uitloggen. Wordt Vandaag in stap 6.1. Zonder login naar `/login`, zonder gezin naar `/welkom` |
 
 ## Inloggen (magic link)
 
@@ -102,7 +103,22 @@ _🛒 Winkellijst · 15 – 21 december_
 💜 _Fijne boodschappen!_ 💜
 ```
 
-Is alles in huis: `_Alles is al in huis._`. Het weekmenu, de taken en de agenda volgen hetzelfde patroon, met per dag "Maandag 15" en de emoji van de soort (🐟 🥦 🍗 🥩 🍟). Delen gaat via `https://wa.me/?text=<tekst>`.
+Is alles in huis: `_Alles is al in huis._`.
+
+Uitnodiging (`src/lib/whatsapp/tekst.ts`):
+
+```
+❤️ *TRICKY GEZINSHELPER* ❤️
+_💌 Uitnodiging · Gezin Bleys_
+━━━━━━━━━━━━━━━━
+
+Kom erbij in de Gezinshelper van *Gezin Bleys*: samen het weekmenu, de winkellijst, de taken en de agenda.
+
+👉 https://tricky-gezinshelper.vercel.app/join/ABCDEFGH23
+
+_Tik op de link en log in met je e-mailadres. Geen wachtwoord nodig._
+```
+ Het weekmenu, de taken en de agenda volgen hetzelfde patroon, met per dag "Maandag 15" en de emoji van de soort (🐟 🥦 🍗 🥩 🍟). Delen gaat via `https://wa.me/?text=<tekst>`.
 
 ## Taken en agenda
 
