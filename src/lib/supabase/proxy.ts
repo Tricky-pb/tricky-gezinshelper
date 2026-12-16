@@ -9,12 +9,11 @@ import { supabaseKey, supabaseUrl } from "./env";
 
 /**
  * Paden die je zonder login mag openen.
- * "/" blijft open tot de inlogpagina en de onboarding er zijn (stap 1.6 en 1.7).
  */
-export const PUBLIC_PATHS = ["/", "/login", "/auth", "/stijl"];
+export const PUBLIC_PATHS = ["/login", "/auth", "/stijl"];
 
 export function isPublicPath(path: string): boolean {
-  return PUBLIC_PATHS.some((p) => path === p || (p !== "/" && path.startsWith(`${p}/`)));
+  return PUBLIC_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
 }
 
 export async function updateSession(request: NextRequest) {

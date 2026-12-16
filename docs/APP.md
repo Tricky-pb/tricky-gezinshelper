@@ -19,6 +19,9 @@ Zwevende onderbalk met vijf knoppen: **Vandaag**, **Menu**, **Taken**, **Agenda*
 | Agenda | `/agenda` | Weekbalk met 7 dagen en stippen (oranje = open, groen = klaar), activiteiten per dag met uur en avatars, link naar Google Agenda |
 | Sport | `/sport` | Ring per gezinslid (gedaan/doel), sporten afvinken, vlammetjes van de streak, beloning en voortgang |
 | Instellingen | `/instellingen` | Gezin en leden (naam, kleur, sportdoel), uitnodigen, menu-aantallen en voorkeuzes, glutenvrij, thema (licht, donker, systeem), uitloggen |
+| Inloggen | `/login` | Woordmerk, e-mailadres, knop "Stuur mij een inloglink", daarna "Check je mail". Met `?fout=link` een melding dat de link niet werkt; met `?next=` ga je na het inloggen terug |
+| Welkom | `/welkom` | Na de eerste login zonder gezin: naam van het gezin, gezinsleden met naam, kleur (4 bolletjes) en "Dit ben ik", knop "Gezin maken" (roept `gezin_maken` aan) |
+| Start (voorlopig) | `/` | Naam van het gezin, de leden met kleur en of ze een account hebben, uitloggen. Wordt Vandaag in stap 6.1. Zonder login naar `/login`, zonder gezin naar `/welkom` |
 
 ## Inloggen (magic link)
 
