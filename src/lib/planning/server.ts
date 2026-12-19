@@ -1,6 +1,8 @@
-// Taken lezen op de server. Alleen binnen <Suspense>.
+// Taken en activiteiten lezen op de server. Alleen binnen <Suspense>.
 import "server-only";
+import { plusDagen } from "@/lib/datum";
 import type { eisGezin } from "@/lib/gezin/server";
+import type { Activiteit } from "./agenda";
 import type { Taak } from "./taken";
 
 type Context = Pick<Awaited<ReturnType<typeof eisGezin>>, "supabase" | "gezin">;
@@ -38,4 +40,18 @@ export async function getSjablonen({ supabase, gezin }: Context): Promise<{ id: 
   const { data, error } = await supabase.from("taak_sjablonen").select("id, titel").eq("gezin_id", gezin.id).order("volgorde").order("created_at");
   if (error) throw error;
   return data;
+}
+
+/** Activiteiten vanaf een week terug; verder terugkijken kan (nog) niet. */
+export async function getActiviteiten({ supabase, gezin }: Context, nu: string): Promise<Activiteit[]> {
+  const { data, error } = await supabase
+    .from("activiteiten")
+    .select("id, titel, datum, van, tot, wie, klaar")
+    .eq("gezin_id", gezin.id)
+    .eq("gewist", false)
+    .gte("datum", plusDagen(nu, -7))
+    .order("datum")
+    .limit(1000);
+  if (error) throw error;
+  return data.map((a) => ({ ...a, van: a.van?.slice(0, 5) ?? null, tot: a.tot?.slice(0, 5) ?? null }));
 }

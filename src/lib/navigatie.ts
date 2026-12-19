@@ -10,4 +10,4 @@ export const NAV_ITEMS = [
 export type NavHref = (typeof NAV_ITEMS)[number]["href"];
 
 /** Schermen die al bestaan. Voeg een scherm hier toe zodra het klaar is; de andere knoppen blijven verborgen. */
-export const KLAAR: readonly NavHref[] = ["/vandaag", "/menu", "/taken"];
+export const KLAAR: readonly NavHref[] = ["/vandaag", "/menu", "/taken", "/agenda"];

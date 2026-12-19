@@ -159,6 +159,8 @@ De taken en de agenda volgen hetzelfde patroon, met per dag "Maandag 15". Delen 
 - Herhalende taken staan elke maandag weer open. Die van volgende week kan je nog niet afvinken.
 - Een eenmalige taak die vorige week niet klaar raakte, blijft bovenaan staan onder "Nog van vorige week" tot ze klaar is.
 - Live: wat de ene toevoegt of afvinkt, ziet de andere meteen.
+- Scherm `/agenda` (`src/lib/planning/agenda.ts`, met tests): een weekbalk met zeven dagen vanaf vandaag en een stip per dag (oranje = nog iets open, groen = alles klaar). Met de pijlen ga je een week terug of zo ver vooruit als je wil. Per dag eerst wat de hele dag duurt, dan op uur, dan de taken. Filter per gezinslid.
+- Activiteit: titel, datum, van en tot (mag leeg: hele dag; tot vroeger dan van = de dag erna), wie. Toevoegen met de zwevende plusknop of "Niets gepland +", aanpassen of verwijderen door op de tekst te tikken.
 - Google Agenda-link: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=<titel>&details=<namen>&dates=<begin>/<eind>` (met uur: `YYYYMMDDTHHMM00`, zonder uur: de hele dag).
 
 ## Sport en streak
