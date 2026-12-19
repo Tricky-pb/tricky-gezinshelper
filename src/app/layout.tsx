@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, Nunito_Sans } from "next/font/google";
+import { Verbinding } from "@/components/Verbinding";
 import { THEMA_SCRIPT } from "@/lib/thema";
 import "./globals.css";
 
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEMA_SCRIPT }} />
       </head>
       <body className="min-h-full font-sans">
+        <Verbinding />
         <div className="mx-auto flex min-h-screen w-full max-w-[520px] flex-col px-5 py-8">{children}</div>
       </body>
     </html>

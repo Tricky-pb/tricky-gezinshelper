@@ -48,6 +48,12 @@ Geen wachtwoord. Je typt je e-mailadres en krijgt een mail met een link.
 - Eigen gerecht: `/gerechten/nieuw` en `/gerechten/<id>/aanpassen`. Ingrediënten en stappen één per lijn; streepjes en nummers vooraan vallen weg. De foto wordt in de browser verkleind tot 1000 px (JPEG, zonder locatiegegevens) en staat in de privé-bucket `gerechten`; de app toont hem met een link die een uur werkt. Alleen eigen gerechten zijn aan te passen en te verwijderen.
 - Foto vervangen kan bij elk gerecht op het receptscherm. Bij een eigen gerecht verandert de foto van dat gerecht. Standaardgerechten zijn gedeeld met andere gezinnen: daar komt de foto in `gerecht_voorkeuren.foto_path` en ziet alleen het eigen gezin hem. Overal waar een gerecht staat, gaat de foto van het gezin voor. Het oude eigen bestand wordt gewist.
 
+### Zonder internet
+
+- De app openen zonder verbinding toont `public/offline.html` ("Geen internet", knop Probeer opnieuw) via de service worker `public/sw.js`. Zodra er verbinding is, laadt de app vanzelf. De service worker bewaart bewust geen pagina's of gegevens van het gezin, want die zouden ongemerkt verouderen. Verhoog de versie in `sw.js` als `offline.html` verandert.
+- Valt de verbinding weg terwijl de app open is, dan blijft het scherm staan met bovenaan een melding dat het verouderd kan zijn (`src/components/Verbinding.tsx`). Afvinken en toevoegen wachten en gaan vanzelf door zodra er weer verbinding is, zolang de app open blijft (`experimental.useOffline` van Next.js). Een foto bewaren kan niet zonder internet.
+- De service worker werkt alleen in de productieversie, niet met `pnpm dev`.
+
 ### Importeren van een link
 
 - Geen AI en geen sleutel: receptensites zetten hun recept als schema.org `Recipe` in de pagina (JSON-LD, ook in `@graph`, of microdata). `leesRecept` in `src/lib/gerechten/recept.ts` haalt er naam, tijd (`totalTime`, anders voorbereiding + kooktijd), ingrediënten, stappen en foto uit. De bron is de naam van de site.
