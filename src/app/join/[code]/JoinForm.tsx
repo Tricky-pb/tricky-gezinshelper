@@ -1,6 +1,8 @@
 "use client";
 // Kies wie je bent in het gezin, of kom erbij als nieuw lid.
 import { useActionState, useState } from "react";
+import { Avatar } from "@/components/Avatar";
+import { Button } from "@/components/Button";
 import { gezinJoinen, type JoinState } from "@/lib/gezin/acties";
 import { gezinskleur } from "@/lib/gezin/kleuren";
 
@@ -32,13 +34,7 @@ export function JoinForm({ code, leden }: { code: string; leden: Lid[] }) {
                 onChange={() => setKeuze(lid.id)}
                 className="size-5 accent-[var(--accent)]"
               />
-              <span
-                aria-hidden
-                className="flex size-9 items-center justify-center rounded-full font-bold"
-                style={{ background: k.licht, color: k.tekst }}
-              >
-                {lid.naam.slice(0, 1).toUpperCase()}
-              </span>
+              <Avatar naam={lid.naam} kleur={lid.kleur} size={36} alleNamen={leden.map((l) => l.naam)} decoratief />
               <span className="font-bold">{lid.naam}</span>
             </label>
           );
@@ -63,13 +59,9 @@ export function JoinForm({ code, leden }: { code: string; leden: Lid[] }) {
           {state.fout}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={bezig || !keuze}
-        className="min-h-12 rounded-xl bg-accent px-4 text-lg font-bold text-on-accent disabled:opacity-60"
-      >
+      <Button type="submit" disabled={bezig || !keuze}>
         {bezig ? "Bezig…" : "Kom erbij"}
-      </button>
+      </Button>
     </form>
   );
 }

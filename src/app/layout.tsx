@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, Nunito_Sans } from "next/font/google";
+import { THEMA_SCRIPT } from "@/lib/thema";
 import "./globals.css";
 
 const nunitoSans = Nunito_Sans({ variable: "--font-nunito-sans", subsets: ["latin"] });
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FFF4E4" },
     { media: "(prefers-color-scheme: dark)", color: "#111722" },
@@ -25,7 +27,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="nl" className={`${nunitoSans.variable} ${chakraPetch.variable} h-full antialiased`}>
+    <html
+      lang="nl"
+      className={`${nunitoSans.variable} ${chakraPetch.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Zet het gekozen thema vóór de eerste weergave, zodat het scherm niet flitst. */}
+        <script dangerouslySetInnerHTML={{ __html: THEMA_SCRIPT }} />
+      </head>
       <body className="min-h-full font-sans">
         <div className="mx-auto flex min-h-screen w-full max-w-[520px] flex-col px-5 py-8">{children}</div>
       </body>

@@ -1,6 +1,7 @@
 "use client";
 // Inlogformulier: e-mailadres, en dan een mail met een inloglink.
 import { useActionState } from "react";
+import { Button } from "@/components/Button";
 import { sendMagicLink, type LoginState } from "@/lib/supabase/auth";
 
 const begin: LoginState = { status: "idle" };
@@ -37,13 +38,9 @@ export function LoginForm({ next, linkFout }: { next: string; linkFout: boolean 
         defaultValue={state.email}
         className="min-h-11 rounded-xl border border-line bg-bg px-4 text-base outline-none focus:border-accent"
       />
-      <button
-        type="submit"
-        disabled={bezig}
-        className="min-h-11 rounded-xl bg-accent px-4 font-bold text-on-accent disabled:opacity-60"
-      >
+      <Button type="submit" disabled={bezig}>
         {bezig ? "Bezig…" : "Stuur mij een inloglink"}
-      </button>
+      </Button>
       {state.status === "error" && (
         <p className="text-sm text-danger" role="alert">
           {state.message}

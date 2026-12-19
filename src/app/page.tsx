@@ -1,10 +1,13 @@
 // Voorlopige startpagina: het gezin, zijn leden en uitnodigen. Het echte scherm Vandaag komt in stap 6.1.
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { Avatar } from "@/components/Avatar";
+import { Button } from "@/components/Button";
+import { Card } from "@/components/Card";
+import { ThemaKeuze } from "@/components/ThemaKeuze";
 import { Uitnodigen } from "@/components/Uitnodigen";
 import { Woordmerk } from "@/components/Woordmerk";
 import { codeVernieuwen } from "@/lib/gezin/acties";
-import { gezinskleur } from "@/lib/gezin/kleuren";
 import { getMijnGezin } from "@/lib/gezin/server";
 import { siteUrl } from "@/lib/site";
 import { signOut } from "@/lib/supabase/auth";
@@ -19,32 +22,23 @@ async function Gezin() {
 
   return (
     <>
-      <section className="rounded-3xl border border-line bg-card p-5">
+      <Card>
         <h1 className="text-2xl font-extrabold">{gezin.naam}</h1>
         <ul className="mt-4 flex flex-col gap-3">
-          {leden.map((lid) => {
-            const k = gezinskleur(lid.kleur);
-            return (
-              <li key={lid.id} className="flex items-center gap-3">
-                <span
-                  aria-hidden
-                  className="flex size-10 items-center justify-center rounded-full font-bold"
-                  style={{ background: k.licht, color: k.tekst }}
-                >
-                  {lid.naam.slice(0, 1).toUpperCase()}
-                </span>
-                <span className="font-bold">{lid.naam}</span>
-                <span className="text-sm text-muted">
-                  {lid.user_id === userId ? "jij" : lid.user_id ? "heeft een account" : "zonder account"}
-                  {lid.rol === "beheerder" ? " · beheerder" : ""}
-                </span>
-              </li>
-            );
-          })}
+          {leden.map((lid) => (
+            <li key={lid.id} className="flex items-center gap-3">
+              <Avatar naam={lid.naam} kleur={lid.kleur} alleNamen={leden.map((l) => l.naam)} decoratief />
+              <span className="font-bold">{lid.naam}</span>
+              <span className="text-sm text-muted">
+                {lid.user_id === userId ? "jij" : lid.user_id ? "heeft een account" : "zonder account"}
+                {lid.rol === "beheerder" ? " · beheerder" : ""}
+              </span>
+            </li>
+          ))}
         </ul>
-      </section>
+      </Card>
 
-      <section className="flex flex-col gap-3 rounded-3xl border border-line bg-card p-5">
+      <Card className="flex flex-col gap-3">
         <div>
           <h2 className="text-lg font-extrabold">Nodig je gezin uit</h2>
           <p className="text-sm text-muted">
@@ -55,18 +49,23 @@ async function Gezin() {
         {beheerder && (
           <form action={codeVernieuwen}>
             <input type="hidden" name="gezin" value={gezin.id} />
-            <button type="submit" className="min-h-11 text-sm font-bold text-muted underline">
+            <Button type="submit" variant="tekst" className="text-sm">
               Nieuwe link maken (de oude werkt dan niet meer)
-            </button>
+            </Button>
           </form>
         )}
-      </section>
+      </Card>
+
+      <Card className="flex flex-col gap-3">
+        <h2 className="text-lg font-extrabold">Thema</h2>
+        <ThemaKeuze />
+      </Card>
 
       <form action={signOut} className="flex items-center justify-between gap-3">
         <span className="truncate text-sm text-muted">Ingelogd als {email}</span>
-        <button type="submit" className="min-h-11 rounded-xl border border-line px-4 font-bold">
+        <Button type="submit" variant="rand">
           Uitloggen
-        </button>
+        </Button>
       </form>
     </>
   );

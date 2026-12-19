@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { knopKlasse } from "@/components/Button";
+import { Card } from "@/components/Card";
 import { Woordmerk } from "@/components/Woordmerk";
 import { getMijnGezin } from "@/lib/gezin/server";
 import { createClient } from "@/lib/supabase/server";
@@ -16,14 +18,14 @@ async function Inhoud({ params }: { params: PageProps<"/join/[code]">["params"] 
 
   if (gezin) {
     return (
-      <div className="flex flex-col gap-4 rounded-3xl border border-line bg-card p-5">
+      <Card className="flex flex-col gap-4">
         <p>
           Je zit al in <strong>{gezin.naam}</strong>. Je kan maar in één gezin tegelijk zitten.
         </p>
-        <Link href="/" className="flex min-h-11 items-center justify-center rounded-xl bg-accent font-bold text-on-accent">
+        <Link href="/" className={knopKlasse()}>
           Naar mijn gezin
         </Link>
-      </div>
+      </Card>
     );
   }
 
@@ -32,10 +34,10 @@ async function Inhoud({ params }: { params: PageProps<"/join/[code]">["params"] 
   const info = data as Info;
   if (!info) {
     return (
-      <div className="flex flex-col gap-2 rounded-3xl border border-line bg-card p-5" role="alert">
+      <Card className="flex flex-col gap-2" role="alert">
         <p className="font-bold">Deze uitnodiging werkt niet (meer).</p>
         <p className="text-muted">Vraag in jullie WhatsApp-groep een nieuwe link.</p>
-      </div>
+      </Card>
     );
   }
 
