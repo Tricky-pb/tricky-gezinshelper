@@ -1,0 +1,30 @@
+type Props = { naam: string; kleur: number; gedaan: number; doel: number; gekozen: boolean; onKies: () => void };
+
+const R = 30;
+const OMTREK = 2 * Math.PI * R;
+
+/** Ring die volloopt tot het weekdoel. Zonder doel staat alleen het aantal er. */
+export function Ring({ naam, kleur, gedaan, doel, gekozen, onKies }: Props) {
+  const vol = doel > 0 && gedaan >= doel;
+  const deel = doel > 0 ? Math.min(1, gedaan / doel) : 0;
+  return (
+    <button
+      type="button"
+      aria-pressed={gekozen}
+      aria-label={`${naam}: ${doel ? `${gedaan} van ${doel} keer gesport${vol ? ", doel gehaald" : ""}` : `${gedaan} keer gesport, geen doel`}`}
+      onClick={onKies}
+      className={`flex w-20 flex-col items-center gap-1 rounded-2xl border-2 p-1.5 ${gekozen ? "border-accent" : "border-transparent"}`}
+    >
+      <span className="relative grid size-16 place-items-center">
+        <svg viewBox="0 0 72 72" className="absolute inset-0 -rotate-90" aria-hidden="true" fill="none" strokeWidth="8">
+          <circle cx="36" cy="36" r={R} stroke="var(--line)" />
+          {deel > 0 && (
+            <circle cx="36" cy="36" r={R} stroke={`var(--lid-${kleur % 4}-fel)`} strokeLinecap="round" strokeDasharray={`${deel * OMTREK} ${OMTREK}`} className="transition-[stroke-dasharray] duration-300" />
+          )}
+        </svg>
+        <span className="relative text-lg font-extrabold">{vol ? "✓" : doel ? `${gedaan}/${doel}` : gedaan || "–"}</span>
+      </span>
+      <span className="w-full truncate text-center text-sm font-bold">{naam}</span>
+    </button>
+  );
+}

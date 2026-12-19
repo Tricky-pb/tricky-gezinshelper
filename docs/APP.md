@@ -187,6 +187,8 @@ Taken (`takenTekst`), alleen de dagen met taken: titel `_✅ Taken · 14 – 20 
 ## Sport en streak
 
 - Elk gezinslid heeft een weekdoel (aantal keer sporten). In de demo: Patriek 0, Ineke 0, Laurie 3, Leni 3. Een doel 0 telt niet mee.
+- Scherm `/sport` (code: `src/lib/sport`, met tests): een ring per gezinslid (gedaan tegenover weekdoel), tik op een ring om voor die persoon af te vinken. Kies de dag (deze week, niet in de toekomst) en tik op de sporten. Elke sport op elke dag telt één keer. Met "Sporten aanpassen" voeg je er toe of haal je er weg; wat al gelogd is, blijft tellen.
+- Weekdoelen: de beheerder past ze voor iedereen aan, een ander lid alleen dat van zichzelf.
 - Een week is **gehaald** als elk gezinslid met een doel minstens zijn doel haalde. Heeft niemand een doel, dan telt de week niet.
 - Bij het afsluiten van een week (maandag, of later bij het openen van de app):
   - gehaald: `goed + 1`, anders `gemist + 1`; de week komt in `reeks`

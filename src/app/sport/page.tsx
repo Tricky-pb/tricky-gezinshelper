@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { Kop } from "@/components/Kop";
+import { Live } from "@/components/Live";
+import { NavBar } from "@/components/NavBar";
+import { periode, plusDagen, vandaag } from "@/lib/datum";
+import { eisGezin } from "@/lib/gezin/server";
+import { maandagVan } from "@/lib/planning/taken";
+import { getSporten, getSportLeden, getSportLogs } from "@/lib/sport/server";
+import { Sport } from "./Sport";
+
+export const metadata: Metadata = { title: "Sport · Tricky Gezinshelper" };
+
+async function Inhoud() {
+  const ctx = await eisGezin();
+  const nu = vandaag();
+  const week = maandagVan(nu);
+  const [{ leden, ikId }, sporten, logs] = await Promise.all([getSportLeden(ctx), getSporten(ctx), getSportLogs(ctx, week)]);
+  return (
+    <>
+      <Live tabel="sport_logs" gezinId={ctx.gezin.id} />
+      <p className="-mt-3 text-muted">Deze week · {periode(week, plusDagen(week, 6))}</p>
+      <Sport leden={leden} sporten={sporten} logs={logs} ikId={ikId} week={week} vandaag={nu} />
+    </>
+  );
+}
+
+export default function SportPage() {
+  return (
+    <main className="flex flex-col gap-5 pb-24">
+      <Kop titel="Sport" />
+      <Suspense fallback={<p className="text-muted">Even laden…</p>}>
+        <Inhoud />
+      </Suspense>
+      <NavBar actief="/sport" />
+    </main>
+  );
+}

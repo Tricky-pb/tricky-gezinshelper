@@ -1,0 +1,38 @@
+// Sport lezen op de server. Alleen binnen <Suspense>.
+import "server-only";
+import { plusDagen } from "@/lib/datum";
+import type { eisGezin } from "@/lib/gezin/server";
+import type { Sport, SportLid, SportLog } from "./sport";
+
+type Context = Awaited<ReturnType<typeof eisGezin>>;
+
+/** Het sportdoel mag je van jezelf aanpassen; de beheerder van iedereen (RLS op gezinsleden). */
+export async function getSportLeden({ supabase, gezin, userId }: Context): Promise<{ leden: SportLid[]; ikId: string | null }> {
+  const { data, error } = await supabase.from("gezinsleden").select("id, naam, kleur, sport_doel, rol, user_id").eq("gezin_id", gezin.id).order("volgorde");
+  if (error) throw error;
+  const ik = data.find((l) => l.user_id === userId);
+  const beheerder = ik?.rol === "beheerder";
+  return {
+    ikId: ik?.id ?? null,
+    leden: data.map((l) => ({ id: l.id, naam: l.naam, kleur: l.kleur, doel: l.sport_doel, magDoel: beheerder || l.user_id === userId })),
+  };
+}
+
+export async function getSporten({ supabase, gezin }: Context): Promise<Sport[]> {
+  const { data, error } = await supabase.from("sporten").select("id, naam").eq("gezin_id", gezin.id).eq("gewist", false).order("volgorde").order("created_at");
+  if (error) throw error;
+  return data;
+}
+
+/** Wat er gesport is in de week die op `week` (maandag) begint. */
+export async function getSportLogs({ supabase, gezin }: Context, week: string): Promise<SportLog[]> {
+  const { data, error } = await supabase
+    .from("sport_logs")
+    .select("gezinslid_id, sport_id, datum")
+    .eq("gezin_id", gezin.id)
+    .eq("gewist", false)
+    .gte("datum", week)
+    .lte("datum", plusDagen(week, 6));
+  if (error) throw error;
+  return data.map((l) => ({ lidId: l.gezinslid_id, sportId: l.sport_id, datum: l.datum }));
+}
