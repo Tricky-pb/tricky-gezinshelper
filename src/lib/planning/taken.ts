@@ -43,6 +43,12 @@ export function takenInWeek(taken: Taak[], week: string, dezeWeek: string): Taak
     .sort((a, b) => a.datum.localeCompare(b.datum) || a.titel.localeCompare(b.titel, "nl"));
 }
 
+/** Hoeveel taken van de voorbije dagen nog open staan, ook van vorige weken. */
+export function openVanEerder(taken: Taak[], vandaag: string): number {
+  const week = maandagVan(vandaag);
+  return takenInWeek(taken, week, week).filter((t) => !t.klaar && t.datum < vandaag).length;
+}
+
 /** Filter op een gezinslid; null = iedereen. */
 export function isVoor(wie: string[], lid: string | null): boolean {
   return lid === null || wie.includes(lid);

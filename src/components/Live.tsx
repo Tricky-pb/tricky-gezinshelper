@@ -3,14 +3,16 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-type Props = { tabel: "weekmenu" | "winkellijst_items" | "taken" | "activiteiten" | "sport_logs" | "streaks"; gezinId: string };
+type Tabel = "weekmenu" | "winkellijst_items" | "taken" | "activiteiten" | "sport_logs" | "streaks";
+type Props = { tabel: Tabel | Tabel[]; gezinId: string };
 
 /**
- * Ververst het scherm als iemand van het gezin iets wijzigt in de tabel (Supabase Realtime, met RLS).
+ * Ververst het scherm als iemand van het gezin iets wijzigt in een van de tabellen (Supabase Realtime, met RLS).
  * Een gsm verbreekt de verbinding als het scherm uitgaat; daarom ook verversen bij terugkomen.
  */
 export function Live({ tabel, gezinId }: Props) {
   const router = useRouter();
+  const tabellen = [tabel].flat().join(",");
 
   useEffect(() => {
     const supabase = createClient();
@@ -22,9 +24,10 @@ export function Live({ tabel, gezinId }: Props) {
       klok = setTimeout(() => router.refresh(), 250); // een nieuw voorstel geeft zeven meldingen tegelijk
     };
 
-    const kanaal = supabase
-      .channel(`${tabel}:${gezinId}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: tabel, filter: `gezin_id=eq.${gezinId}` }, ververs);
+    const kanaal = supabase.channel(`${tabellen}:${gezinId}`);
+    for (const table of tabellen.split(",")) {
+      kanaal.on("postgres_changes", { event: "*", schema: "public", table, filter: `gezin_id=eq.${gezinId}` }, ververs);
+    }
     // Eerst het login-token doorgeven: zonder token laat RLS geen enkele melding door.
     supabase.realtime.setAuth().then(() => {
       if (weg) return;
@@ -43,7 +46,7 @@ export function Live({ tabel, gezinId }: Props) {
       document.removeEventListener("visibilitychange", zichtbaar);
       supabase.removeChannel(kanaal);
     };
-  }, [router, tabel, gezinId]);
+  }, [router, tabellen, gezinId]);
 
   return null;
 }

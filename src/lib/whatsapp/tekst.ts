@@ -2,7 +2,7 @@
 import { uurTekst, type AgendaDag } from "@/lib/planning/agenda";
 import type { TaakInWeek } from "@/lib/planning/taken";
 import { AFDELINGEN, itemTekst, perAfdeling, type LijstItem } from "@/lib/winkellijst/lijst";
-import { dagnaam, periode, plusDagen } from "@/lib/datum";
+import { dagLang, dagnaam, periode, plusDagen } from "@/lib/datum";
 import type { Soort } from "@/lib/gerechten/gerecht";
 
 export const SCHEIDING = "━━━━━━━━━━━━━━━━";
@@ -53,10 +53,26 @@ const namenVan = (wie: string[], leden: { id: string; naam: string }[]) => {
   const namen = leden.filter((l) => wie.includes(l.id)).map((l) => l.naam);
   return namen.length ? ` · ${namen.join(", ")}` : "";
 };
-const dagLang = (datum: string) => {
+const dagMetNr = (datum: string) => {
   const naam = dagnaam(datum);
   return `${naam[0].toUpperCase()}${naam.slice(1)} ${Number(datum.slice(8))}`;
 };
+
+export type EtenVandaag = { soort: Soort; naam: string; glutenvrijAangepast: boolean };
+
+/** Eten, agenda en taken van één dag. */
+export function vandaagTekst(dag: AgendaDag, eten: EtenVandaag | null, leden: { id: string; naam: string }[]): string {
+  const vink = (klaar: boolean) => (klaar ? " ✅" : "");
+  const blok = (titel: string, regels: string[]) => (regels.length ? ["", titel, ...regels.map((r) => `> ${r}`)] : []);
+  return [
+    kop(`☀️ Vandaag · ${dagLang(dag.datum)}`),
+    ...(eten ? blok(`${SOORT_EMOJI[eten.soort]} *Eten*`, [`${eten.naam}${eten.glutenvrijAangepast ? " _(glutenvrij)_" : ""}`]) : []),
+    ...blok("⏰ *Gepland*", dag.activiteiten.map((a) => `${a.van ? `${uurTekst(a)} ` : ""}${a.titel}${namenVan(a.wie, leden)}${vink(a.klaar)}`)),
+    ...blok("📌 *Taken*", dag.taken.map((t) => `${t.titel}${namenVan(t.wie, leden)}${vink(t.klaar)}`)),
+    "",
+    "💜 _Fijne dag!_ 💜",
+  ].join("\n");
+}
 
 /** De agenda en de taken van zeven dagen. */
 export function agendaTekst(dagen: AgendaDag[], leden: { id: string; naam: string }[], vandaag: string): string {
@@ -65,7 +81,7 @@ export function agendaTekst(dagen: AgendaDag[], leden: { id: string; naam: strin
       ...d.activiteiten.map((a) => `> ${a.klaar ? "✅" : "🕒"} ${a.van ? `${uurTekst(a)} ` : ""}${a.titel}${namenVan(a.wie, leden)}`),
       ...d.taken.map((t) => `> ${t.klaar ? "✅" : "📌"} ${t.titel}${namenVan(t.wie, leden)}`),
     ];
-    return ["", `🗓️ *${dagLang(d.datum)}${d.datum === vandaag ? " · vandaag" : ""}*`, ...(regels.length ? regels : ["_niets gepland_"])].join("\n");
+    return ["", `🗓️ *${dagMetNr(d.datum)}${d.datum === vandaag ? " · vandaag" : ""}*`, ...(regels.length ? regels : ["_niets gepland_"])].join("\n");
   });
   return [kop(`🗓️ Weekplanning · ${periode(dagen[0].datum, dagen[dagen.length - 1].datum)}`), ...blokken, "", "💜 _Fijne week samen!_ 💜"].join("\n");
 }
@@ -74,7 +90,7 @@ export function agendaTekst(dagen: AgendaDag[], leden: { id: string; naam: strin
 export function takenTekst(taken: TaakInWeek[], leden: { id: string; naam: string }[], week: string, vandaag: string): string {
   const groepen = new Map<string, string[]>();
   for (const t of taken) {
-    const titel = t.teLaat ? "Nog van vorige week" : `${dagLang(t.datum)}${t.datum === vandaag ? " · vandaag" : ""}`;
+    const titel = t.teLaat ? "Nog van vorige week" : `${dagMetNr(t.datum)}${t.datum === vandaag ? " · vandaag" : ""}`;
     groepen.set(titel, [...(groepen.get(titel) ?? []), `> ${t.klaar ? "✅" : "📌"} ${t.titel}${namenVan(t.wie, leden)}`]);
   }
   const blokken = [...groepen].map(([titel, regels]) => ["", `🗓️ *${titel}*`, ...regels].join("\n"));

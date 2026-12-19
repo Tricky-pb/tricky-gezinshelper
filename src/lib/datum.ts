@@ -29,6 +29,17 @@ export function dagnaam(datum: string): string {
   return DAGEN[weekdag(datum)];
 }
 
+/** "zaterdag 19 december" */
+export function dagLang(datum: string): string {
+  return new Intl.DateTimeFormat("nl-BE", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(utc(datum));
+}
+
+/** Groet volgens het uur in België. */
+export function groet(nu: Date = new Date()): string {
+  const uur = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Brussels", hour: "2-digit", hourCycle: "h23" }).format(nu));
+  return uur < 12 ? "Goedemorgen" : uur < 18 ? "Goedemiddag" : "Goedenavond";
+}
+
 /** Kort label op een tegel, bv. "Ma 15". */
 export function dagKort(datum: string): string {
   const naam = dagnaam(datum);

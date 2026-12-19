@@ -7,7 +7,9 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "Gezinshelper",
     description: "Eten, plannen, samen. Zonder gedoe.",
     lang: "nl",
-    start_url: "/",
+    // De id blijft "/", anders ziet een gsm waar de app al op staat dit als een andere app.
+    id: "/",
+    start_url: "/vandaag",
     scope: "/",
     display: "standalone",
     background_color: "#FFF4E4",

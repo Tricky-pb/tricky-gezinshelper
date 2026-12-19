@@ -44,7 +44,7 @@ async function Inhoud() {
         <Link href="/gerechten" className={knopKlasse("rand")}>
           📖 Gerechten
         </Link>
-        <Link href="/instellingen" className={knopKlasse("rand")}>
+        <Link href="/instellingen#weekmenu" className={knopKlasse("rand")}>
           ⚙️ Instellen
         </Link>
       </div>

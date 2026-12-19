@@ -28,5 +28,5 @@ export async function gezinJoinen(_prev: JoinState, formData: FormData): Promise
 export async function codeVernieuwen(formData: FormData) {
   const supabase = await createClient();
   await supabase.rpc("gezin_code_vernieuwen", { gezin: String(formData.get("gezin") ?? "") });
-  revalidatePath("/");
+  revalidatePath("/instellingen");
 }

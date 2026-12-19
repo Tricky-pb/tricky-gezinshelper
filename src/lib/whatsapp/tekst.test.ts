@@ -2,13 +2,41 @@ import { agendaDagen } from "@/lib/planning/agenda";
 import { takenInWeek } from "@/lib/planning/taken";
 import { bouwLijst } from "@/lib/winkellijst/lijst";
 import { describe, expect, it } from "vitest";
-import { kop, agendaTekst, gewonnenTekst, menuTekst, takenTekst, winkellijstTekst, uitnodigingTekst, waLink } from "./tekst";
+import { kop, agendaTekst, gewonnenTekst, menuTekst, takenTekst, vandaagTekst, winkellijstTekst, uitnodigingTekst, waLink } from "./tekst";
 
 describe("WhatsApp-teksten", () => {
   it("heeft de vaste kop met scheidingslijn", () => {
     expect(kop("🛒 Winkellijst · 15 – 21 december")).toBe(
       "❤️ *TRICKY GEZINSHELPER* ❤️\n_🛒 Winkellijst · 15 – 21 december_\n━━━━━━━━━━━━━━━━",
     );
+  });
+
+  it("maakt het bericht van vandaag, en laat lege delen weg", () => {
+    const leden = [{ id: "a", naam: "An" }];
+    const leeg = agendaDagen("2026-12-19", [], [], null, "2026-12-19")[0];
+    const dag = agendaDagen(
+      "2026-12-19",
+      [{ id: "1", titel: "Zwemles", datum: "2026-12-19", van: "16:30", tot: "17:15", wie: ["a"], klaar: false }],
+      [{ id: "2", titel: "Ramen wassen", dag: 5, weekStart: "2026-12-14", wie: [], herhalend: false, klaarWeek: "2026-12-14" }],
+      null,
+      "2026-12-19",
+    )[0];
+    expect(vandaagTekst(dag, { soort: "vis", naam: "Zalm", glutenvrijAangepast: true }, leden).split("\n").slice(1)).toEqual([
+      "_☀️ Vandaag · zaterdag 19 december_",
+      "━━━━━━━━━━━━━━━━",
+      "",
+      "🐟 *Eten*",
+      "> Zalm _(glutenvrij)_",
+      "",
+      "⏰ *Gepland*",
+      "> 16:30 – 17:15 Zwemles · An",
+      "",
+      "📌 *Taken*",
+      "> Ramen wassen ✅",
+      "",
+      "💜 _Fijne dag!_ 💜",
+    ]);
+    expect(vandaagTekst(leeg, null, leden)).not.toContain("*Taken*");
   });
 
   it("maakt de uitnodiging met de link", () => {

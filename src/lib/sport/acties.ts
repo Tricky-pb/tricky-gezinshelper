@@ -14,6 +14,7 @@ const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 function klaar(error: unknown): SportUitslag {
   revalidatePath("/sport");
+  revalidatePath("/vandaag");
   return error ? MISLUKT : {};
 }
 

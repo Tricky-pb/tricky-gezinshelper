@@ -3,10 +3,10 @@ import { startTransition, useOptimistic, useRef, useState } from "react";
 import { Avatar } from "@/components/Avatar";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
+import { Ring } from "@/components/Ring";
 import { dagKort, dagnaam, plusDagen } from "@/lib/datum";
 import { sportLoggen, sportToevoegen, sportWissen, zetSportDoel, type SportUitslag } from "@/lib/sport/acties";
 import { gedaan, MAX_DOEL, weekTekst, type Sport as SportSoort, type SportLid, type SportLog } from "@/lib/sport/sport";
-import { Ring } from "./Ring";
 
 type Props = { leden: SportLid[]; sporten: SportSoort[]; logs: SportLog[]; ikId: string | null; week: string; vandaag: string };
 type Stand = Pick<Props, "leden" | "sporten" | "logs">;
