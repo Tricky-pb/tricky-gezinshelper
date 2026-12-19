@@ -82,7 +82,7 @@ RLS: iedereen in het gezin leest de leden. De beheerder voegt leden toe, wijzigt
 Migratie: `supabase/migrations/20261215163031_gezinnen.sql` (stap 1.4).
 
 - `is_gezinslid(g uuid)` en `is_beheerder(g uuid)` – security definer, voor de RLS-regels.
-- `gezin_maken(naam text, leden jsonb) returns uuid` – security definer. Maakt het gezin, een uitnodigingscode, de gezinsleden, koppelt de aanroeper als beheerder, en zet de standaard taaksjablonen, sporten, streak en beloningen klaar (dat laatste komt erbij in stap 4.1 en 5.1; nu een TODO in de functie). `leden` is een lijst zoals `[{"naam":"Patriek","kleur":0,"sport_doel":3,"ik":true},{"naam":"Lotte","kleur":1}]`; het lid met `"ik": true` is de aanroeper (zonder `ik` het eerste lid). Hoogstens 12 leden. Faalt als de gebruiker al in een gezin zit.
+- `gezin_maken(naam text, leden jsonb) returns uuid` – security definer. Maakt het gezin, een uitnodigingscode, de gezinsleden, koppelt de aanroeper als beheerder, en zet de standaard taaksjablonen, sporten, streak en beloningen klaar (met de interne functie `gezin_standaarden`; sporten, streak en beloningen volgen in stap 5.1). `leden` is een lijst zoals `[{"naam":"Patriek","kleur":0,"sport_doel":3,"ik":true},{"naam":"Lotte","kleur":1}]`; het lid met `"ik": true` is de aanroeper (zonder `ik` het eerste lid). Hoogstens 12 leden. Faalt als de gebruiker al in een gezin zit.
 - `gezin_joinen(code text, gezinslid_id uuid default null) returns uuid` – security definer. Zoekt het gezin bij de code, koppelt `auth.uid()` aan het gekozen gezinslid zonder login (of maakt een nieuw lid). Faalt als de gebruiker al in een gezin zit. Een nieuw lid krijgt als naam `naam` uit de gebruikersgegevens of het deel van het e-mailadres voor de `@`; hij past dat daarna zelf aan. De code is niet hoofdlettergevoelig.
 - `gezin_info(code text) returns jsonb` – security definer, voor de join-pagina (na het inloggen): `{"naam": "Gezin Bleys", "leden": [{"id": "…", "naam": "Lotte", "kleur": 1}]}` met alleen de leden zonder login, of `null` bij een onbekende code.
 - `gezin_code_vernieuwen(gezin uuid) returns text` – security definer, alleen voor de beheerder: maakt een nieuwe uitnodigingscode (de oude link werkt dan niet meer).
@@ -174,13 +174,15 @@ Functie `winkellijst_vinken(gezin uuid, items jsonb, in_huis boolean)` (security
 
 ## Taken en agenda
 
+Migratie: `supabase/migrations/20261219090000_planning.sql` (stap 4.1). RLS: alleen het eigen gezin. `wie` mag alleen leden van het eigen gezin bevatten (trigger `wie_bewaken`); een lid dat later gewist is, slaat de app over. `taken` en `activiteiten` staan in Realtime en worden zacht gewist (`gewist`), want een echte delete meldt Realtime niet per gezin.
+
 ### `taak_sjablonen`
 
 | Kolom | Type | Uitleg |
 | --- | --- | --- |
 | `id` | uuid, PK | |
 | `gezin_id` | uuid | |
-| `titel` | text | bv. "Hout naar binnen halen" |
+| `titel` | text | bv. "Hout naar binnen halen"; één keer per gezin (hoofdletters tellen niet) |
 | `volgorde` | smallint | |
 
 ### `taken`
@@ -191,10 +193,11 @@ Functie `winkellijst_vinken(gezin uuid, items jsonb, in_huis boolean)` (security
 | `gezin_id` | uuid | |
 | `titel` | text | |
 | `dag` | smallint, 0–6 | Maandag = 0 |
-| `week_start` | date, nullable | Leeg bij een herhalende taak |
+| `week_start` | date, nullable | Maandag van de week; leeg bij een herhalende taak |
 | `wie` | uuid[] | Gezinsleden |
 | `herhalend` | boolean, default false | Elke week opnieuw open |
-| `klaar_week` | date, nullable | Maandag van de week waarin de taak afgevinkt is; een herhalende taak is open als `klaar_week` niet deze week is |
+| `klaar_week` | date, nullable | Maandag van de week waarin de taak afgevinkt is; een herhalende taak is open als `klaar_week` vóór deze week ligt, een eenmalige als hij leeg is |
+| `gewist` | boolean, default false | |
 | `created_at` | timestamptz | |
 
 ### `activiteiten`
@@ -206,9 +209,10 @@ Functie `winkellijst_vinken(gezin uuid, items jsonb, in_huis boolean)` (security
 | `titel` | text | |
 | `datum` | date | |
 | `van` | time, nullable | |
-| `tot` | time, nullable | |
+| `tot` | time, nullable | Alleen met `van`; vroeger dan `van` = de dag erna |
 | `wie` | uuid[] | |
 | `klaar` | boolean, default false | |
+| `gewist` | boolean, default false | |
 | `created_at` | timestamptz | |
 
 ---

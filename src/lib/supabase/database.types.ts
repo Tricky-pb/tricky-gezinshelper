@@ -39,6 +39,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      activiteiten: {
+        Row: {
+          created_at: string
+          datum: string
+          gewist: boolean
+          gezin_id: string
+          id: string
+          klaar: boolean
+          titel: string
+          tot: string | null
+          van: string | null
+          wie: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          datum: string
+          gewist?: boolean
+          gezin_id: string
+          id?: string
+          klaar?: boolean
+          titel: string
+          tot?: string | null
+          van?: string | null
+          wie?: string[]
+        }
+        Update: {
+          created_at?: string
+          datum?: string
+          gewist?: boolean
+          gezin_id?: string
+          id?: string
+          klaar?: boolean
+          titel?: string
+          tot?: string | null
+          van?: string | null
+          wie?: string[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "activiteiten_gezin_id_fkey"
+            columns: ["gezin_id"]
+            isOneToOne: false
+            referencedRelation: "gezinnen"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       gerecht_voorkeuren: {
         Row: {
           created_at: string
@@ -215,6 +263,87 @@ export type Database = {
           },
         ]
       }
+      taak_sjablonen: {
+        Row: {
+          created_at: string
+          gezin_id: string
+          id: string
+          titel: string
+          volgorde: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          gezin_id: string
+          id?: string
+          titel: string
+          volgorde?: number
+        }
+        Update: {
+          created_at?: string
+          gezin_id?: string
+          id?: string
+          titel?: string
+          volgorde?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "taak_sjablonen_gezin_id_fkey"
+            columns: ["gezin_id"]
+            isOneToOne: false
+            referencedRelation: "gezinnen"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      taken: {
+        Row: {
+          created_at: string
+          dag: number
+          gewist: boolean
+          gezin_id: string
+          herhalend: boolean
+          id: string
+          klaar_week: string | null
+          titel: string
+          week_start: string | null
+          wie: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          dag: number
+          gewist?: boolean
+          gezin_id: string
+          herhalend?: boolean
+          id?: string
+          klaar_week?: string | null
+          titel: string
+          week_start?: string | null
+          wie?: string[]
+        }
+        Update: {
+          created_at?: string
+          dag?: number
+          gewist?: boolean
+          gezin_id?: string
+          herhalend?: boolean
+          id?: string
+          klaar_week?: string | null
+          titel?: string
+          week_start?: string | null
+          wie?: string[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "taken_gezin_id_fkey"
+            columns: ["gezin_id"]
+            isOneToOne: false
+            referencedRelation: "gezinnen"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       weekmenu: {
         Row: {
           created_at: string
@@ -327,6 +456,7 @@ export type Database = {
         Returns: string
       }
       gezin_maken: { Args: { leden: Json; naam: string }; Returns: string }
+      gezin_standaarden: { Args: { g: string }; Returns: undefined }
       is_beheerder: { Args: { g: string }; Returns: boolean }
       is_eigen_gezinsmap: { Args: { pad: string }; Returns: boolean }
       is_gezinslid: { Args: { g: string }; Returns: boolean }
