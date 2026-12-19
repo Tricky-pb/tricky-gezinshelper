@@ -6,7 +6,9 @@ import { Kop } from "@/components/Kop";
 import { NavBar } from "@/components/NavBar";
 import { periode } from "@/lib/datum";
 import { eisGezin } from "@/lib/gezin/server";
+import { uitlegVoorstel } from "@/lib/menu/menu";
 import { getWeekmenu } from "@/lib/menu/server";
+import { NieuwVoorstel } from "./NieuwVoorstel";
 import { Weekmenu } from "./Weekmenu";
 
 export const metadata: Metadata = { title: "Weekmenu · Tricky Gezinshelper" };
@@ -21,9 +23,15 @@ async function Inhoud() {
         {ctx.gezin.glutenvrij && " · glutenvrij staat aan"}
       </p>
       <Weekmenu dagen={dagen} gerechten={gerechten} glutenvrij={ctx.gezin.glutenvrij} />
-      <Link href="/gerechten" className={knopKlasse("rand")}>
-        📖 Alle gerechten
-      </Link>
+      <NieuwVoorstel uitleg={uitlegVoorstel(dagen)} />
+      <div className="grid grid-cols-2 gap-3">
+        <Link href="/gerechten" className={knopKlasse("rand")}>
+          📖 Gerechten
+        </Link>
+        <Link href="/instellingen" className={knopKlasse("rand")}>
+          ⚙️ Instellen
+        </Link>
+      </div>
     </>
   );
 }

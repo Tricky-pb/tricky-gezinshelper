@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { plusDagen, VRIJDAG, weekdag } from "@/lib/datum";
 import type { Soort } from "@/lib/gerechten/gerecht";
-import { kiesGerecht, leesAantallen, maakVoorstel, STANDAARD_AANTALLEN, type Kandidaat, type MenuDag } from "./menu";
+import { kiesGerecht, leesAantallen, maakVoorstel, STANDAARD_AANTALLEN, uitlegAantallen, uitlegVoorstel, VOORKEUZES, VRIJE_DAGEN, type Kandidaat, type MenuDag } from "./menu";
 
 /** Vaste reeks "willekeurige" getallen, zodat een test altijd hetzelfde doet. */
 function zaad(n: number) {
@@ -110,6 +110,19 @@ describe("weekmenu", () => {
     const opties = { glutenvrij: false, random: () => 0.999999 };
     expect(kiesGerecht([g("a", "vis"), g("b", "vis")], "vis", { ...opties, gebruikt: new Set(["b"]) })!.id).toBe("a");
     expect(kiesGerecht([g("a", "vis")], "kip", opties)).toBeNull();
+  });
+
+  it("schrijft de uitleg bij de knoppen", () => {
+    const dag = (vast: boolean, gerecht: unknown = {}) => ({ vast, gerecht });
+    const vijf = Array.from({ length: 5 }, () => dag(false));
+    expect(uitlegVoorstel([...vijf, dag(false), dag(false)])).toBe("vervangt alle 7");
+    expect(uitlegVoorstel([...vijf, dag(true), dag(true)])).toBe("5 nieuwe, 2 blijven staan");
+    expect(uitlegVoorstel([...vijf, dag(false), dag(true)])).toBe("6 nieuwe, 1 blijft staan");
+    expect(uitlegVoorstel([...vijf, dag(false), dag(true, null)])).toBe("vervangt alle 7");
+    for (const { aantallen: a } of VOORKEUZES) expect(a.vis + a.veg + a.kip + a.vlees).toBe(VRIJE_DAGEN);
+    expect(uitlegAantallen(STANDAARD_AANTALLEN)).toContain("Samen 6 dagen");
+    expect(uitlegAantallen({ vis: 2, veg: 2, kip: 1, vlees: 0 })).toContain("vult 1 dag zelf aan");
+    expect(uitlegAantallen({ vis: 3, veg: 3, kip: 1, vlees: 1 })).toContain("vallen er 2 weg");
   });
 
   it("leest de aantallen veilig uit de database", () => {

@@ -64,6 +64,7 @@ Voorkeuzes voor de aantallen: Standaard (vis 2, veg 2, kip 1, vlees 1), Meer vis
 Handelingen per dag: **Wissel** (ander gerecht van dezelfde soort), **Kies** (zelf een gerecht kiezen uit de lijst), **Recept**, **punaise** (vast of los), **verslepen** (twee dagen wisselen; met het toetsenbord via de pijltjes), **op winkellijst** aan of uit.
 Een tik op de tegel opent het paneel met Wissel, Kies zelf, winkellijst en recept; punaise en greep staan op de tegel zelf. Wissel neemt nooit een gerecht dat al op het menu staat. Kies je een gerecht van een andere soort, dan volgt de kleur van de dag. Staat glutenvrij aan en past een gerecht niet, dan staat er "niet glutenvrij" op de tegel.
 De knop Nieuw voorstel toont "vervangt alle 7" of "5 nieuwe, 2 blijven staan".
+Instellen (`/instellingen`): aantal dagen per soort met plus en min (0 tot 6), de voorkeuzes en glutenvrij. Dat geldt voor het hele gezin, vanaf het volgende voorstel; het menu van nu blijft staan. Samen meer of minder dan 6 dagen mag: de app zegt wat er dan gebeurt. Gezin, leden, uitnodigen en thema staan voorlopig nog op `/`.
 
 Tests: vastgezette dagen blijven, vrijdag is friet, geen twee dezelfde soorten na elkaar als het kan, geen gerecht twee keer in een week, glutenvrij-filter, gewichten (statistisch over 1000 trekkingen).
 

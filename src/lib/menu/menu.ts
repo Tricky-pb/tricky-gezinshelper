@@ -107,3 +107,34 @@ export function maakVoorstel({ datums, behoud, gerechten, aantallen, glutenvrij,
       return { datum, soort, gerecht_id: gerecht?.id ?? null, glutenvrij_aangepast: !!gerecht && moetAangepast(glutenvrij, gerecht) };
     });
 }
+
+/** Dagen om zelf te verdelen: alles behalve vrijdag. */
+export const VRIJE_DAGEN = 6;
+
+export const VOORKEUZES: { naam: string; aantallen: Aantallen }[] = [
+  { naam: "Standaard", aantallen: STANDAARD_AANTALLEN },
+  { naam: "Meer vis", aantallen: { vis: 3, veg: 1, kip: 1, vlees: 1 } },
+  { naam: "Meer vegetarisch", aantallen: { vis: 1, veg: 3, kip: 1, vlees: 1 } },
+  { naam: "Meer kip", aantallen: { vis: 1, veg: 2, kip: 2, vlees: 1 } },
+];
+
+export function zelfdeAantallen(a: Aantallen, b: Aantallen): boolean {
+  return MENU_SOORTEN.every((s) => a[s] === b[s]);
+}
+
+/** Zin onder de plus- en minknoppen. */
+export function uitlegAantallen(a: Aantallen): string {
+  const som = MENU_SOORTEN.reduce((n, s) => n + a[s], 0);
+  const dagen = (n: number) => `${n} ${n === 1 ? "dag" : "dagen"}`;
+  if (som === VRIJE_DAGEN) return "Samen 6 dagen, en vrijdag is frietdag.";
+  if (som < VRIJE_DAGEN) return `Samen ${dagen(som)} van de 6. De app vult ${dagen(VRIJE_DAGEN - som)} zelf aan.`;
+  return `Samen ${dagen(som)}, maar er zijn er 6. Elke week ${som === VRIJE_DAGEN + 1 ? "valt" : "vallen"} er ${som - VRIJE_DAGEN} weg.`;
+}
+
+/** Zin op de knop Nieuw voorstel. */
+export function uitlegVoorstel(dagen: { vast: boolean; gerecht: unknown }[]): string {
+  const vast = dagen.filter((d) => d.vast && d.gerecht).length;
+  const nieuw = dagen.length - vast;
+  if (!vast) return `vervangt alle ${nieuw}`;
+  return `${nieuw} ${nieuw === 1 ? "nieuw" : "nieuwe"}, ${vast} ${vast === 1 ? "blijft" : "blijven"} staan`;
+}
