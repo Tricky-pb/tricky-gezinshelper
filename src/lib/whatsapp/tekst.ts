@@ -44,6 +44,11 @@ export function winkellijstTekst(items: LijstItem[], van: string, tot: string): 
 
 const SOORT_EMOJI: Record<Soort, string> = { vis: "🐟", veg: "🥦", kip: "🍗", vlees: "🥩", friet: "🍟" };
 
+/** De beloning van de sportstreak is gewonnen. */
+export function gewonnenTekst(beloning: { emoji: string; naam: string }): string {
+  return [kop("🔥 Sportstreak"), "", `🎉 *${beloning.emoji} ${beloning.naam} is vrijgespeeld!* 🎉`, "", "_Tijd om dat te vieren._"].join("\n");
+}
+
 const namenVan = (wie: string[], leden: { id: string; naam: string }[]) => {
   const namen = leden.filter((l) => wie.includes(l.id)).map((l) => l.naam);
   return namen.length ? ` · ${namen.join(", ")}` : "";

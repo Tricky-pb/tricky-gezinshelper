@@ -2,7 +2,7 @@ import { agendaDagen } from "@/lib/planning/agenda";
 import { takenInWeek } from "@/lib/planning/taken";
 import { bouwLijst } from "@/lib/winkellijst/lijst";
 import { describe, expect, it } from "vitest";
-import { kop, agendaTekst, menuTekst, takenTekst, winkellijstTekst, uitnodigingTekst, waLink } from "./tekst";
+import { kop, agendaTekst, gewonnenTekst, menuTekst, takenTekst, winkellijstTekst, uitnodigingTekst, waLink } from "./tekst";
 
 describe("WhatsApp-teksten", () => {
   it("heeft de vaste kop met scheidingslijn", () => {
@@ -115,6 +115,12 @@ describe("WhatsApp-teksten", () => {
       );
       expect(takenTekst([], leden, "2026-12-14", "2026-12-19")).toContain("_Geen taken gepland._");
     });
+  });
+
+  it("viert een gewonnen beloning", () => {
+    expect(gewonnenTekst({ emoji: "🍣", naam: "Sushi-avond" })).toBe(
+      "❤️ *TRICKY GEZINSHELPER* ❤️\n_🔥 Sportstreak_\n━━━━━━━━━━━━━━━━\n\n🎉 *🍣 Sushi-avond is vrijgespeeld!* 🎉\n\n_Tijd om dat te vieren._",
+    );
   });
 
   it("codeert de tekst voor wa.me", () => {

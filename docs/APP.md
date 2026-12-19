@@ -197,7 +197,8 @@ Taken (`takenTekst`), alleen de dagen met taken: titel `_✅ Taken · 14 – 20 
   - `goed >= weken van de beloning`: beloning gewonnen, `beste` bijwerken
   - hoogstens 8 weken terug; een week zonder sport telt als gemist
   - zonder gekozen beloning, of zolang een gewonnen beloning niet vervangen is, staat de streak stil
-- Beloningen: 🍣 Sushi-avond (5 weken), 🎳 Bowling (5), 🎬 Film-avond (4), 🏰 Maand Disney+ (6), 📺 Maand Netflix (6). Het gezin kan ze aanpassen.
+- Beloningen: 🍣 Sushi-avond (5 weken), 🎳 Bowling (5), 🎬 Film-avond (4), 🏰 Maand Disney+ (6), 📺 Maand Netflix (6). Het gezin kan ze aanpassen met de knop "Beloningen" op Sport: een andere kiezen (na bevestiging, want de telling begint opnieuw), het aantal weken (1–12), zelf een beloning toevoegen of wissen, en hoeveel weken je mag missen (0–4).
+- Winscherm: bovenaan Sport met de beloning, "Vertel het in WhatsApp" (`gewonnenTekst`) en "Kies een nieuwe beloning". Tot dan staat de streak stil.
 
 ## Huisstijl
 

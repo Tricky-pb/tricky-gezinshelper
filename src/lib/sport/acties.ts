@@ -4,6 +4,7 @@ import { isDatum, vandaag } from "@/lib/datum";
 import { eisGezin } from "@/lib/gezin/server";
 import { maandagVan } from "@/lib/planning/taken";
 import { MAX_DOEL } from "./sport";
+import { MAX_GEMIST, MAX_WEKEN } from "./streak";
 
 /** `fout` is een zin voor op het scherm. */
 export type SportUitslag = { fout?: string };
@@ -53,5 +54,48 @@ export async function zetSportDoel(lidId: string, doel: number): Promise<SportUi
   if (sluitFout) return MISLUKT;
   const { data, error } = await supabase.from("gezinsleden").update({ sport_doel: doel }).match({ gezin_id: gezin.id, id: lidId }).select("id");
   if (!error && !data.length) return { fout: "Alleen de beheerder kan het doel van iemand anders aanpassen." };
+  return klaar(error);
+}
+
+/** Voor een beloning gaan. Een andere beloning kiezen begint de telling opnieuw. */
+export async function beloningKiezen(id: string): Promise<SportUitslag> {
+  if (!UUID.test(id)) return MISLUKT;
+  const { supabase, gezin } = await eisGezin();
+  const { error } = await supabase.rpc("beloning_kiezen", { gezin: gezin.id, beloning: id });
+  return klaar(error);
+}
+
+const isWeken = (n: unknown): n is number => Number.isInteger(n) && (n as number) >= 1 && (n as number) <= MAX_WEKEN;
+
+export async function beloningToevoegen(b: { emoji: string; naam: string; weken: number }): Promise<SportUitslag> {
+  const naam = String(b.naam).trim();
+  if (!naam) return { fout: "Geef de beloning een naam." };
+  if (naam.length > 60) return { fout: "De naam is te lang (hoogstens 60 tekens)." };
+  if (!isWeken(b.weken)) return { fout: `Kies 1 tot ${MAX_WEKEN} weken.` };
+  const { supabase, gezin } = await eisGezin();
+  const emoji = String(b.emoji).trim().slice(0, 16) || "⭐";
+  const { error } = await supabase.from("beloningen").insert({ gezin_id: gezin.id, naam, emoji, weken: b.weken, volgorde: 100 });
+  return klaar(error);
+}
+
+export async function zetBeloningWeken(id: string, weken: number): Promise<SportUitslag> {
+  if (!UUID.test(id) || !isWeken(weken)) return MISLUKT;
+  const { supabase, gezin } = await eisGezin();
+  const { error } = await supabase.from("beloningen").update({ weken }).match({ gezin_id: gezin.id, id });
+  return klaar(error);
+}
+
+export async function beloningWissen(id: string): Promise<SportUitslag> {
+  if (!UUID.test(id)) return MISLUKT;
+  const { supabase, gezin } = await eisGezin();
+  const { error } = await supabase.from("beloningen").delete().match({ gezin_id: gezin.id, id });
+  if (error?.code === "23503") return { fout: "Daar gaan jullie nu voor. Kies eerst een andere beloning." };
+  return klaar(error);
+}
+
+export async function zetMaxGemist(n: number): Promise<SportUitslag> {
+  if (!Number.isInteger(n) || n < 0 || n > MAX_GEMIST) return MISLUKT;
+  const { supabase, gezin } = await eisGezin();
+  const { error } = await supabase.from("streaks").update({ max_gemist: n }).eq("gezin_id", gezin.id);
   return klaar(error);
 }
