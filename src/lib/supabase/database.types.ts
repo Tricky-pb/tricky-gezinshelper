@@ -87,6 +87,45 @@ export type Database = {
           },
         ]
       }
+      beloningen: {
+        Row: {
+          created_at: string
+          emoji: string
+          gezin_id: string
+          id: string
+          naam: string
+          volgorde: number
+          weken: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          emoji?: string
+          gezin_id: string
+          id?: string
+          naam: string
+          volgorde?: number
+          weken: number
+        }
+        Update: {
+          created_at?: string
+          emoji?: string
+          gezin_id?: string
+          id?: string
+          naam?: string
+          volgorde?: number
+          weken?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "beloningen_gezin_id_fkey"
+            columns: ["gezin_id"]
+            isOneToOne: false
+            referencedRelation: "gezinnen"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       gerecht_voorkeuren: {
         Row: {
           created_at: string
@@ -258,6 +297,157 @@ export type Database = {
             foreignKeyName: "gezinsleden_gezin_id_fkey"
             columns: ["gezin_id"]
             isOneToOne: false
+            referencedRelation: "gezinnen"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sport_logs: {
+        Row: {
+          created_at: string
+          datum: string
+          gewist: boolean
+          gezin_id: string
+          gezinslid_id: string
+          id: string
+          sport_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          datum: string
+          gewist?: boolean
+          gezin_id: string
+          gezinslid_id: string
+          id?: string
+          sport_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          datum?: string
+          gewist?: boolean
+          gezin_id?: string
+          gezinslid_id?: string
+          id?: string
+          sport_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sport_logs_gezin_id_fkey"
+            columns: ["gezin_id"]
+            isOneToOne: false
+            referencedRelation: "gezinnen"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sport_logs_gezinslid_id_fkey"
+            columns: ["gezinslid_id"]
+            isOneToOne: false
+            referencedRelation: "gezinsleden"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sport_logs_sport_id_fkey"
+            columns: ["sport_id"]
+            isOneToOne: false
+            referencedRelation: "sporten"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sporten: {
+        Row: {
+          created_at: string
+          gewist: boolean
+          gezin_id: string
+          id: string
+          naam: string
+          volgorde: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          gewist?: boolean
+          gezin_id: string
+          id?: string
+          naam: string
+          volgorde?: number
+        }
+        Update: {
+          created_at?: string
+          gewist?: boolean
+          gezin_id?: string
+          id?: string
+          naam?: string
+          volgorde?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sporten_gezin_id_fkey"
+            columns: ["gezin_id"]
+            isOneToOne: false
+            referencedRelation: "gezinnen"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      streaks: {
+        Row: {
+          beloning_id: string | null
+          bericht: string | null
+          beste: number
+          gemist: number
+          gewonnen_id: string | null
+          gezin_id: string
+          goed: number
+          laatste_week: string
+          max_gemist: number
+          reeks: boolean[]
+        }
+        ComputedFields: never
+        Insert: {
+          beloning_id?: string | null
+          bericht?: string | null
+          beste?: number
+          gemist?: number
+          gewonnen_id?: string | null
+          gezin_id: string
+          goed?: number
+          laatste_week: string
+          max_gemist?: number
+          reeks?: boolean[]
+        }
+        Update: {
+          beloning_id?: string | null
+          bericht?: string | null
+          beste?: number
+          gemist?: number
+          gewonnen_id?: string | null
+          gezin_id?: string
+          goed?: number
+          laatste_week?: string
+          max_gemist?: number
+          reeks?: boolean[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "streaks_beloning_id_fkey"
+            columns: ["beloning_id"]
+            isOneToOne: false
+            referencedRelation: "beloningen"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "streaks_gewonnen_id_fkey"
+            columns: ["gewonnen_id"]
+            isOneToOne: false
+            referencedRelation: "beloningen"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "streaks_gezin_id_fkey"
+            columns: ["gezin_id"]
+            isOneToOne: true
             referencedRelation: "gezinnen"
             referencedColumns: ["id"]
           },
@@ -456,6 +646,7 @@ export type Database = {
         Returns: string
       }
       gezin_maken: { Args: { leden: Json; naam: string }; Returns: string }
+      gezin_standaard_sport: { Args: { g: string }; Returns: undefined }
       gezin_standaarden: { Args: { g: string }; Returns: undefined }
       is_beheerder: { Args: { g: string }; Returns: boolean }
       is_eigen_gezinsmap: { Args: { pad: string }; Returns: boolean }
@@ -463,6 +654,16 @@ export type Database = {
       nieuwe_uitnodigingscode: {
         Args: Record<PropertyKey, never>
         Returns: string
+      }
+      sport_loggen: {
+        Args: {
+          dag: string
+          gedaan: boolean
+          gezin: string
+          gezinslid: string
+          sport: string
+        }
+        Returns: undefined
       }
       weekmenu_opslaan: {
         Args: { dagen: Json; gezin: string; vervang: boolean }

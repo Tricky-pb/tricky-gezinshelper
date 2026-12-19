@@ -82,7 +82,7 @@ RLS: iedereen in het gezin leest de leden. De beheerder voegt leden toe, wijzigt
 Migratie: `supabase/migrations/20261215163031_gezinnen.sql` (stap 1.4).
 
 - `is_gezinslid(g uuid)` en `is_beheerder(g uuid)` – security definer, voor de RLS-regels.
-- `gezin_maken(naam text, leden jsonb) returns uuid` – security definer. Maakt het gezin, een uitnodigingscode, de gezinsleden, koppelt de aanroeper als beheerder, en zet de standaard taaksjablonen, sporten, streak en beloningen klaar (met de interne functie `gezin_standaarden`; sporten, streak en beloningen volgen in stap 5.1). `leden` is een lijst zoals `[{"naam":"Patriek","kleur":0,"sport_doel":3,"ik":true},{"naam":"Lotte","kleur":1}]`; het lid met `"ik": true` is de aanroeper (zonder `ik` het eerste lid). Hoogstens 12 leden. Faalt als de gebruiker al in een gezin zit.
+- `gezin_maken(naam text, leden jsonb) returns uuid` – security definer. Maakt het gezin, een uitnodigingscode, de gezinsleden, koppelt de aanroeper als beheerder, en zet de standaard taaksjablonen, sporten, streak en beloningen klaar (met de interne functies `gezin_standaarden` en `gezin_standaard_sport`). `leden` is een lijst zoals `[{"naam":"Patriek","kleur":0,"sport_doel":3,"ik":true},{"naam":"Lotte","kleur":1}]`; het lid met `"ik": true` is de aanroeper (zonder `ik` het eerste lid). Hoogstens 12 leden. Faalt als de gebruiker al in een gezin zit.
 - `gezin_joinen(code text, gezinslid_id uuid default null) returns uuid` – security definer. Zoekt het gezin bij de code, koppelt `auth.uid()` aan het gekozen gezinslid zonder login (of maakt een nieuw lid). Faalt als de gebruiker al in een gezin zit. Een nieuw lid krijgt als naam `naam` uit de gebruikersgegevens of het deel van het e-mailadres voor de `@`; hij past dat daarna zelf aan. De code is niet hoofdlettergevoelig.
 - `gezin_info(code text) returns jsonb` – security definer, voor de join-pagina (na het inloggen): `{"naam": "Gezin Bleys", "leden": [{"id": "…", "naam": "Lotte", "kleur": 1}]}` met alleen de leden zonder login, of `null` bij een onbekende code.
 - `gezin_code_vernieuwen(gezin uuid) returns text` – security definer, alleen voor de beheerder: maakt een nieuwe uitnodigingscode (de oude link werkt dan niet meer).
@@ -219,14 +219,17 @@ Migratie: `supabase/migrations/20261219090000_planning.sql` (stap 4.1). RLS: all
 
 ## Sport
 
+Migratie: `supabase/migrations/20261219100000_sport.sql` (stap 5.1). RLS: alleen het eigen gezin. `sport_logs` en `streaks` staan in Realtime.
+
 ### `sporten`
 
 | Kolom | Type | Uitleg |
 | --- | --- | --- |
 | `id` | uuid, PK | |
 | `gezin_id` | uuid | |
-| `naam` | text | Standaard: Crosstrainen, Rugoefeningen, Badminton, Dansen, Roeien, Wandelen, Fietsen, Boksen, Pingpong |
+| `naam` | text | Standaard: Crosstrainen, Rugoefeningen, Badminton, Dansen, Roeien, Wandelen, Fietsen, Boksen, Pingpong; één keer per gezin |
 | `volgorde` | smallint | |
+| `gewist` | boolean, default false | Zacht, zodat oude logs hun sport houden |
 
 ### `sport_logs`
 
@@ -237,26 +240,26 @@ Migratie: `supabase/migrations/20261219090000_planning.sql` (stap 4.1). RLS: all
 | `gezinslid_id` | uuid, FK → `gezinsleden.id` on delete cascade | |
 | `datum` | date | |
 | `sport_id` | uuid, nullable, FK → `sporten.id` on delete set null | |
+| `gewist` | boolean, default false | Terug uitgevinkt (een echte delete meldt Realtime niet per gezin) |
 | `created_at` | timestamptz | |
 
-Unique `(gezinslid_id, datum, sport_id)`.
+Unique `(gezinslid_id, datum, sport_id)`. Een trigger (`sport_log_bewaken`) controleert dat gezinslid en sport bij het gezin horen. De app vinkt af met `sport_loggen(gezin, gezinslid, sport, dag, gedaan)`.
 
 ### `streaks`
 
-Eén rij per gezin.
+Eén rij per gezin. De app past alleen `max_gemist` rechtstreeks aan; de rest verandert in databasefuncties.
 
 | Kolom | Type | Uitleg |
 | --- | --- | --- |
 | `gezin_id` | uuid, PK | |
-| `nodig` | smallint, default 5 | Reserve; het aantal weken komt uit de gekozen beloning |
-| `max_gemist` | smallint, default 2 | Zoveel weken mag je missen; één meer en de streak breekt |
+| `max_gemist` | smallint, 0–4, default 2 | Zoveel weken mag je missen; één meer en de streak breekt |
 | `beloning_id` | uuid, nullable | De beloning waar jullie nu voor gaan |
 | `goed` | smallint, default 0 | Weken waarin iedereen zijn doel haalde |
 | `gemist` | smallint, default 0 | |
 | `reeks` | boolean[] | Per week: gehaald of niet (voor de vlammetjes) |
 | `gewonnen_id` | uuid, nullable | Gewonnen beloning, tot een nieuwe gekozen wordt |
 | `beste` | smallint, default 0 | Langste reeks |
-| `laatste_week` | date | Maandag van de laatst afgesloten week |
+| `laatste_week` | date | Maandag van de laatst afgesloten week. Begint een gezin midden in een week, dan telt die week nog niet mee |
 | `bericht` | text, nullable | bv. "De streak is gebroken. Jullie beginnen opnieuw." |
 
 Functie `streak_afsluiten(gezin uuid)`: sluit alle weken tussen `laatste_week` en de huidige week af volgens de regels in `docs/APP.md` (hoogstens 8 gemiste weken tegelijk). Wordt aangeroepen bij het openen van de app.
@@ -269,4 +272,7 @@ Functie `streak_afsluiten(gezin uuid)`: sluit alle weken tussen `laatste_week` e
 | `gezin_id` | uuid | |
 | `emoji` | text | |
 | `naam` | text | Standaard: Sushi-avond (5), Bowling (5), Film-avond (4), Maand Disney+ (6), Maand Netflix (6) |
-| `weken` | smallint | Aantal goede weken nodig |
+| `weken` | smallint, 1–12 | Aantal goede weken nodig |
+| `volgorde` | smallint | |
+
+De beloning waar jullie voor gaan of die gewonnen is, kan je niet wissen.
