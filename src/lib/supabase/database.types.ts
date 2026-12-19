@@ -270,6 +270,51 @@ export type Database = {
           },
         ]
       }
+      winkellijst_items: {
+        Row: {
+          created_at: string
+          datum: string | null
+          gewist: boolean
+          gezin_id: string
+          id: string
+          in_huis: boolean
+          sleutel: string | null
+          tekst: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          datum?: string | null
+          gewist?: boolean
+          gezin_id: string
+          id?: string
+          in_huis?: boolean
+          sleutel?: string | null
+          tekst: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          datum?: string | null
+          gewist?: boolean
+          gezin_id?: string
+          id?: string
+          in_huis?: boolean
+          sleutel?: string | null
+          tekst?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "winkellijst_items_gezin_id_fkey"
+            columns: ["gezin_id"]
+            isOneToOne: false
+            referencedRelation: "gezinnen"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -295,6 +340,10 @@ export type Database = {
       }
       weekmenu_verwisselen: {
         Args: { dag_a: string; dag_b: string; gezin: string }
+        Returns: undefined
+      }
+      winkellijst_vinken: {
+        Args: { gezin: string; in_huis: boolean; items: Json }
         Returns: undefined
       }
     }
