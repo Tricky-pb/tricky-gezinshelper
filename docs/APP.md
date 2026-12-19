@@ -53,11 +53,11 @@ Overgenomen uit `gen()` en `pick()` in de demo. Dag 0 = maandag, dag 4 = vrijdag
 
 1. **Vastgezette dagen blijven.** Elke dag met `vast = true` en een gerecht houdt dat gerecht. Hun gerechten tellen als "gebruikt", en hun soort telt af van het aantal per soort (behalve friet).
 2. **Soorten verdelen.** Uit `menu_aantallen` (standaard vis 2, veg 2, kip 1, vlees 1) maak je een lijst soorten voor de vrije dagen ma, di, wo, do, za, zo. Te veel soorten: willekeurig inkorten. Te weinig: aanvullen met een willekeurige soort uit de oorspronkelijke lijst (of `veg`).
-3. **Niet twee keer dezelfde soort na elkaar.** Schud de lijst tot 60 keer tot er geen twee dezelfde soorten naast elkaar staan; lukt het niet, neem de eerste schudding.
+3. **Niet twee keer dezelfde soort na elkaar.** Schud de lijst tot 60 keer tot er in de hele week geen twee dezelfde soorten naast elkaar staan, ook niet naast een dag die blijft staan; lukt het niet, neem de schudding met de minste herhalingen.
 4. **Gerecht kiezen per soort.** Kandidaten: gerechten van die soort, nog niet gebruikt deze week, en bij glutenvrij alleen `glutenvrij` of met alternatief. Kies gewogen naar frequentie (6, 3, 1). Geen kandidaat: de dag blijft leeg ("Geen gerecht").
-5. **Vrijdag is frietdag.** Is vrijdag niet vastgezet, kies dan een `friet`-gerecht (gewogen, zonder rekening te houden met de rest van de week).
+5. **Vrijdag is frietdag.** Is vrijdag niet vastgezet, kies dan een `friet`-gerecht (gewogen).
 6. Bij elk gekozen gerecht: `glutenvrij_aangepast = glutenvrij aan en gerecht niet glutenvrij en wel een alternatief`.
-7. Een menu is 7 dagen geldig. Is het ouder, maak dan automatisch een nieuw voorstel bij het openen.
+7. Het menu loopt altijd van vandaag tot en met zes dagen later (Belgische tijd). Bij het openen vult de app alleen de dagen aan die nog geen rij hebben, met dezelfde regels; wat er al staat, blijft en telt mee. Was de app langer dan een week niet open, dan is dat dus een volledig nieuw voorstel.
 
 Voorkeuzes voor de aantallen: Standaard (vis 2, veg 2, kip 1, vlees 1), Meer vis (3, 1, 1, 1), Meer vegetarisch (1, 3, 1, 1), Meer kip (1, 2, 2, 1).
 

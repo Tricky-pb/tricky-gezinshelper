@@ -215,6 +215,61 @@ export type Database = {
           },
         ]
       }
+      weekmenu: {
+        Row: {
+          created_at: string
+          datum: string
+          gerecht_id: string | null
+          gezin_id: string
+          glutenvrij_aangepast: boolean
+          id: string
+          op_winkellijst: boolean
+          soort: string
+          updated_at: string
+          vast: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          datum: string
+          gerecht_id?: string | null
+          gezin_id: string
+          glutenvrij_aangepast?: boolean
+          id?: string
+          op_winkellijst?: boolean
+          soort: string
+          updated_at?: string
+          vast?: boolean
+        }
+        Update: {
+          created_at?: string
+          datum?: string
+          gerecht_id?: string | null
+          gezin_id?: string
+          glutenvrij_aangepast?: boolean
+          id?: string
+          op_winkellijst?: boolean
+          soort?: string
+          updated_at?: string
+          vast?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "weekmenu_gerecht_id_fkey"
+            columns: ["gerecht_id"]
+            isOneToOne: false
+            referencedRelation: "gerechten"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "weekmenu_gezin_id_fkey"
+            columns: ["gezin_id"]
+            isOneToOne: false
+            referencedRelation: "gezinnen"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -233,6 +288,14 @@ export type Database = {
       nieuwe_uitnodigingscode: {
         Args: Record<PropertyKey, never>
         Returns: string
+      }
+      weekmenu_opslaan: {
+        Args: { dagen: Json; gezin: string; vervang: boolean }
+        Returns: undefined
+      }
+      weekmenu_verwisselen: {
+        Args: { dag_a: string; dag_b: string; gezin: string }
+        Returns: undefined
       }
     }
     Enums: {
