@@ -5,8 +5,9 @@ import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { Logo } from "@/components/Logo";
 import { ThemaKeuze } from "@/components/ThemaKeuze";
-import { Tile, type Soort } from "@/components/Tile";
+import { Tile } from "@/components/Tile";
 import { Woordmerk } from "@/components/Woordmerk";
+import type { Soort } from "@/lib/gerechten/gerecht";
 import { GEZINSKLEUREN } from "@/lib/gezin/kleuren";
 import { NavVoorbeeld, SheetVoorbeeld } from "./Voorbeelden";
 

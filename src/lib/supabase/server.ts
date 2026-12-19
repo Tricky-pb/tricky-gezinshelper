@@ -2,12 +2,14 @@
 // Maak per request een nieuwe client; hergebruik hem niet tussen requests.
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import type { Database } from "./database.types";
 import { supabaseKey, supabaseUrl } from "./env";
 
 export async function createClient() {
   const cookieStore = await cookies();
+  await io(); // supabase-js leest meteen de klok; dat mag pas tijdens een request.
 
   return createServerClient<Database>(supabaseUrl(), supabaseKey(), {
     cookies: {

@@ -1,8 +1,9 @@
 // Voorlopige startpagina: het gezin, zijn leden en uitnodigen. Het echte scherm Vandaag komt in stap 6.1.
 import { Suspense } from "react";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Avatar } from "@/components/Avatar";
-import { Button } from "@/components/Button";
+import { Button, knopKlasse } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { ThemaKeuze } from "@/components/ThemaKeuze";
 import { Uitnodigen } from "@/components/Uitnodigen";
@@ -37,6 +38,10 @@ async function Gezin() {
           ))}
         </ul>
       </Card>
+
+      <Link href="/gerechten" className={knopKlasse()}>
+        📖 Gerechten
+      </Link>
 
       <Card className="flex flex-col gap-3">
         <div>
