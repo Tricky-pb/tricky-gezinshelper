@@ -14,6 +14,7 @@ Zwevende onderbalk met vijf knoppen: **Vandaag**, **Menu**, **Taken**, **Agenda*
 | Weekmenu | `/menu` | 7 tegels in twee kolommen vanaf vandaag; vandaag groot met badge "Vandaag" en bereidingstijd. Onderaan: Winkellijst (aantal gerechten) en Nieuw voorstel; daaronder "Alle gerechten" |
 | Recept | `/gerechten/[id]` | Foto in een cirkel, chips, ingrediënten afvinken (doorstrepen), genummerde stappen, glutenvrije aanpassing, frequentie, favoriet, knop Foto vervangen |
 | Gerechten | `/gerechten` | Zoekveld, chips per soort en "♥ Favorieten (n)", tegels met foto, tijd, glutenvrij of glutenvrij*; knoppen + Nieuw en Importeer van link |
+| Demo overnemen | `/instellingen/overnemen` | Gegevens uit de oude demo plakken of als bestand kiezen, bekijken en overnemen |
 | Importeren | `/gerechten/importeren` | Link plakken, recept ophalen, nakijken in het gewone formulier en bewaren |
 | Winkellijst | `/winkellijst` | Items per afdeling, afvinken, eigen item toevoegen, WhatsApp-knop |
 | Taken | `/taken` | Filter per gezinslid (avatars), taken per dag, afvinken, sjablonen, plusknop |
@@ -47,6 +48,23 @@ Geen wachtwoord. Je typt je e-mailadres en krijgt een mail met een link.
 - Receptscherm (`/gerechten/<id>`): foto, hartje, tijd, soort en glutenvrij, de glutenvrije aanpassing, ingrediënten om af te vinken (niet bewaard), genummerde stappen, bron en de frequentie.
 - Eigen gerecht: `/gerechten/nieuw` en `/gerechten/<id>/aanpassen`. Ingrediënten en stappen één per lijn; streepjes en nummers vooraan vallen weg. De foto wordt in de browser verkleind tot 1000 px (JPEG, zonder locatiegegevens) en staat in de privé-bucket `gerechten`; de app toont hem met een link die een uur werkt. Alleen eigen gerechten zijn aan te passen en te verwijderen.
 - Foto vervangen kan bij elk gerecht op het receptscherm. Bij een eigen gerecht verandert de foto van dat gerecht. Standaardgerechten zijn gedeeld met andere gezinnen: daar komt de foto in `gerecht_voorkeuren.foto_path` en ziet alleen het eigen gezin hem. Overal waar een gerecht staat, gaat de foto van het gezin voor. Het oude eigen bestand wordt gewist.
+
+### Gegevens uit de demo overnemen
+
+`/instellingen/overnemen`, met het algoritme in `src/lib/demo/demo.ts`. Zo haalt Tricky de gegevens uit de demo, op de computer en in de browser waarin de demo gebruikt werd:
+
+1. Open de demo, klik met de rechtermuisknop midden in de demo en kies Inspecteren.
+2. Open het tabblad Console. Kies in de keuzelijst linksboven ("top") het venster van de demo.
+3. Plak `copy(localStorage.getItem('weekmenu'))` en druk op Enter.
+4. Plak de tekst in de app, of bewaar hem als bestand en kies dat bestand.
+
+Komt er niets of `null`, dan heeft de demo in die browser niets bewaard.
+
+- De app toont eerst wat erbij komt; pas na "Neem dit over" wordt er iets bewaard. Er wordt niets gewijzigd of gewist, en een tweede keer overnemen voegt niets dubbel toe. Ook wat in de app gewist is, komt niet terug.
+- Komt mee: eigen gerechten met hun foto, hartjes en frequenties (alleen wat afwijkt van de beginwaarde van de demo, en alleen waar het gezin in de app nog niets koos), open en herhalende taken, afspraken, vaste taaknamen, sporten en beloningen die nog niet bestaan.
+- Taken en afspraken komen op de eerstvolgende keer dat het die weekdag is; een taak zonder dag komt op vandaag. Een afspraak stond in de demo op een weekdag zonder datum en komt dus één keer in de agenda.
+- Namen worden gekoppeld aan gezinsleden met dezelfde naam. Wie niet gevonden wordt, staat in het overzicht.
+- Komt niet mee: het weekmenu, instellingen, weekdoelen, geplande sport, de streak en afgewerkte eenmalige taken.
 
 ### Zonder internet
 
