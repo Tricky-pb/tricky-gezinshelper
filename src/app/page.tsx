@@ -43,6 +43,9 @@ async function Gezin() {
       <Link href="/menu" className={knopKlasse()}>
         🍽️ Weekmenu
       </Link>
+      <Link href="/winkellijst" className={knopKlasse("rand")}>
+        🛒 Winkellijst
+      </Link>
 
       <Card className="flex flex-col gap-3">
         <div>
