@@ -1,0 +1,173 @@
+"use client";
+import Link from "next/link";
+import { startTransition, useOptimistic, useRef, useState } from "react";
+import { LedenFilter } from "@/components/Leden";
+import { PlanRij } from "@/components/PlanRij";
+import { PlusKnop } from "@/components/PlusKnop";
+import { Sheet } from "@/components/Sheet";
+import { dagKort, dagnaam, periode, plusDagen, weekdag } from "@/lib/datum";
+import { activiteitKlaar, taakKlaar, type Uitslag } from "@/lib/planning/acties";
+import { agendaDagen, uurTekst, type Activiteit } from "@/lib/planning/agenda";
+import type { Lid } from "@/lib/planning/server";
+import { maandagVan, type Taak } from "@/lib/planning/taken";
+import { ActiviteitForm } from "./ActiviteitForm";
+
+type Props = { activiteiten: Activiteit[]; taken: Taak[]; leden: Lid[]; vandaag: string };
+type Stand = { activiteiten: Activiteit[]; taken: Taak[] };
+type Wijziging = { soort: "activiteit"; id: string; klaar: boolean } | { soort: "taak"; id: string; klaarWeek: string | null };
+
+const STIP = { leeg: "transparent", open: "#f28c28", klaar: "#1fa894" } as const;
+const STIP_TEKST = { leeg: "niets gepland", open: "nog open", klaar: "alles klaar" } as const;
+const pijl = "grid size-11 shrink-0 place-items-center rounded-full border border-line bg-card text-xl font-bold disabled:opacity-40";
+
+export function Agenda({ activiteiten, taken, leden, vandaag }: Props) {
+  const [stand, toonAlvast] = useOptimistic({ activiteiten, taken }, (oud: Stand, w: Wijziging): Stand =>
+    w.soort === "activiteit"
+      ? { ...oud, activiteiten: oud.activiteiten.map((a) => (a.id === w.id ? { ...a, klaar: w.klaar } : a)) }
+      : { ...oud, taken: oud.taken.map((t) => (t.id === w.id ? { ...t, klaarWeek: w.klaarWeek } : t)) },
+  );
+  /** Hoeveel weken verder dan vandaag (-1 = de voorbije week). */
+  const [verder, setVerder] = useState(0);
+  const [lid, setLid] = useState<string | null>(null);
+  const [fout, setFout] = useState("");
+  const [form, setForm] = useState<{ activiteit: Activiteit | null; datum: string; nr: number; open: boolean }>({ activiteit: null, datum: vandaag, nr: 0, open: false });
+  const lijst = useRef<HTMLDivElement>(null);
+
+  const start = plusDagen(vandaag, verder * 7);
+  const dezeWeek = maandagVan(vandaag);
+  const dagen = agendaDagen(start, stand.activiteiten, stand.taken, lid, vandaag);
+
+  const open = (activiteit: Activiteit | null, datum: string) => setForm((f) => ({ activiteit, datum, nr: f.nr + 1, open: true }));
+  const sluit = () => setForm((f) => ({ ...f, open: false }));
+
+  function vink(wijziging: Wijziging, actie: () => Promise<Uitslag>) {
+    setFout("");
+    startTransition(async () => {
+      toonAlvast(wijziging);
+      try {
+        const uit = await actie();
+        if (uit.fout) setFout(uit.fout);
+      } catch {
+        setFout("Geen verbinding. Probeer het opnieuw.");
+      }
+    });
+  }
+
+  const dagTitel = (datum: string) => {
+    const naam = `${dagKort(datum)[0]}${dagnaam(datum).slice(1)} ${Number(datum.slice(8))}`;
+    return datum === vandaag ? `${naam} · vandaag` : datum === plusDagen(vandaag, 1) ? `${naam} · morgen` : naam;
+  };
+
+  return (
+    <>
+      <div className="flex items-center justify-between gap-2">
+        <button type="button" aria-label="Een week terug" disabled={verder < 0} onClick={() => setVerder(verder - 1)} className={pijl}>
+          <span aria-hidden="true">‹</span>
+        </button>
+        <p role="status" className="text-center font-bold">
+          {periode(start, plusDagen(start, 6))}
+          {verder !== 0 && (
+            <button type="button" onClick={() => setVerder(0)} className="ml-2 min-h-11 px-2 text-accent underline underline-offset-4">
+              Vandaag
+            </button>
+          )}
+        </p>
+        <button type="button" aria-label="Een week verder" onClick={() => setVerder(verder + 1)} className={pijl}>
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <div className="grid grid-cols-7 gap-1 rounded-3xl border border-line bg-card p-1.5">
+        {dagen.map((d) => (
+          <button
+            key={d.datum}
+            type="button"
+            aria-label={`${dagTitel(d.datum)}: ${STIP_TEKST[d.status]}`}
+            onClick={() => lijst.current?.querySelector(`[data-dag="${d.datum}"]`)?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
+            className={`flex min-h-16 min-w-0 flex-col items-center justify-center gap-0.5 rounded-2xl ${d.datum === vandaag ? "bg-accent text-on-accent" : ""}`}
+          >
+            <span className="text-xs font-bold">{dagKort(d.datum).slice(0, 2)}</span>
+            <span className="text-lg font-extrabold leading-none">{Number(d.datum.slice(8))}</span>
+            <span aria-hidden="true" className={`mt-0.5 size-2.5 rounded-full ${d.status !== "leeg" && d.datum === vandaag ? "ring-2 ring-card" : ""}`} style={{ background: STIP[d.status] }} />
+          </button>
+        ))}
+      </div>
+
+      <LedenFilter leden={leden} gekozen={lid} onKies={setLid} />
+      {fout && (
+        <p role="alert" className="font-bold text-danger">
+          {fout}
+        </p>
+      )}
+
+      <div ref={lijst} className="flex flex-col gap-5">
+        {dagen.map((d) => (
+          <section key={d.datum} data-dag={d.datum} className={`scroll-mt-4 ${weekdag(d.datum) === 0 && d.datum !== start ? "border-t border-line pt-4" : ""}`}>
+            <h2 className={`mb-2 font-extrabold ${d.datum === vandaag ? "text-accent" : ""}`}>{dagTitel(d.datum)}</h2>
+            {d.status === "leeg" ? (
+              <button type="button" onClick={() => open(null, d.datum)} className="min-h-12 w-full rounded-2xl border border-dashed border-line px-4 text-left text-muted">
+                Niets gepland <span aria-hidden="true">+</span>
+                <span className="sr-only">: voeg iets toe</span>
+              </button>
+            ) : (
+              <ul className="flex flex-col gap-2">
+                {d.activiteiten.map((a) => (
+                  <PlanRij
+                    key={a.id}
+                    titel={a.titel}
+                    onder={uurTekst(a)}
+                    klaar={a.klaar}
+                    leden={leden}
+                    wie={a.wie}
+                    onVink={(klaar) => vink({ soort: "activiteit", id: a.id, klaar }, () => activiteitKlaar(a.id, klaar))}
+                    onOpen={() => open(a, a.datum)}
+                  />
+                ))}
+                {d.taken.map((t) => (
+                  <PlanRij
+                    key={t.id}
+                    titel={t.titel}
+                    onder="taak"
+                    klaar={t.klaar}
+                    leden={leden}
+                    wie={t.wie}
+                    onVink={
+                      // Een herhalende taak afvinken telt alleen voor deze week.
+                      t.herhalend && maandagVan(d.datum) !== dezeWeek
+                        ? undefined
+                        : (klaar) => vink({ soort: "taak", id: t.id, klaarWeek: klaar ? dezeWeek : null }, () => taakKlaar(t.id, klaar))
+                    }
+                  />
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
+      <p className="text-sm text-muted">
+        Een taak aanpassen doe je bij{" "}
+        <Link href="/taken" className="font-bold underline underline-offset-4">
+          Taken
+        </Link>
+        .
+      </p>
+
+      <PlusKnop label="Activiteit toevoegen" onClick={() => open(null, start)} />
+      <Sheet open={form.open} titel={form.activiteit ? "Activiteit aanpassen" : "Nieuwe activiteit"} onSluit={sluit}>
+        <ActiviteitForm
+          key={form.nr}
+          activiteit={form.activiteit}
+          startDatum={form.datum}
+          leden={leden}
+          onKlaar={(datum) => {
+            sluit();
+            // Ga naar de week waarin de activiteit staat, anders lijkt ze verdwenen.
+            if (datum && (datum < start || datum > plusDagen(start, 6))) {
+              setVerder(Math.max(-1, Math.floor((Date.parse(datum) - Date.parse(vandaag)) / 604_800_000)));
+            }
+          }}
+        />
+      </Sheet>
+    </>
+  );
+}

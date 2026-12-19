@@ -185,7 +185,7 @@ Doel: iedereen ziet wie wat doet en wat er gepland is, met een kleur per gezinsl
 
 - [x] **4.1** Migratie voor `taken`, `taak_sjablonen` en `activiteiten`. *Klaar op 19/12/2026. Ook de standaardsjablonen in gezin_maken en voor bestaande gezinnen.*
 - [x] **4.2** Taken: titel, dag, wie (een of meer gezinsleden), afvinken, filter per persoon, herhalend (staat elke maandag opnieuw open). Sjablonen zoals "Hout naar binnen halen", "Vuilnis buiten zetten". *Klaar op 19/12/2026.*
-- [ ] **4.3** Agenda: weekbalk met stippen (open of klaar), per dag de activiteiten met uur en wie, toevoegen met de zwevende plusknop.
+- [x] **4.3** Agenda: weekbalk met stippen (open of klaar), per dag de activiteiten met uur en wie, toevoegen met de zwevende plusknop. *Klaar op 19/12/2026.*
 - [ ] **4.4** Link "Zet in Google Agenda" per activiteit, en de agenda en taken delen via WhatsApp.
 
 **Klaar als:** een week lang taken en activiteiten voor alle vier de gezinsleden kloppen op elke gsm.
