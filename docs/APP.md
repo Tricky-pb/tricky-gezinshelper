@@ -122,7 +122,26 @@ Kom erbij in de Gezinshelper van *Gezin Bleys*: samen het weekmenu, de winkellij
 
 _Tik op de link en log in met je e-mailadres. Geen wachtwoord nodig._
 ```
- Het weekmenu, de taken en de agenda volgen hetzelfde patroon, met per dag "Maandag 15" en de emoji van de soort (🐟 🥦 🍗 🥩 🍟). Delen gaat via `https://wa.me/?text=<tekst>`.
+
+Weekmenu (`menuTekst`), zeven dagen vanaf vandaag, met de emoji van de soort (🐟 🥦 🍗 🥩 🍟):
+
+```
+❤️ *TRICKY GEZINSHELPER* ❤️
+_🍽️ Weekmenu · 15 – 21 december_
+━━━━━━━━━━━━━━━━
+
+🐟 *Dinsdag 15 · vandaag*
+> Zalm met prei en room
+
+🥦 *Woensdag 16*
+> Pasta pesto met courgette _(glutenvrij)_
+
+💜 _Smakelijk!_ 💜
+```
+
+Een dag zonder gerecht: `> nog te kiezen`. `_(glutenvrij)_` staat erbij als de glutenvrije aanpassing nodig is.
+
+De taken en de agenda volgen hetzelfde patroon, met per dag "Maandag 15". Delen gaat via `https://wa.me/?text=<tekst>`.
 
 ## Taken en agenda
 
