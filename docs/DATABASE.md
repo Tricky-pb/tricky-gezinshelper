@@ -10,7 +10,7 @@ auth.users ──► gezinsleden ◄── gezinnen ──┬── weekmenu ─
                                            ├── winkellijst_items
                                            ├── taken, taak_sjablonen
                                            ├── activiteiten
-                                           └── sporten, sport_logs, streaks, beloningen
+                                           └── sporten, sport_logs, sport_planning, streaks, beloningen
 ```
 
 - Alles hoort bij een **gezin**. Een login (`auth.users`) is gekoppeld aan een gezinslid. Een gezinslid zonder login kan (kinderen).
@@ -245,6 +245,22 @@ Migratie: `supabase/migrations/20261219100000_sport.sql` (stap 5.1). RLS: alleen
 | `created_at` | timestamptz | |
 
 Unique `(gezinslid_id, datum, sport_id)`. Een trigger (`sport_log_bewaken`) controleert dat gezinslid en sport bij het gezin horen. De app vinkt af met `sport_loggen(gezin, gezinslid, sport, dag, gedaan)`.
+
+### `sport_planning`
+
+Migratie: `supabase/migrations/20261219130000_sport_planning.sql` (stap 6.5). Sport die vooraf gepland is. Of ze gedaan is, staat in `sport_logs` (zelfde gezinslid, sport en datum); deze tabel telt dus niet mee voor de streak. RLS: alleen het eigen gezin. Staat in Realtime.
+
+| Kolom | Type | Uitleg |
+| --- | --- | --- |
+| `id` | uuid, PK | |
+| `gezin_id` | uuid | |
+| `gezinslid_id` | uuid, FK → `gezinsleden.id` on delete cascade | Ook een kind zonder account |
+| `sport_id` | uuid, FK → `sporten.id` on delete cascade | |
+| `datum` | date | |
+| `gewist` | boolean, default false | Uit de planning gehaald |
+| `created_at` | timestamptz | |
+
+Unique `(gezinslid_id, datum, sport_id)`. Dezelfde trigger als bij `sport_logs` controleert het gezin. De app plant met `sport_plannen(gezin, gezinsleden uuid[], sport, dag, gepland)`, voor één of meer gezinsleden tegelijk.
 
 ### `streaks`
 

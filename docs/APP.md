@@ -10,7 +10,7 @@ Zwevende onderbalk met vijf knoppen: **Vandaag**, **Menu**, **Taken**, **Agenda*
 
 | Scherm | Route | Inhoud |
 | --- | --- | --- |
-| Vandaag | `/vandaag` | Startscherm. Woordmerk en knop Instellingen, groet en datum, groot kaartje met het gerecht van vandaag (foto rechts, knop Recept), agenda en taken van vandaag om af te vinken (met een link naar taken die van eerder open staan), WhatsApp-knop, sportringen met de stand van de streak, en wat we morgen eten. Ververst live |
+| Vandaag | `/vandaag` | Startscherm. Woordmerk en knop Instellingen, groet en datum, groot kaartje met het gerecht van vandaag (foto rechts, knop Recept), agenda, geplande sport en taken van vandaag om af te vinken (met een link naar taken die van eerder open staan), WhatsApp-knop, sportringen met de stand van de streak, en wat we morgen eten. Ververst live |
 | Weekmenu | `/menu` | 7 tegels in twee kolommen vanaf vandaag; vandaag groot met badge "Vandaag" en bereidingstijd. Onderaan: Winkellijst (aantal gerechten) en Nieuw voorstel; daaronder "Alle gerechten" |
 | Recept | `/gerechten/[id]` | Foto in een cirkel, chips, ingrediënten afvinken (doorstrepen), genummerde stappen, glutenvrije aanpassing, frequentie, favoriet, knop Foto vervangen |
 | Gerechten | `/gerechten` | Zoekveld, chips per soort en "♥ Favorieten (n)", tegels met foto, tijd, glutenvrij of glutenvrij*; knoppen + Nieuw en Importeer van link |
@@ -19,7 +19,7 @@ Zwevende onderbalk met vijf knoppen: **Vandaag**, **Menu**, **Taken**, **Agenda*
 | Winkellijst | `/winkellijst` | Items per afdeling, afvinken, eigen item toevoegen, WhatsApp-knop |
 | Taken | `/taken` | Filter per gezinslid (avatars), taken per dag, afvinken, sjablonen, plusknop |
 | Agenda | `/agenda` | Weekbalk met 7 dagen en stippen (oranje = open, groen = klaar), activiteiten per dag met uur en avatars, link naar Google Agenda |
-| Sport | `/sport` | Ring per gezinslid (gedaan/doel), sporten afvinken, vlammetjes van de streak, beloning en voortgang |
+| Sport | `/sport` | Ring per gezinslid (gedaan/doel), sporten afvinken en vooraf plannen, vlammetjes van de streak, beloning en voortgang |
 | Instellingen | `/instellingen` | Gezin en leden, uitnodigen (WhatsApp-knop, de link en Kopieer; voor de beheerder "Nieuwe link maken"), menu-aantallen en voorkeuzes, glutenvrij, thema (licht, donker, systeem), uitloggen. Weekdoelen voor sport stel je in op Sport. Namen en kleuren aanpassen kan nog niet |
 | Inloggen | `/login` | Woordmerk, e-mailadres, knop "Stuur mij een inloglink", daarna "Check je mail". Met `?fout=link` een melding dat de link niet werkt; met `?next=` ga je na het inloggen terug |
 | Uitnodiging | `/join/<code>` | Eerst inloggen (de proxy stuurt naar `/login?next=/join/<code>`, met de melding "Log in om bij je gezin te komen"). Dan "Kom erbij in <gezin>": kies een gezinslid zonder account of "Ik sta er niet bij", knop "Kom erbij" (roept `gezin_joinen` aan). Zit je al in een gezin, of werkt de code niet, dan een melding |
@@ -178,6 +178,9 @@ _☀️ Vandaag · dinsdag 15 december_
 ⏰ *Gepland*
 > 16:30 – 17:15 Zwemles · Leni
 
+🏃 *Sport*
+> Dansen · Laurie, Leni
+
 📌 *Taken*
 > Vuilnis buiten zetten · Patriek ✅
 
@@ -241,6 +244,11 @@ Taken (`takenTekst`), alleen de dagen met taken: titel `_✅ Taken · 14 – 20 
 
 - Elk gezinslid heeft een weekdoel (aantal keer sporten). In de demo: Patriek 0, Ineke 0, Laurie 3, Leni 3. Een doel 0 telt niet mee.
 - Scherm `/sport` (code: `src/lib/sport`, met tests): een ring per gezinslid (gedaan tegenover weekdoel), tik op een ring om voor die persoon af te vinken. Kies de dag (deze week, niet in de toekomst) en tik op de sporten. Elke sport op elke dag telt één keer. Met "Sporten aanpassen" voeg je er toe of haal je er weg; wat al gelogd is, blijft tellen.
+- Elk gezinslid met een account mag voor iedereen plannen en afvinken, ook voor kinderen zonder account.
+- Plannen: kies een gezinslid, een dag van deze of volgende week en tik op de sport. Met "Ook voor" plan je in één keer voor meer gezinsleden. Voor een dag die nog komt is het altijd plannen; vandaag kies je tussen "Al gedaan" en "Nog plannen"; een voorbije dag kan je alleen afvinken.
+- Geplande sport telt pas mee voor de ring, het weekdoel en de streak als ze afgevinkt is. Afvinken kan op Sport (onder "Gepland op …" of door op de sport te tikken) en voor vandaag ook op Vandaag. Een geplande sport weghalen laat een vinkje staan.
+- Dagstrip: per dag een bolletje per gezinslid in zijn kleur. Vol = gesport, open = gepland.
+- Anders dan in de demo is er geen status "bezig" en geen herhaling.
 - Weekdoelen: de beheerder past ze voor iedereen aan, een ander lid alleen dat van zichzelf.
 - Een week is **gehaald** als elk gezinslid met een doel minstens zijn doel haalde. Heeft niemand een doel, dan telt de week niet.
 - Afsluiten gebeurt in de database (`streak_afsluiten`) zodra iemand vanaf maandag het scherm Sport opent, en vóór een weekdoel verandert. Was er een paar weken niemand, dan worden die weken alsnog beoordeeld op wat er gelogd is. Begint een gezin midden in een week, dan telt die week nog niet mee.

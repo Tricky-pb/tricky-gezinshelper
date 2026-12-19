@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-type Tabel = "weekmenu" | "winkellijst_items" | "taken" | "activiteiten" | "sport_logs" | "streaks";
+type Tabel = "weekmenu" | "winkellijst_items" | "taken" | "activiteiten" | "sport_logs" | "sport_planning" | "streaks";
 type Props = { tabel: Tabel | Tabel[]; gezinId: string };
 
 /**

@@ -37,6 +37,14 @@ describe("WhatsApp-teksten", () => {
       "💜 _Fijne dag!_ 💜",
     ]);
     expect(vandaagTekst(leeg, null, leden)).not.toContain("*Taken*");
+    expect(vandaagTekst(leeg, null, leden)).not.toContain("*Sport*");
+  });
+
+  it("zet geplande sport in het bericht, samen per sport en met een vinkje voor wie klaar is", () => {
+    const leden = [{ id: "a", naam: "An" }, { id: "b", naam: "Bo" }, { id: "c", naam: "Cas" }];
+    const s = (lidId: string, klaar: boolean) => ({ lidId, sportId: "d", datum: "2026-12-19", naam: "Dansen", klaar });
+    const leeg = agendaDagen("2026-12-19", [], [], null, "2026-12-19")[0];
+    expect(vandaagTekst(leeg, null, leden, [s("a", false), s("b", true), s("c", false)])).toContain("\n\n🏃 *Sport*\n> Dansen · An, Cas\n> Dansen · Bo ✅\n\n💜");
   });
 
   it("maakt de uitnodiging met de link", () => {

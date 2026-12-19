@@ -14,7 +14,8 @@ import { moetAangepast } from "@/lib/menu/menu";
 import { getWeekmenu, type Dag } from "@/lib/menu/server";
 import { getActiviteiten, getLeden, getTaken } from "@/lib/planning/server";
 import { maandagVan } from "@/lib/planning/taken";
-import { getSportLeden, getSportLogs, getStreak } from "@/lib/sport/server";
+import { geplandOpDag } from "@/lib/sport/sport";
+import { getSporten, getSportLeden, getSportLogs, getSportPlanning, getStreak } from "@/lib/sport/server";
 import { Programma } from "./Programma";
 import { SportKaart } from "./SportKaart";
 
@@ -53,13 +54,15 @@ async function Inhoud() {
   const ctx = await eisGezin();
   const nu = vandaag();
   const week = maandagVan(nu);
-  const [{ dagen }, taken, activiteiten, leden, sport, logs, { streak }] = await Promise.all([
+  const [{ dagen }, taken, activiteiten, leden, sport, logs, sporten, planning, { streak }] = await Promise.all([
     getWeekmenu(ctx),
     getTaken(ctx, week),
     getActiviteiten(ctx, nu),
     getLeden(ctx),
     getSportLeden(ctx),
     getSportLogs(ctx, week),
+    getSporten(ctx),
+    getSportPlanning(ctx, nu, nu),
     getStreak(ctx, week),
   ]);
   const eten = dagen.find((d) => d.datum === nu);
@@ -67,7 +70,7 @@ async function Inhoud() {
 
   return (
     <>
-      <Live tabel={["weekmenu", "taken", "activiteiten", "sport_logs", "streaks"]} gezinId={ctx.gezin.id} />
+      <Live tabel={["weekmenu", "taken", "activiteiten", "sport_logs", "sport_planning", "streaks"]} gezinId={ctx.gezin.id} />
       <div>
         <h1 className="text-3xl font-extrabold leading-tight">{groet()}</h1>
         <p className="text-muted">{dagLang(nu)}</p>
@@ -76,6 +79,7 @@ async function Inhoud() {
       <Programma
         activiteiten={activiteiten}
         taken={taken}
+        sport={geplandOpDag(planning, logs, sporten, leden, nu)}
         leden={leden}
         vandaag={nu}
         eten={eten?.gerecht ? { soort: eten.soort, naam: eten.gerecht.naam, glutenvrijAangepast: moetAangepast(ctx.gezin.glutenvrij, eten.gerecht) } : null}

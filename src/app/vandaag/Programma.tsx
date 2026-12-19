@@ -1,5 +1,5 @@
 "use client";
-// De agenda en de taken van vandaag, om meteen af te vinken.
+// De agenda, de geplande sport en de taken van vandaag, om meteen af te vinken.
 import Link from "next/link";
 import { startTransition, useOptimistic, useState } from "react";
 import { PlanRij } from "@/components/PlanRij";
@@ -8,15 +8,20 @@ import { activiteitKlaar, taakKlaar, type Uitslag } from "@/lib/planning/acties"
 import { agendaDagen, uurTekst, type Activiteit } from "@/lib/planning/agenda";
 import type { Lid } from "@/lib/planning/server";
 import { maandagVan, openVanEerder, type Taak } from "@/lib/planning/taken";
+import { sportLoggen } from "@/lib/sport/acties";
+import type { SportOpDag } from "@/lib/sport/sport";
 import { vandaagTekst, type EtenVandaag } from "@/lib/whatsapp/tekst";
 
-type Stand = { activiteiten: Activiteit[]; taken: Taak[] };
+type Stand = { activiteiten: Activiteit[]; taken: Taak[]; sport: SportOpDag[] };
+
+const sportId = (s: SportOpDag) => `${s.sportId}:${s.lidId}`;
 type Props = Stand & { leden: Lid[]; vandaag: string; eten: EtenVandaag | null };
 
-export function Programma({ activiteiten, taken, leden, vandaag, eten }: Props) {
-  const [stand, toonAlvast] = useOptimistic({ activiteiten, taken }, (oud: Stand, w: { id: string; klaar: boolean }): Stand => ({
+export function Programma({ activiteiten, taken, sport, leden, vandaag, eten }: Props) {
+  const [stand, toonAlvast] = useOptimistic({ activiteiten, taken, sport }, (oud: Stand, w: { id: string; klaar: boolean }): Stand => ({
     activiteiten: oud.activiteiten.map((a) => (a.id === w.id ? { ...a, klaar: w.klaar } : a)),
     taken: oud.taken.map((t) => (t.id === w.id ? { ...t, klaarWeek: w.klaar ? maandagVan(vandaag) : null } : t)),
+    sport: oud.sport.map((s) => (sportId(s) === w.id ? { ...s, klaar: w.klaar } : s)),
   }));
   const [fout, setFout] = useState("");
   const dag = agendaDagen(vandaag, stand.activiteiten, stand.taken, null, vandaag)[0];
@@ -39,19 +44,30 @@ export function Programma({ activiteiten, taken, leden, vandaag, eten }: Props) 
     <section className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-lg font-extrabold">Vandaag te doen</h2>
-        <WhatsAppKnop tekst={vandaagTekst(dag, eten, leden)} label="Deel vandaag via WhatsApp" />
+        <WhatsAppKnop tekst={vandaagTekst(dag, eten, leden, stand.sport)} label="Deel vandaag via WhatsApp" />
       </div>
       {fout && (
         <p role="alert" className="font-bold text-danger">
           {fout}
         </p>
       )}
-      {dag.status === "leeg" ? (
+      {dag.status === "leeg" && !stand.sport.length ? (
         <p className="rounded-2xl border border-dashed border-line px-4 py-3 text-muted">Niets gepland voor vandaag.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {dag.activiteiten.map((a) => (
             <PlanRij key={a.id} titel={a.titel} onder={uurTekst(a)} klaar={a.klaar} leden={leden} wie={a.wie} onVink={(klaar) => vink(a.id, klaar, activiteitKlaar)} />
+          ))}
+          {stand.sport.map((s) => (
+            <PlanRij
+              key={sportId(s)}
+              titel={s.naam}
+              onder="sport"
+              klaar={s.klaar}
+              leden={leden}
+              wie={[s.lidId]}
+              onVink={(klaar) => vink(sportId(s), klaar, () => sportLoggen({ lidId: s.lidId, sportId: s.sportId, datum: s.datum, gedaan: klaar }))}
+            />
           ))}
           {dag.taken.map((t) => (
             <PlanRij key={t.id} titel={t.titel} onder="taak" klaar={t.klaar} leden={leden} wie={t.wie} onVink={(klaar) => vink(t.id, klaar, taakKlaar)} />
