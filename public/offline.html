@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geen internet · Tricky Gezinshelper</title>
+<script>try{var t=localStorage.getItem("thema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+:root{--bg:#fff4e4;--ink:#3a2410;--muted:#7a6250;--accent:#c9401a;--op:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111722;--ink:#eef2f8;--muted:#9aa7ba;--accent:#ff7a59;--op:#111722;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111722;--ink:#eef2f8;--muted:#9aa7ba;--accent:#ff7a59;--op:#111722;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;text-align:center}
+main{max-width:400px}
+h1{margin:16px 0 8px;font-size:28px;line-height:1.2}
+p{margin:0 0 24px;color:var(--muted)}
+button{min-height:52px;width:100%;border:0;border-radius:18px;background:var(--accent);color:var(--op);font:inherit;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 200 200" width="96" height="96" aria-hidden="true"><defs><clipPath id="h"><path d="M100 172 C18 116 24 38 68 38 C86 38 96 48 100 60 C104 48 114 38 132 38 C176 38 182 116 100 172Z"/></clipPath></defs><g transform="translate(100 102) scale(1.15) translate(-100 -105)"><g clip-path="url(#h)"><rect width="96.5" height="101.5" fill="#4A90E2"/><rect x="103.5" width="96.5" height="101.5" fill="#E5509A"/><rect y="108.5" width="96.5" height="96.5" fill="#F28C28"/><rect x="103.5" y="108.5" width="96.5" height="96.5" fill="#1FA894"/></g></g></svg>
+<h1>Geen internet</h1>
+<p>Jullie menu, lijst en taken staan online. Zodra er weer verbinding is, gaat de app vanzelf verder.</p>
+<button type="button" onclick="location.reload()">Probeer opnieuw</button>
+</main>
+<script>addEventListener("online",function(){location.reload()})</script>
+</body>
+</html>
