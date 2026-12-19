@@ -1,6 +1,8 @@
+import { agendaDagen } from "@/lib/planning/agenda";
+import { takenInWeek } from "@/lib/planning/taken";
 import { bouwLijst } from "@/lib/winkellijst/lijst";
 import { describe, expect, it } from "vitest";
-import { kop, menuTekst, winkellijstTekst, uitnodigingTekst, waLink } from "./tekst";
+import { kop, agendaTekst, menuTekst, takenTekst, winkellijstTekst, uitnodigingTekst, waLink } from "./tekst";
 
 describe("WhatsApp-teksten", () => {
   it("heeft de vaste kop met scheidingslijn", () => {
@@ -70,6 +72,49 @@ describe("WhatsApp-teksten", () => {
       ].join("\n"),
     );
     expect(winkellijstTekst([], "2026-12-15", "2026-12-21")).toContain("\n\n_Alles is al in huis._\n\n");
+  });
+
+  describe("planning", () => {
+    const leden = [{ id: "a", naam: "An" }, { id: "b", naam: "Bram" }];
+    const taak = { id: "t", titel: "Vuilnis", dag: 1, weekStart: "2026-12-14", wie: ["b"], herhalend: false, klaarWeek: null };
+    const activiteit = { id: "x", titel: "Tandarts", datum: "2026-12-15", van: "16:30", tot: "17:15", wie: ["a", "b"], klaar: false };
+
+    it("maakt de weekplanning met activiteiten en taken", () => {
+      const t = agendaTekst(agendaDagen("2026-12-15", [activiteit], [taak], null, "2026-12-15"), leden, "2026-12-15");
+      expect(t.split("\n").slice(0, 9)).toEqual([
+        "❤️ *TRICKY GEZINSHELPER* ❤️",
+        "_🗓️ Weekplanning · 15 – 21 december_",
+        "━━━━━━━━━━━━━━━━",
+        "",
+        "🗓️ *Dinsdag 15 · vandaag*",
+        "> 🕒 16:30 – 17:15 Tandarts · An, Bram",
+        "> 📌 Vuilnis · Bram",
+        "",
+        "🗓️ *Woensdag 16*",
+      ]);
+      expect(t.endsWith("_niets gepland_\n\n💜 _Fijne week samen!_ 💜")).toBe(true);
+    });
+
+    it("maakt de taken van de week", () => {
+      const oud = { ...taak, titel: "Oude klus", weekStart: "2026-12-07", wie: [] };
+      const lijst = takenInWeek([{ ...taak, klaarWeek: "2026-12-14" }, oud], "2026-12-14", "2026-12-14");
+      expect(takenTekst(lijst, leden, "2026-12-14", "2026-12-19")).toBe(
+        [
+          "❤️ *TRICKY GEZINSHELPER* ❤️",
+          "_✅ Taken · 14 – 20 december_",
+          "━━━━━━━━━━━━━━━━",
+          "",
+          "🗓️ *Nog van vorige week*",
+          "> 📌 Oude klus",
+          "",
+          "🗓️ *Dinsdag 15*",
+          "> ✅ Vuilnis · Bram",
+          "",
+          "💜 _Samen is het zo gedaan!_ 💜",
+        ].join("\n"),
+      );
+      expect(takenTekst([], leden, "2026-12-14", "2026-12-19")).toContain("_Geen taken gepland._");
+    });
   });
 
   it("codeert de tekst voor wa.me", () => {
