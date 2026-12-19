@@ -151,7 +151,7 @@ Doel: het weekmenu en het gerechtenboek werken zoals in de demo, maar gedeeld vo
 
 **Gerechten**
 
-- [ ] **2.1** Migratie voor `gerechten` en `gerecht_voorkeuren`.
+- [x] **2.1** Migratie voor `gerechten` en `gerecht_voorkeuren`. *Klaar op 19/12/2026.*
 - [ ] **2.2** `supabase/seed.sql` met alle 45 standaardgerechten uit de demo (`B`, `R`, `NI`, `TM`, `ALT` in `design/gezinshelper.html`): naam, soort, emoji, bereidingstijd, glutenvrij, glutenvrij alternatief, ingrediënten, stappen en bron (Colruyt). De foto's uit `IMG` als bestanden in `public/gerechten/<id>.jpg`.
 - [ ] **2.3** Scherm Gerechten: tegels met foto, zoeken op naam of ingrediënt ("bevat: ..."), filter per soort, favorieten met een hartje, aantal resultaten.
 - [ ] **2.4** Receptscherm: grote foto, chips (tijd, soort, glutenvrij), ingrediënten afvinken, genummerde stappen, glutenvrije aanpassing, "Hoe vaak mag dit terugkomen?" (elke 2 weken, maandelijks, sporadisch).
