@@ -25,15 +25,15 @@ export async function getSporten({ supabase, gezin }: Context): Promise<Sport[]>
   return data;
 }
 
-/** Wat er gesport is in de week die op `week` (maandag) begint. */
-export async function getSportLogs({ supabase, gezin }: Context, week: string): Promise<SportLog[]> {
+/** Wat er gesport is van `van` tot en met `tot`; zonder `tot` een week lang. */
+export async function getSportLogs({ supabase, gezin }: Context, van: string, tot: string = plusDagen(van, 6)): Promise<SportLog[]> {
   const { data, error } = await supabase
     .from("sport_logs")
     .select("gezinslid_id, sport_id, datum")
     .eq("gezin_id", gezin.id)
     .eq("gewist", false)
-    .gte("datum", week)
-    .lte("datum", plusDagen(week, 6));
+    .gte("datum", van)
+    .lte("datum", tot);
   if (error) throw error;
   return data.map((l) => ({ lidId: l.gezinslid_id, sportId: l.sport_id, datum: l.datum }));
 }

@@ -131,6 +131,13 @@ describe("WhatsApp-teksten", () => {
       expect(t.endsWith("_niets gepland_\n\n💜 _Fijne week samen!_ 💜")).toBe(true);
     });
 
+    it("zet sport en eten in de weekplanning", () => {
+      const sport = [{ lidId: "a", sportId: "s", datum: "2026-12-15", naam: "Dansen", klaar: false }, { lidId: "b", sportId: "s", datum: "2026-12-15", naam: "Dansen", klaar: true }];
+      const eten = [{ datum: "2026-12-15", id: "z", soort: "vis" as const, naam: "Zalm", emoji: "🐟", foto: null, minuten: 30, glutenvrijAangepast: true }];
+      const t = agendaTekst(agendaDagen("2026-12-15", [], [taak], null, "2026-12-15", sport, eten), leden, "2026-12-15");
+      expect(t).toContain("*Dinsdag 15 · vandaag*\n> 📌 Vuilnis · Bram\n> 🏃 Dansen · An\n> ✅ Dansen · Bram\n> 🐟 Zalm _(glutenvrij)_\n");
+    });
+
     it("maakt de taken van de week", () => {
       const oud = { ...taak, titel: "Oude klus", weekStart: "2026-12-07", wie: [] };
       const lijst = takenInWeek([{ ...taak, klaarWeek: "2026-12-14" }, oud], "2026-12-14", "2026-12-14");

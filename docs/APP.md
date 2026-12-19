@@ -18,7 +18,7 @@ Zwevende onderbalk met vijf knoppen: **Vandaag**, **Menu**, **Taken**, **Agenda*
 | Importeren | `/gerechten/importeren` | Link plakken, recept ophalen, nakijken in het gewone formulier en bewaren |
 | Winkellijst | `/winkellijst` | Items per afdeling, afvinken, eigen item toevoegen, WhatsApp-knop |
 | Taken | `/taken` | Filter per gezinslid (avatars), taken per dag, afvinken, sjablonen, plusknop |
-| Agenda | `/agenda` | Weekbalk met 7 dagen en stippen (oranje = open, groen = klaar), activiteiten per dag met uur en avatars, link naar Google Agenda |
+| Agenda | `/agenda` | Weekbalk met 7 dagen en stippen (oranje = open, groen = klaar), per dag activiteiten, taken, sport en het gerecht, link naar Google Agenda |
 | Sport | `/sport` | Ring per gezinslid (gedaan/doel), sporten afvinken en vooraf plannen, vlammetjes van de streak, beloning en voortgang |
 | Instellingen | `/instellingen` | Gezin en leden, uitnodigen (WhatsApp-knop, de link en Kopieer; voor de beheerder "Nieuwe link maken"), menu-aantallen en voorkeuzes, glutenvrij, thema (licht, donker, systeem), uitloggen. Weekdoelen voor sport stel je in op Sport. Namen en kleuren aanpassen kan nog niet |
 | Inloggen | `/login` | Woordmerk, e-mailadres, knop "Stuur mij een inloglink", daarna "Check je mail". Met `?fout=link` een melding dat de link niet werkt; met `?next=` ga je na het inloggen terug |
@@ -215,6 +215,8 @@ _🗓️ Weekplanning · 15 – 21 december_
 🗓️ *Dinsdag 15 · vandaag*
 > 🕒 16:30 – 17:15 Tandarts · An, Bram
 > 📌 Vuilnis buiten zetten · Bram
+> 🏃 Dansen · An
+> 🐟 Zalm met prei en room
 
 🗓️ *Woensdag 16*
 _niets gepland_
@@ -222,7 +224,7 @@ _niets gepland_
 💜 _Fijne week samen!_ 💜
 ```
 
-Klaar = ✅ in plaats van 🕒 of 📌.
+Klaar = ✅ in plaats van 🕒, 📌 of 🏃. Het gerecht staat er alleen bij zonder filter, met de emoji van de soort.
 
 Taken (`takenTekst`), alleen de dagen met taken: titel `_✅ Taken · 14 – 20 december_`, dezelfde regels, eerst `🗓️ *Nog van vorige week*`, en onderaan `💜 _Samen is het zo gedaan!_ 💜`. Zonder taken: `_Geen taken gepland._`.
 
@@ -236,7 +238,7 @@ Taken (`takenTekst`), alleen de dagen met taken: titel `_✅ Taken · 14 – 20 
 - Herhalende taken staan elke maandag weer open. Die van volgende week kan je nog niet afvinken.
 - Een eenmalige taak die vorige week niet klaar raakte, blijft bovenaan staan onder "Nog van vorige week" tot ze klaar is.
 - Live: wat de ene toevoegt of afvinkt, ziet de andere meteen.
-- Scherm `/agenda` (`src/lib/planning/agenda.ts`, met tests): een weekbalk met zeven dagen vanaf vandaag en een stip per dag (oranje = nog iets open, groen = alles klaar). Met de pijlen ga je een week terug of zo ver vooruit als je wil. Per dag eerst wat de hele dag duurt, dan op uur, dan de taken. Filter per gezinslid.
+- Scherm `/agenda` (`src/lib/planning/agenda.ts`, met tests): een weekbalk met zeven dagen vanaf vandaag en een stip per dag (oranje = nog iets open, groen = alles klaar). Met de pijlen ga je een week terug of zo ver vooruit als je wil. Per dag eerst wat de hele dag duurt, dan op uur, dan de taken, dan de sport (gepland, en wat zonder planning gedaan is), en onderaan het gerecht uit het weekmenu (tik = recept). Filter per gezinslid; het gerecht staat er alleen bij "Iedereen" en telt niet mee voor de stip. Taken en sport vink je hier ook af; sport alleen van deze week tot en met vandaag. Het weekmenu loopt zeven dagen vooruit en sport plannen kan tot en met volgende week: verder vooruit staan er alleen activiteiten en taken.
 - Activiteit: titel, datum, van en tot (mag leeg: hele dag; tot vroeger dan van = de dag erna), wie. Toevoegen met de zwevende plusknop of "Niets gepland +", aanpassen of verwijderen door op de tekst te tikken.
 - Google Agenda-link: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=<titel>&details=<namen>&dates=<begin>/<eind>` (met uur: `YYYYMMDDTHHMM00`, zonder uur: de hele dag; zonder einduur: één uur; tijdzone `ctz=Europe/Brussels`). Code: `src/lib/planning/google.ts`. Openen met het kalendertje naast de activiteit; er gaat niets vanzelf naar Google.
 

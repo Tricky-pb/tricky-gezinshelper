@@ -208,6 +208,7 @@ Doel: het gezin motiveert elkaar met weekdoelen, een vlam-streak en een beloning
 - [x] **6.3** De app installeerbaar maken op gsm (PWA: icoon op het startscherm, werkt kort offline). *Icoon en manifest staan er al sinds 16/12/2026 (`src/app/manifest.ts`, `src/app/apple-icon.png`, `public/icons/`); offline werken nog niet.* *Klaar op 19/12/2026. Zonder internet opent de app met een eigen scherm en gaat ze vanzelf verder; de service worker bewaart geen gezinsgegevens.*
 - [x] **6.4** Bestaande demodata overnemen: de gegevens uit de `localStorage` van de demo kopiëren via de console van de browser, en een import in `/instellingen/overnemen`. (Een knop in de demo zelf kan niet: dat is een artifact.) *Klaar op 19/12/2026. De uitleg staat in docs/APP.md en op het scherm zelf.*
 - [x] **6.5** Sport vooraf plannen, op vraag van Tricky (19/12/2026), zoals in de demo: per dag van deze en volgende week, voor één of meer gezinsleden, ook kinderen zonder account. Geplande sport van vandaag staat op Vandaag en in het WhatsApp-bericht; afvinken telt mee voor de ring en de streak. *Klaar op 19/12/2026.*
+- [x] **6.6** Alles in de weekplanning, op vraag van Tricky (19/12/2026): per dag ook de sport en het gerecht, met afvinken, en hetzelfde in het WhatsApp-bericht van de week. *Klaar op 19/12/2026.*
 
 ## Fase 7: testers en lancering
 

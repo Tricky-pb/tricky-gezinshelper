@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { startTransition, useOptimistic, useState } from "react";
 import { PlanRij } from "@/components/PlanRij";
+import { SportIcoon } from "@/components/SportIcoon";
 import { WhatsAppKnop } from "@/components/WhatsAppKnop";
 import { activiteitKlaar, taakKlaar, type Uitslag } from "@/lib/planning/acties";
 import { agendaDagen, uurTekst, type Activiteit } from "@/lib/planning/agenda";
@@ -62,6 +63,7 @@ export function Programma({ activiteiten, taken, sport, leden, vandaag, eten }: 
             <PlanRij
               key={sportId(s)}
               titel={s.naam}
+                  icoon={<SportIcoon naam={s.naam} />}
               onder="sport"
               klaar={s.klaar}
               leden={leden}

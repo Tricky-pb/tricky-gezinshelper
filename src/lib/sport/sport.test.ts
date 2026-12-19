@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dagBolletjes, gedaan, geplandOpDag, weekGehaald, weekTekst, type SportLid, type SportLog } from "./sport";
+import { dagBolletjes, gedaan, geplandOpDag, sportInPeriode, weekGehaald, weekTekst, type SportLid, type SportLog } from "./sport";
 
 const lid = (id: string, doel: number): SportLid => ({ id, naam: id.toUpperCase(), kleur: 0, doel, magDoel: true });
 const log = (lidId: string, n: number): SportLog[] => Array.from({ length: n }, (_, i) => ({ lidId, sportId: `s${i}`, datum: "2026-12-14" }));
@@ -19,6 +19,12 @@ describe("geplande sport", () => {
 
   it("staat in de volgorde van de sportlijst, en is klaar als ze gelogd is", () => {
     expect(geplandOpDag(planning, logs, sporten, leden, D).map((s) => [s.naam, s.lidId, s.klaar])).toEqual([["Judo", "a", true], ["Judo", "b", false], ["Dansen", "b", false]]);
+  });
+
+  it("geeft voor de agenda ook wat zonder planning gedaan is, zonder dubbels", () => {
+    const meer = [...logs, { lidId: "b", sportId: "s2", datum: "2026-12-20" }, { lidId: "b", sportId: null, datum: "2026-12-20" }];
+    const uit = sportInPeriode(planning, meer, sporten, leden, "2026-12-20", D);
+    expect(uit.map((s) => [s.datum.slice(8), s.naam, s.lidId, s.klaar])).toEqual([["20", "Dansen", "b", true], ["22", "Judo", "a", true], ["22", "Judo", "b", false], ["22", "Dansen", "b", false]]);
   });
 
   it("geeft een bolletje per gezinslid", () => {

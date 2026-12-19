@@ -14,6 +14,7 @@ const MISLUKT: MenuUitslag = { fout: "Dat lukte niet. Probeer het opnieuw." };
 function klaar(error: unknown): MenuUitslag {
   revalidatePath("/menu");
   revalidatePath("/vandaag");
+  revalidatePath("/agenda");
   return error ? MISLUKT : {};
 }
 
