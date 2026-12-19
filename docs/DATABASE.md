@@ -93,6 +93,8 @@ Migratie: `supabase/migrations/20261215163031_gezinnen.sql` (stap 1.4).
 
 ## Gerechten
 
+Migratie: `supabase/migrations/20261219061500_gerechten.sql` (stap 2.1). De standaardgerechten staan in `supabase/seed.sql` (stap 2.2); die mag je opnieuw uitvoeren, eigen gerechten blijven dan zoals ze zijn.
+
 ### `gerechten`
 
 | Kolom | Type | Uitleg |
@@ -109,10 +111,11 @@ Migratie: `supabase/migrations/20261215163031_gezinnen.sql` (stap 1.4).
 | `ingredienten` | text[] | Eén ingrediënt per element |
 | `stappen` | text[] | Eén stap per element |
 | `bron` | text, nullable | bv. "Colruyt" |
-| `created_at` | timestamptz | |
+| `created_at`, `updated_at` | timestamptz | `updated_at` via de trigger `zet_updated_at()` |
 
 RLS: lezen als `gezin_id is null or is_gezinslid(gezin_id)`; toevoegen, wijzigen en wissen alleen als `gezin_id is not null and is_gezinslid(gezin_id)`.
-Storage-bucket `gerechten` is privé; bestanden onder `<gezin_id>/`, alleen leesbaar en schrijfbaar voor leden van dat gezin.
+`id` en `gezin_id` zijn na het toevoegen niet meer te wijzigen, en de foto van een eigen gerecht staat altijd onder `<gezin_id>/`.
+Storage-bucket `gerechten` (komt in stap 2.5) is privé; bestanden onder `<gezin_id>/`, alleen leesbaar en schrijfbaar voor leden van dat gezin.
 
 ### `gerecht_voorkeuren`
 
@@ -123,7 +126,7 @@ Storage-bucket `gerechten` is privé; bestanden onder `<gezin_id>/`, alleen lees
 | `favoriet` | boolean, default false | |
 | `frequentie` | text, check in (`2w`, `m`, `s`), default `m` | Elke 2 weken, maandelijks, sporadisch (gewicht 6, 3, 1 in het algoritme) |
 
-PK `(gezin_id, gerecht_id)`.
+PK `(gezin_id, gerecht_id)`. Geen rij betekent: geen favoriet, maandelijks. RLS: alleen het eigen gezin, en alleen voor gerechten die dat gezin kan zien.
 
 ### `weekmenu`
 

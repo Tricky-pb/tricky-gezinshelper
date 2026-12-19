@@ -39,6 +39,109 @@ export type Database = {
   }
   public: {
     Tables: {
+      gerecht_voorkeuren: {
+        Row: {
+          created_at: string
+          favoriet: boolean
+          frequentie: string
+          gerecht_id: string
+          gezin_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          favoriet?: boolean
+          frequentie?: string
+          gerecht_id: string
+          gezin_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          favoriet?: boolean
+          frequentie?: string
+          gerecht_id?: string
+          gezin_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gerecht_voorkeuren_gerecht_id_fkey"
+            columns: ["gerecht_id"]
+            isOneToOne: false
+            referencedRelation: "gerechten"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gerecht_voorkeuren_gezin_id_fkey"
+            columns: ["gezin_id"]
+            isOneToOne: false
+            referencedRelation: "gezinnen"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gerechten: {
+        Row: {
+          bereidingstijd_min: number | null
+          bron: string | null
+          created_at: string
+          emoji: string
+          foto_path: string | null
+          gezin_id: string | null
+          glutenvrij: boolean
+          glutenvrij_alternatief: string | null
+          id: string
+          ingredienten: string[]
+          naam: string
+          soort: string
+          stappen: string[]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          bereidingstijd_min?: number | null
+          bron?: string | null
+          created_at?: string
+          emoji?: string
+          foto_path?: string | null
+          gezin_id?: string | null
+          glutenvrij?: boolean
+          glutenvrij_alternatief?: string | null
+          id?: string
+          ingredienten?: string[]
+          naam: string
+          soort: string
+          stappen?: string[]
+          updated_at?: string
+        }
+        Update: {
+          bereidingstijd_min?: number | null
+          bron?: string | null
+          created_at?: string
+          emoji?: string
+          foto_path?: string | null
+          gezin_id?: string | null
+          glutenvrij?: boolean
+          glutenvrij_alternatief?: string | null
+          id?: string
+          ingredienten?: string[]
+          naam?: string
+          soort?: string
+          stappen?: string[]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gerechten_gezin_id_fkey"
+            columns: ["gezin_id"]
+            isOneToOne: false
+            referencedRelation: "gezinnen"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       gezinnen: {
         Row: {
           created_at: string
