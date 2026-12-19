@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-type Props = { tabel: "weekmenu" | "winkellijst_items" | "taken" | "activiteiten"; gezinId: string };
+type Props = { tabel: "weekmenu" | "winkellijst_items" | "taken" | "activiteiten" | "sport_logs"; gezinId: string };
 
 /**
  * Ververst het scherm als iemand van het gezin iets wijzigt in de tabel (Supabase Realtime, met RLS).
