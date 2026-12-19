@@ -171,7 +171,7 @@ Doel: het weekmenu en het gerechtenboek werken zoals in de demo, maar gedeeld vo
 
 Doel: in de winkel vink je samen af, en wat thuis al in de kast staat komt er niet op.
 
-- [ ] **3.1** Migratie voor `winkellijst_items`.
+- [x] **3.1** Migratie voor `winkellijst_items`. *Klaar op 19/12/2026. Vinkjes hangen aan de dag van het gerecht, niet aan de kalenderweek.*
 - [ ] **3.2** Winkellijst uit de gerechten van het weekmenu die "op winkellijst" staan, gegroepeerd per afdeling (groenten en fruit, vlees en vis, zuivel en eieren, droog en overig).
 - [ ] **3.3** Afvinken wat in huis is, extra items zelf toevoegen, lijst leegmaken voor een nieuwe week.
 - [ ] **3.4** Delen via WhatsApp (alleen wat nog niet in huis is), in het vaste formaat.

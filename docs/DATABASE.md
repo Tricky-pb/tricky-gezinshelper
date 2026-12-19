@@ -153,19 +153,22 @@ Functies (security invoker, dus met de RLS van de gebruiker):
 
 ### `winkellijst_items`
 
+Migratie: `supabase/migrations/20261219080000_winkellijst.sql` (stap 3.1). De lijst zelf wordt berekend uit het weekmenu (`src/lib/winkellijst`). Deze tabel bewaart alleen de vinkjes en de eigen items.
+
 | Kolom | Type | Uitleg |
 | --- | --- | --- |
 | `id` | uuid, PK | |
 | `gezin_id` | uuid | |
-| `week_start` | date | Maandag van de week |
-| `sleutel` | text | Voor ingrediënten uit het menu: `<gerecht_id>:<index>`; leeg voor eigen items |
+| `datum` | date, nullable | De dag van het gerecht in het weekmenu; leeg voor eigen items |
+| `sleutel` | text, nullable | `<gerecht_id>:<ingrediënt>` (kleine letters, zonder accenten); leeg voor eigen items |
 | `tekst` | text | Het ingrediënt of eigen item |
-| `afdeling` | text, nullable | `groenten`, `vlees_vis`, `zuivel`, `overig` (berekend, zie `docs/APP.md`) |
 | `in_huis` | boolean, default false | Afgevinkt |
-| `eigen` | boolean, default false | Zelf toegevoegd, niet uit een recept |
-| `updated_at` | timestamptz | |
+| `gewist` | boolean, default false | Eigen item van de lijst gehaald. Zacht, want een echte delete meldt Realtime niet per gezin |
+| `created_at`, `updated_at` | timestamptz | |
 
-Unique `(gezin_id, week_start, sleutel)` waar `sleutel` niet leeg is. Realtime aan.
+Unique `(gezin_id, datum, sleutel)`. Realtime aan. RLS: alleen het eigen gezin. Een vinkje hangt aan de dag en niet aan de kalenderweek, omdat het weekmenu elke dag opschuift: wat je zaterdag koopt, blijft maandag afgevinkt. De afdeling wordt altijd berekend.
+
+Functie `winkellijst_vinken(gezin uuid, items jsonb, in_huis boolean)` (security invoker) zet ingrediënten in één keer op "in huis" of terug. `weekmenu_verwisselen` laat de vinkjes mee verhuizen met hun gerecht.
 
 ---
 
