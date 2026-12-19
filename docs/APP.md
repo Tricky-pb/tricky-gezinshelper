@@ -62,6 +62,7 @@ Overgenomen uit `gen()` en `pick()` in de demo. Dag 0 = maandag, dag 4 = vrijdag
 Voorkeuzes voor de aantallen: Standaard (vis 2, veg 2, kip 1, vlees 1), Meer vis (3, 1, 1, 1), Meer vegetarisch (1, 3, 1, 1), Meer kip (1, 2, 2, 1).
 
 Handelingen per dag: **Wissel** (ander gerecht van dezelfde soort), **Kies** (zelf een gerecht kiezen uit de lijst), **Recept**, **punaise** (vast of los), **verslepen** (twee dagen wisselen; met het toetsenbord via de pijltjes), **op winkellijst** aan of uit.
+Een tik op de tegel opent het paneel met Wissel, Kies zelf, winkellijst en recept; punaise en greep staan op de tegel zelf. Wissel neemt nooit een gerecht dat al op het menu staat. Kies je een gerecht van een andere soort, dan volgt de kleur van de dag. Staat glutenvrij aan en past een gerecht niet, dan staat er "niet glutenvrij" op de tegel.
 De knop Nieuw voorstel toont "vervangt alle 7" of "5 nieuwe, 2 blijven staan".
 
 Tests: vastgezette dagen blijven, vrijdag is friet, geen twee dezelfde soorten na elkaar als het kan, geen gerecht twee keer in een week, glutenvrij-filter, gewichten (statistisch over 1000 trekkingen).
@@ -172,5 +173,5 @@ Alles is te zien op `/stijl` (open zonder login, met verzonnen namen). De kleure
 | Tile | `src/components/Tile.tsx` | Gerechttegel in de kleur van de soort, met foto of emoji als bord; `groot` voor vandaag (in een raster van twee kolommen) |
 | Avatar, AvatarStapel | `src/components/Avatar.tsx` | Rondje in de gezinskleur met één letter, of twee als namen met dezelfde letter beginnen |
 | Sheet | `src/components/Sheet.tsx` | Paneel van onder; sluit met de knop, Escape of een tik ernaast |
-| NavBar | `src/components/NavBar.tsx` | Zwevende onderbalk; geef de pagina onderaan `pb-24`. Nog niet in de app zelf: de vijf schermen bestaan nog niet |
+| NavBar | `src/components/NavBar.tsx` | Zwevende onderbalk; geef de pagina onderaan `pb-24`. Toont alleen de schermen die in `KLAAR` staan (`src/lib/navigatie.ts`): zet een nieuw scherm daarbij zodra het klaar is. Gerechten hoort bij Menu; `/vandaag` gaat tot stap 6.1 naar `/` |
 | ThemaKeuze | `src/components/ThemaKeuze.tsx` | Systeem, Licht of Donker; per toestel bewaard in `localStorage` (`thema`). Staat voorlopig op `/`, later in Instellingen |

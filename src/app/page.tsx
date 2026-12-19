@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { Avatar } from "@/components/Avatar";
 import { Button, knopKlasse } from "@/components/Button";
 import { Card } from "@/components/Card";
+import { NavBar } from "@/components/NavBar";
 import { ThemaKeuze } from "@/components/ThemaKeuze";
 import { Uitnodigen } from "@/components/Uitnodigen";
 import { Woordmerk } from "@/components/Woordmerk";
@@ -39,8 +40,8 @@ async function Gezin() {
         </ul>
       </Card>
 
-      <Link href="/gerechten" className={knopKlasse()}>
-        📖 Gerechten
+      <Link href="/menu" className={knopKlasse()}>
+        🍽️ Weekmenu
       </Link>
 
       <Card className="flex flex-col gap-3">
@@ -78,11 +79,12 @@ async function Gezin() {
 
 export default function Home() {
   return (
-    <main className="flex flex-col gap-6">
+    <main className="flex flex-col gap-6 pb-24">
       <Woordmerk />
       <Suspense fallback={<p className="text-muted">Even laden…</p>}>
         <Gezin />
       </Suspense>
+      <NavBar actief="/vandaag" />
     </main>
   );
 }

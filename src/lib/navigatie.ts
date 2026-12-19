@@ -2,14 +2,12 @@
 export const NAV_ITEMS = [
   { href: "/vandaag", naam: "Vandaag", label: "Vandaag" },
   { href: "/menu", naam: "Menu", label: "Weekmenu" },
-  { href: "/taken", naam: "Taken", label: "Taken" },
-  { href: "/agenda", naam: "Agenda", label: "Agenda" },
-  { href: "/sport", naam: "Sport", label: "Sport" },
+  { href: "/taken", naam: "Taken", label: "Taken" }, // fase 4
+  { href: "/agenda", naam: "Agenda", label: "Agenda" }, // fase 4
+  { href: "/sport", naam: "Sport", label: "Sport" }, // fase 5
 ] as const;
 
 export type NavHref = (typeof NAV_ITEMS)[number]["href"];
 
-/** De knop die bij een pad hoort: "/menu/x" hoort bij Menu, "/menukaart" niet. */
-export function actieveNav(pad: string): NavHref | null {
-  return NAV_ITEMS.find((i) => pad === i.href || pad.startsWith(`${i.href}/`))?.href ?? null;
-}
+/** Schermen die al bestaan. Voeg een scherm hier toe zodra het klaar is; de andere knoppen blijven verborgen. */
+export const KLAAR: readonly NavHref[] = ["/vandaag", "/menu"];

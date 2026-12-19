@@ -160,7 +160,7 @@ Doel: het weekmenu en het gerechtenboek werken zoals in de demo, maar gedeeld vo
 **Weekmenu**
 
 - [x] **2.6** Migratie voor `weekmenu`. Het algoritme in `src/lib/menu` met tests (zie `docs/APP.md`): aantal per soort, vrijdag friet, geen twee keer dezelfde soort na elkaar, kans volgens de frequentie, vastgezette dagen blijven, glutenvrij-filter. *Klaar op 19/12/2026.*
-- [ ] **2.7** Scherm Weekmenu: 7 tegels vanaf vandaag, de tegel van vandaag groot, punaise om vast te zetten, verslepen om dagen te wisselen (ook met het toetsenbord), per dag Wissel, Kies en Recept.
+- [x] **2.7** Scherm Weekmenu: 7 tegels vanaf vandaag, de tegel van vandaag groot, punaise om vast te zetten, verslepen om dagen te wisselen (ook met het toetsenbord), per dag Wissel, Kies en Recept. *Klaar op 19/12/2026. De onderbalk staat nu in de app, met alleen de schermen die al bestaan (Vandaag en Menu).*
 - [ ] **2.8** Knop "Nieuw voorstel" ("5 nieuwe, 2 blijven staan") en instellingen: aantal per soort met plus en min, voorkeuzes (Standaard, Meer vis, Meer vegetarisch, Meer kip), glutenvrij aan of uit.
 - [ ] **2.9** Weekmenu delen via WhatsApp in het vaste formaat.
 - [ ] **2.10** Realtime: past iemand het menu aan, dan zien de anderen het meteen (Supabase Realtime).

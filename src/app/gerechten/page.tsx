@@ -17,7 +17,7 @@ async function Inhoud() {
 export default function GerechtenPage() {
   return (
     <main className="flex flex-col gap-5 pb-24">
-      <Kop titel="Gerechten" terug={{ href: "/", naam: "Start" }}>
+      <Kop titel="Gerechten" terug={{ href: "/menu", naam: "Weekmenu" }}>
         <Link href="/gerechten/nieuw" className={knopKlasse("rand")}>
           + Nieuw
         </Link>
