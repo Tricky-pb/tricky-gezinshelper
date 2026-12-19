@@ -3,6 +3,7 @@ import "server-only";
 import { plusDagen } from "@/lib/datum";
 import type { eisGezin } from "@/lib/gezin/server";
 import type { Sport, SportLid, SportLog } from "./sport";
+import type { Beloning, Streak } from "./streak";
 
 type Context = Awaited<ReturnType<typeof eisGezin>>;
 
@@ -35,4 +36,36 @@ export async function getSportLogs({ supabase, gezin }: Context, week: string): 
     .lte("datum", plusDagen(week, 6));
   if (error) throw error;
   return data.map((l) => ({ lidId: l.gezinslid_id, sportId: l.sport_id, datum: l.datum }));
+}
+
+/** De streak van het gezin. Sluit eerst de voorbije weken af als dat nog niet gebeurd is. */
+export async function getStreak({ supabase, gezin }: Context, week: string): Promise<{ streak: Streak; beloningen: Beloning[] }> {
+  const lees = async () => {
+    const { data, error } = await supabase.from("streaks").select("*").eq("gezin_id", gezin.id).single();
+    if (error) throw error;
+    return data;
+  };
+  let s = await lees();
+  if (s.laatste_week < plusDagen(week, -7)) {
+    const { error } = await supabase.rpc("streak_afsluiten", { gezin: gezin.id });
+    if (error) throw error;
+    s = await lees();
+  }
+  const { data: beloningen, error } = await supabase.from("beloningen").select("id, emoji, naam, weken").eq("gezin_id", gezin.id).order("volgorde").order("created_at");
+  if (error) throw error;
+  const zoek = (id: string | null) => beloningen.find((b) => b.id === id) ?? null;
+  return {
+    beloningen,
+    streak: {
+      beloning: zoek(s.beloning_id),
+      gewonnen: zoek(s.gewonnen_id),
+      goed: s.goed,
+      gemist: s.gemist,
+      maxGemist: s.max_gemist,
+      reeks: s.reeks,
+      beste: s.beste,
+      laatsteWeek: s.laatste_week,
+      bericht: s.bericht,
+    },
+  };
 }

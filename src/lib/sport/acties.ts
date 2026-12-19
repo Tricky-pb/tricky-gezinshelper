@@ -48,6 +48,9 @@ export async function sportWissen(id: string): Promise<SportUitslag> {
 export async function zetSportDoel(lidId: string, doel: number): Promise<SportUitslag> {
   if (!UUID.test(lidId) || !Number.isInteger(doel) || doel < 0 || doel > MAX_DOEL) return MISLUKT;
   const { supabase, gezin } = await eisGezin();
+  // Eerst de voorbije weken afsluiten: die tellen nog met het oude doel.
+  const { error: sluitFout } = await supabase.rpc("streak_afsluiten", { gezin: gezin.id });
+  if (sluitFout) return MISLUKT;
   const { data, error } = await supabase.from("gezinsleden").update({ sport_doel: doel }).match({ gezin_id: gezin.id, id: lidId }).select("id");
   if (!error && !data.length) return { fout: "Alleen de beheerder kan het doel van iemand anders aanpassen." };
   return klaar(error);

@@ -639,6 +639,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      beloning_kiezen: {
+        Args: { beloning: string; gezin: string }
+        Returns: undefined
+      }
       gezin_code_vernieuwen: { Args: { gezin: string }; Returns: string }
       gezin_info: { Args: { code: string }; Returns: Json }
       gezin_joinen: {
@@ -663,6 +667,11 @@ export type Database = {
           gezinslid: string
           sport: string
         }
+        Returns: undefined
+      }
+      streak_afsluiten: { Args: { gezin: string }; Returns: undefined }
+      streak_afsluiten_op: {
+        Args: { gezin: string; vandaag: string }
         Returns: undefined
       }
       weekmenu_opslaan: {

@@ -6,8 +6,9 @@ import { NavBar } from "@/components/NavBar";
 import { periode, plusDagen, vandaag } from "@/lib/datum";
 import { eisGezin } from "@/lib/gezin/server";
 import { maandagVan } from "@/lib/planning/taken";
-import { getSporten, getSportLeden, getSportLogs } from "@/lib/sport/server";
+import { getSporten, getSportLeden, getSportLogs, getStreak } from "@/lib/sport/server";
 import { Sport } from "./Sport";
+import { StreakKaart } from "./StreakKaart";
 
 export const metadata: Metadata = { title: "Sport · Tricky Gezinshelper" };
 
@@ -15,12 +16,14 @@ async function Inhoud() {
   const ctx = await eisGezin();
   const nu = vandaag();
   const week = maandagVan(nu);
-  const [{ leden, ikId }, sporten, logs] = await Promise.all([getSportLeden(ctx), getSporten(ctx), getSportLogs(ctx, week)]);
+  const [{ leden, ikId }, sporten, logs, { streak }] = await Promise.all([getSportLeden(ctx), getSporten(ctx), getSportLogs(ctx, week), getStreak(ctx, week)]);
   return (
     <>
       <Live tabel="sport_logs" gezinId={ctx.gezin.id} />
+      <Live tabel="streaks" gezinId={ctx.gezin.id} />
       <p className="-mt-3 text-muted">Deze week · {periode(week, plusDagen(week, 6))}</p>
       <Sport leden={leden} sporten={sporten} logs={logs} ikId={ikId} week={week} vandaag={nu} />
+      <StreakKaart streak={streak} week={week} />
     </>
   );
 }

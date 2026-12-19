@@ -262,7 +262,11 @@ Eén rij per gezin. De app past alleen `max_gemist` rechtstreeks aan; de rest ve
 | `laatste_week` | date | Maandag van de laatst afgesloten week. Begint een gezin midden in een week, dan telt die week nog niet mee |
 | `bericht` | text, nullable | bv. "De streak is gebroken. Jullie beginnen opnieuw." |
 
-Functie `streak_afsluiten(gezin uuid)`: sluit alle weken tussen `laatste_week` en de huidige week af volgens de regels in `docs/APP.md` (hoogstens 8 gemiste weken tegelijk). Wordt aangeroepen bij het openen van de app.
+Migratie `supabase/migrations/20261219110000_streak.sql` (stap 5.3 en 5.4).
+
+Functie `beloning_kiezen(gezin uuid, beloning uuid)`: sluit eerst de voorbije weken af en begint dan opnieuw te tellen voor die beloning.
+
+Functie `streak_afsluiten(gezin uuid)`: sluit alle weken tussen `laatste_week` en de huidige week af volgens de regels in `docs/APP.md` (hoogstens 8 gemiste weken tegelijk). Wordt aangeroepen bij het openen van Sport; doet niets als alles al afgesloten is. Het rekenwerk zit in de interne `streak_afsluiten_op(gezin, vandaag)`.
 
 ### `beloningen`
 
