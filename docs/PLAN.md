@@ -196,7 +196,7 @@ Doel: het gezin motiveert elkaar met weekdoelen, een vlam-streak en een beloning
 
 - [x] **5.1** Migratie voor `sporten`, `sport_logs`, `streaks` en `beloningen`. *Klaar op 19/12/2026. Ook in gezin_maken en voor bestaande gezinnen.*
 - [x] **5.2** Sportscherm: ringen per gezinslid (gedaan tegenover weekdoel), sport afvinken per dag, sportlijst van het gezin aanpassen. *Klaar op 19/12/2026.*
-- [ ] **5.3** De streak-regels uit `docs/APP.md` als databasefunctie die elke maandag de vorige week afsluit (ook als de app een paar weken niet geopend werd).
+- [x] **5.3** De streak-regels uit `docs/APP.md` als databasefunctie die elke maandag de vorige week afsluit (ook als de app een paar weken niet geopend werd). *Klaar op 19/12/2026.*
 - [ ] **5.4** Beloningen kiezen (sushi-avond, bowling, film-avond, maand Disney+ of Netflix) met het aantal weken dat nodig is, en het winscherm.
 
 **Klaar als:** een week waarin iedereen zijn doel haalt een vlam geeft, en een week met een gemist doel als gemist telt.

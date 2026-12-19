@@ -190,11 +190,13 @@ Taken (`takenTekst`), alleen de dagen met taken: titel `_✅ Taken · 14 – 20 
 - Scherm `/sport` (code: `src/lib/sport`, met tests): een ring per gezinslid (gedaan tegenover weekdoel), tik op een ring om voor die persoon af te vinken. Kies de dag (deze week, niet in de toekomst) en tik op de sporten. Elke sport op elke dag telt één keer. Met "Sporten aanpassen" voeg je er toe of haal je er weg; wat al gelogd is, blijft tellen.
 - Weekdoelen: de beheerder past ze voor iedereen aan, een ander lid alleen dat van zichzelf.
 - Een week is **gehaald** als elk gezinslid met een doel minstens zijn doel haalde. Heeft niemand een doel, dan telt de week niet.
-- Bij het afsluiten van een week (maandag, of later bij het openen van de app):
+- Afsluiten gebeurt in de database (`streak_afsluiten`) zodra iemand vanaf maandag het scherm Sport opent, en vóór een weekdoel verandert. Was er een paar weken niemand, dan worden die weken alsnog beoordeeld op wat er gelogd is. Begint een gezin midden in een week, dan telt die week nog niet mee.
+- Bij het afsluiten van een week:
   - gehaald: `goed + 1`, anders `gemist + 1`; de week komt in `reeks`
   - `gemist > max_gemist` (standaard 2): streak gebroken, `goed`, `gemist` en `reeks` terug op 0, bericht "De streak is gebroken. Jullie beginnen opnieuw."
   - `goed >= weken van de beloning`: beloning gewonnen, `beste` bijwerken
-  - Weken waarin de app niet geopend werd, tellen als gemist (hoogstens 8).
+  - hoogstens 8 weken terug; een week zonder sport telt als gemist
+  - zonder gekozen beloning, of zolang een gewonnen beloning niet vervangen is, staat de streak stil
 - Beloningen: 🍣 Sushi-avond (5 weken), 🎳 Bowling (5), 🎬 Film-avond (4), 🏰 Maand Disney+ (6), 📺 Maand Netflix (6). Het gezin kan ze aanpassen.
 
 ## Huisstijl
