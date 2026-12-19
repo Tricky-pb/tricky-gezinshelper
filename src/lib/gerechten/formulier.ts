@@ -10,6 +10,8 @@ export type GerechtInvoer = {
   glutenvrij_alternatief: string | null;
   ingredienten: string[];
   stappen: string[];
+  /** Site waar het recept vandaan komt. */
+  bron: string | null;
 };
 
 /** Eén element per lijn, zonder lege lijnen en zonder streepje of bolletje vooraan. */
@@ -55,6 +57,7 @@ export function leesGerechtForm(form: FormData): { invoer: GerechtInvoer } | { f
       glutenvrij_alternatief: glutenvrij ? null : alternatief || null,
       ingredienten,
       stappen,
+      bron: tekst("bron").slice(0, 100) || null,
     },
   };
 }

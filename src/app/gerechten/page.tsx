@@ -22,6 +22,9 @@ export default function GerechtenPage() {
           + Nieuw
         </Link>
       </Kop>
+      <Link href="/gerechten/importeren" className={knopKlasse("rand")}>
+        🔗 Importeer van link
+      </Link>
       <Suspense fallback={<p className="text-muted">Even laden…</p>}>
         <Inhoud />
       </Suspense>

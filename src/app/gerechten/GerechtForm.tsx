@@ -11,7 +11,11 @@ import { SOORTEN, SOORT_LIJST, type Gerecht } from "@/lib/gerechten/gerecht";
 
 const veld = "mt-1 w-full rounded-2xl border border-line bg-bg px-4 py-3 text-base";
 
-type Props = { gezinId: string; gerecht?: Gerecht };
+/** Een ingevuld voorstel voor een nieuw gerecht, bv. van een receptensite. */
+export type Begin = Pick<Gerecht, "naam" | "ingredienten" | "stappen"> & { minuten: number | null; bron: string; foto: Foto | null };
+type Foto = { bestand: Blob; url: string };
+
+type Props = { gezinId: string; gerecht?: Gerecht; begin?: Begin };
 
 /**
  * Next.js bewaart verlaten schermen (Activity), ook wat in een formulier getypt is. Begin daarom
@@ -23,11 +27,11 @@ export function GerechtForm(props: Props) {
   return <Formulier key={`${beurt} ${props.gerecht?.gewijzigd}`} {...props} />;
 }
 
-function Formulier({ gezinId, gerecht }: Props) {
+function Formulier({ gezinId, gerecht, begin }: Props) {
   const [bezig, start] = useTransition();
   const [fout, setFout] = useState("");
   const [glutenvrij, setGlutenvrij] = useState(gerecht?.glutenvrij ?? false);
-  const [nieuweFoto, setNieuweFoto] = useState<{ bestand: File; url: string } | null>(null);
+  const [nieuweFoto, setNieuweFoto] = useState<Foto | null>(begin?.foto ?? null);
   const [fotoWeg, setFotoWeg] = useState(false);
   const [wissen, setWissen] = useState(false);
   const toon = nieuweFoto?.url ?? (fotoWeg ? null : gerecht?.foto);
@@ -53,15 +57,21 @@ function Formulier({ gezinId, gerecht }: Props) {
   return (
     <form onSubmit={opslaan} className="flex flex-col gap-5">
       <input type="hidden" name="id" value={gerecht?.id ?? ""} />
+      <input type="hidden" name="bron" value={gerecht?.bron ?? begin?.bron ?? ""} />
       <Card className="flex flex-col gap-4">
         <label className="font-bold">
           Naam
-          <input name="naam" required maxLength={120} defaultValue={gerecht?.naam} className={veld} />
+          <input name="naam" required maxLength={120} defaultValue={gerecht?.naam ?? begin?.naam} className={veld} />
         </label>
         <div className="grid grid-cols-2 gap-3">
           <label className="font-bold">
             Soort
-            <select name="soort" defaultValue={gerecht?.soort ?? "veg"} className={`${veld} min-h-[50px]`}>
+            <select name="soort" required defaultValue={gerecht?.soort ?? (begin ? "" : "veg")} className={`${veld} min-h-[50px]`}>
+              {begin && (
+                <option value="" disabled>
+                  Kies…
+                </option>
+              )}
               {SOORT_LIJST.map((s) => (
                 <option key={s} value={s}>
                   {SOORTEN[s].naam}
@@ -72,7 +82,7 @@ function Formulier({ gezinId, gerecht }: Props) {
           </label>
           <label className="font-bold">
             Tijd (min)
-            <input name="tijd" type="number" inputMode="numeric" min={1} max={1440} defaultValue={gerecht?.bereidingstijd_min ?? ""} className={veld} />
+            <input name="tijd" type="number" inputMode="numeric" min={1} max={1440} defaultValue={gerecht?.bereidingstijd_min ?? begin?.minuten ?? ""} className={veld} />
           </label>
         </div>
         <div className="flex items-center gap-4">
@@ -81,7 +91,7 @@ function Formulier({ gezinId, gerecht }: Props) {
           </span>
           <div className="flex flex-wrap gap-x-4">
             <label className="inline-flex min-h-11 cursor-pointer items-center rounded-2xl border border-line px-4 font-bold has-focus-visible:outline-3 has-focus-visible:outline-accent">
-              {toon ? "Andere foto" : "Foto kiezen"}
+              {toon ? "Foto vervangen" : "Foto kiezen"}
               <input
                 type="file"
                 accept="image/*"
@@ -111,11 +121,11 @@ function Formulier({ gezinId, gerecht }: Props) {
       <Card className="flex flex-col gap-4">
         <label className="font-bold">
           Ingrediënten <span className="font-normal text-muted">(één per lijn)</span>
-          <textarea name="ingredienten" rows={7} defaultValue={gerecht?.ingredienten.join("\n")} className={veld} />
+          <textarea name="ingredienten" rows={7} defaultValue={(gerecht ?? begin)?.ingredienten.join("\n")} className={veld} />
         </label>
         <label className="font-bold">
           Bereiding <span className="font-normal text-muted">(één stap per lijn)</span>
-          <textarea name="stappen" rows={7} defaultValue={gerecht?.stappen.join("\n")} className={veld} />
+          <textarea name="stappen" rows={7} defaultValue={(gerecht ?? begin)?.stappen.join("\n")} className={veld} />
         </label>
       </Card>
 

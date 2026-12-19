@@ -7,7 +7,7 @@ import { isFrequentie, type Frequentie } from "./gerecht";
 
 export type Uitslag = { ok: boolean };
 
-async function zetVoorkeur(gerechtId: string, waarde: { favoriet: boolean } | { frequentie: Frequentie }): Promise<Uitslag> {
+async function zetVoorkeur(gerechtId: string, waarde: { favoriet: boolean } | { frequentie: Frequentie } | { foto_path: string }): Promise<Uitslag> {
   const { supabase, gezin } = await eisGezin();
   const sleutel = { gezin_id: gezin.id, gerecht_id: String(gerechtId) };
   // Geen gewone upsert: die wil ook gezin_id en gerecht_id aanpassen, en dat mag niet (kolomrechten).
@@ -60,6 +60,32 @@ export async function gerechtOpslaan(form: FormData): Promise<{ fout: string }> 
   }
   revalidatePath("/gerechten", "layout");
   redirect(`/gerechten/${doel}`);
+}
+
+/**
+ * Zet een andere foto bij een gerecht. `pad` staat al in Storage. Bij een standaardgerecht geldt de foto
+ * alleen voor dit gezin: die gerechten zijn gedeeld met andere gezinnen.
+ */
+export async function fotoVervangen(gerechtId: string, pad: string): Promise<{ fout?: string }> {
+  const { supabase, gezin } = await eisGezin();
+  const id = String(gerechtId);
+  if (typeof pad !== "string" || !pad.startsWith(`${gezin.id}/`)) return { fout: "Deze foto hoort niet bij jullie gezin." };
+  const { data: gerecht } = await supabase.from("gerechten").select("gezin_id, foto_path").eq("id", id).maybeSingle();
+  let oud: string | null | undefined;
+  let ok = false;
+  if (gerecht?.gezin_id) {
+    oud = gerecht.foto_path;
+    ok = !(await supabase.from("gerechten").update({ foto_path: pad }).match({ id, gezin_id: gezin.id })).error;
+  } else if (gerecht) {
+    const { data } = await supabase.from("gerecht_voorkeuren").select("foto_path").match({ gezin_id: gezin.id, gerecht_id: id }).maybeSingle();
+    oud = data?.foto_path;
+    ok = (await zetVoorkeur(id, { foto_path: pad })).ok;
+  }
+  // Ruim het bestand op dat niemand meer gebruikt: de oude foto, of de nieuwe als bewaren mislukte.
+  const weg = ok ? oud : pad;
+  if (weg && weg !== (ok ? pad : oud)) await supabase.storage.from(BUCKET).remove([weg]);
+  revalidatePath("/gerechten", "layout");
+  return ok ? {} : { fout: "Bewaren lukte niet. Probeer het opnieuw." };
 }
 
 /** Wist een eigen gerecht met zijn foto. */

@@ -10,6 +10,7 @@ import { Kop } from "@/components/Kop";
 import { SOORTEN } from "@/lib/gerechten/gerecht";
 import { getGerecht } from "@/lib/gerechten/server";
 import { eisGezin } from "@/lib/gezin/server";
+import { FotoVervangen } from "./FotoVervangen";
 import { FrequentieKeuze } from "./FrequentieKeuze";
 import { Ingredienten } from "./Ingredienten";
 
@@ -42,6 +43,7 @@ async function Recept({ params }: { params: PageProps<"/gerechten/[id]">["params
           </span>
           <Hartje id={g.id} naam={g.naam} favoriet={g.favoriet} />
         </div>
+        <FotoVervangen id={g.id} gezinId={gezin.id} heeftFoto={!!g.foto} />
         <h1 className="text-2xl font-extrabold leading-tight">{g.naam}</h1>
         <ul className="flex flex-wrap gap-2 text-ink">
           {g.bereidingstijd_min && (

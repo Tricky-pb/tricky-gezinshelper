@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/client";
 
 const MAX = 1000;
 
-async function verklein(bestand: File): Promise<Blob> {
+export async function verklein(bestand: Blob): Promise<Blob> {
   const beeld = await createImageBitmap(bestand);
   const schaal = Math.min(1, MAX / Math.max(beeld.width, beeld.height));
   const canvas = document.createElement("canvas");
@@ -19,8 +19,17 @@ async function verklein(bestand: File): Promise<Blob> {
   );
 }
 
+export function alsDataUrl(bestand: Blob): Promise<string> {
+  return new Promise((ok, fout) => {
+    const lezer = new FileReader();
+    lezer.onload = () => ok(String(lezer.result));
+    lezer.onerror = () => fout(lezer.error);
+    lezer.readAsDataURL(bestand);
+  });
+}
+
 /** Geeft het pad in de bucket terug. Door het verkleinen verdwijnen ook de locatiegegevens uit de foto. */
-export async function bewaarFoto(gezinId: string, bestand: File): Promise<string> {
+export async function bewaarFoto(gezinId: string, bestand: Blob): Promise<string> {
   const pad = `${gezinId}/${crypto.randomUUID()}.jpg`;
   const { error } = await createClient().storage.from("gerechten").upload(pad, await verklein(bestand), { contentType: "image/jpeg" });
   if (error) throw error;
