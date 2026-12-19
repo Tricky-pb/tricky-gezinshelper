@@ -40,7 +40,7 @@ Geen wachtwoord. Je typt je e-mailadres en krijgt een mail met een link.
 ## Gerechten
 
 - Soorten: `vis` (Vis 🐟), `veg` (Vegetarisch 🥗), `kip` (Kip 🍗), `vlees` (Vlees 🥩), `friet` (Vrijdag 🍟).
-- 45 standaardgerechten uit de demo, de meeste met een recept van Colruyt en een foto. Ingrediënten en stappen staan in de demo in één lijst `R[id]` gescheiden door `|`; de eerste `NI[id]` elementen zijn ingrediënten, de rest stappen. Bereidingstijd in `TM`, glutenvrije alternatieven in `ALT`.
+- 45 standaardgerechten uit de demo (`supabase/seed.sql`), 23 met een recept van Colruyt en 39 met een foto (de andere tonen hun emoji). Ingrediënten en stappen staan in de demo in één lijst `R[id]` gescheiden door `|`; de eerste `NI[id]` elementen zijn ingrediënten, de rest stappen. Bereidingstijd in `TM`, glutenvrije alternatieven in `ALT`.
 - Glutenvrij: een gerecht is `glutenvrij` of heeft een `glutenvrij_alternatief` ("glutenvrij te maken", in tegels `glutenvrij*`). Staat glutenvrij aan voor het gezin, dan komen alleen die gerechten in aanmerking en toont het menu de aanpassing.
 - Zoeken: op naam of op ingrediënt; bij een treffer op ingrediënt toont de tegel "bevat: <ingrediënt>".
 - Frequentie per gerecht: `2w` Elke 2 weken (gewicht 6), `m` Maandelijks (gewicht 3, standaard), `s` Sporadisch (gewicht 1).
