@@ -163,7 +163,7 @@ Doel: het weekmenu en het gerechtenboek werken zoals in de demo, maar gedeeld vo
 - [x] **2.7** Scherm Weekmenu: 7 tegels vanaf vandaag, de tegel van vandaag groot, punaise om vast te zetten, verslepen om dagen te wisselen (ook met het toetsenbord), per dag Wissel, Kies en Recept. *Klaar op 19/12/2026. De onderbalk staat nu in de app, met alleen de schermen die al bestaan (Vandaag en Menu).*
 - [x] **2.8** Knop "Nieuw voorstel" ("5 nieuwe, 2 blijven staan") en instellingen: aantal per soort met plus en min, voorkeuzes (Standaard, Meer vis, Meer vegetarisch, Meer kip), glutenvrij aan of uit. *Klaar op 19/12/2026.*
 - [x] **2.9** Weekmenu delen via WhatsApp in het vaste formaat. *Klaar op 19/12/2026.*
-- [ ] **2.10** Realtime: past iemand het menu aan, dan zien de anderen het meteen (Supabase Realtime).
+- [x] **2.10** Realtime: past iemand het menu aan, dan zien de anderen het meteen (Supabase Realtime). *Klaar op 19/12/2026.*
 
 **Klaar als:** twee gsm's hetzelfde weekmenu tonen, een vastgezet gerecht blijft staan bij een nieuw voorstel, en het menu klopt met de regels in `docs/APP.md`.
 

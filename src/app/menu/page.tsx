@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { knopKlasse } from "@/components/Button";
 import { Kop } from "@/components/Kop";
+import { Live } from "@/components/Live";
 import { NavBar } from "@/components/NavBar";
 import { WhatsAppKnop } from "@/components/WhatsAppKnop";
 import { periode } from "@/lib/datum";
@@ -28,6 +29,7 @@ async function Inhoud() {
   );
   return (
     <>
+      <Live tabel="weekmenu" gezinId={ctx.gezin.id} />
       <p className="-mt-3 text-muted">
         {periode(dagen[0].datum, dagen[dagen.length - 1].datum)}
         {ctx.gezin.glutenvrij && " · glutenvrij staat aan"}

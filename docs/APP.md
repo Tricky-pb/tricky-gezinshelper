@@ -66,6 +66,8 @@ Een tik op de tegel opent het paneel met Wissel, Kies zelf, winkellijst en recep
 De knop Nieuw voorstel toont "vervangt alle 7" of "5 nieuwe, 2 blijven staan".
 Instellen (`/instellingen`): aantal dagen per soort met plus en min (0 tot 6), de voorkeuzes en glutenvrij. Dat geldt voor het hele gezin, vanaf het volgende voorstel; het menu van nu blijft staan. Samen meer of minder dan 6 dagen mag: de app zegt wat er dan gebeurt. Gezin, leden, uitnodigen en thema staan voorlopig nog op `/`.
 
+Live: past iemand het menu aan, dan ververst het scherm bij de anderen vanzelf (`src/components/Live.tsx`, Supabase Realtime op `weekmenu`). Ook als je de app terug opent of de verbinding terugkomt.
+
 Tests: vastgezette dagen blijven, vrijdag is friet, geen twee dezelfde soorten na elkaar als het kan, geen gerecht twee keer in een week, glutenvrij-filter, gewichten (statistisch over 1000 trekkingen).
 
 ## Winkellijst
