@@ -130,6 +130,7 @@ export type Database = {
         Row: {
           created_at: string
           favoriet: boolean
+          foto_path: string | null
           frequentie: string
           gerecht_id: string
           gezin_id: string
@@ -139,6 +140,7 @@ export type Database = {
         Insert: {
           created_at?: string
           favoriet?: boolean
+          foto_path?: string | null
           frequentie?: string
           gerecht_id: string
           gezin_id: string
@@ -147,6 +149,7 @@ export type Database = {
         Update: {
           created_at?: string
           favoriet?: boolean
+          foto_path?: string | null
           frequentie?: string
           gerecht_id?: string
           gezin_id?: string

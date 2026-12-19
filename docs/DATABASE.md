@@ -110,7 +110,7 @@ Migratie: `supabase/migrations/20261219061500_gerechten.sql` (stap 2.1). De stan
 | `glutenvrij_alternatief` | text, nullable | bv. "Spaghetti vervangen door rode linzenspaghetti" |
 | `ingredienten` | text[] | Eén ingrediënt per element |
 | `stappen` | text[] | Eén stap per element |
-| `bron` | text, nullable | bv. "Colruyt" |
+| `bron` | text, nullable | bv. "Colruyt", of de site van een geïmporteerd recept ("15gram.be") |
 | `created_at`, `updated_at` | timestamptz | `updated_at` via de trigger `zet_updated_at()` |
 
 RLS: lezen als `gezin_id is null or is_gezinslid(gezin_id)`; toevoegen, wijzigen en wissen alleen als `gezin_id is not null and is_gezinslid(gezin_id)`.
@@ -125,6 +125,7 @@ Storage-bucket `gerechten` (migratie `20261219064500_gerechten_fotos.sql`, stap 
 | `gerecht_id` | text, FK → `gerechten.id` on delete cascade | |
 | `favoriet` | boolean, default false | |
 | `frequentie` | text, check in (`2w`, `m`, `s`), default `m` | Elke 2 weken, maandelijks, sporadisch (gewicht 6, 3, 1 in het algoritme) |
+| `foto_path` | text, nullable | Eigen foto van dit gezin bij een standaardgerecht: pad in bucket `gerechten`, altijd onder `<gezin_id>/` (check). Leeg = de standaardfoto. Migratie `20261219120000_gerecht_foto_per_gezin.sql` (stap 6.2) |
 
 PK `(gezin_id, gerecht_id)`. Geen rij betekent: geen favoriet, maandelijks. RLS: alleen het eigen gezin, en alleen voor gerechten die dat gezin kan zien.
 

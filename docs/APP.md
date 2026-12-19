@@ -12,8 +12,9 @@ Zwevende onderbalk met vijf knoppen: **Vandaag**, **Menu**, **Taken**, **Agenda*
 | --- | --- | --- |
 | Vandaag | `/vandaag` | Startscherm. Woordmerk en knop Instellingen, groet en datum, groot kaartje met het gerecht van vandaag (foto rechts, knop Recept), agenda en taken van vandaag om af te vinken (met een link naar taken die van eerder open staan), WhatsApp-knop, sportringen met de stand van de streak, en wat we morgen eten. Ververst live |
 | Weekmenu | `/menu` | 7 tegels in twee kolommen vanaf vandaag; vandaag groot met badge "Vandaag" en bereidingstijd. Onderaan: Winkellijst (aantal gerechten) en Nieuw voorstel; daaronder "Alle gerechten" |
-| Recept | `/gerechten/[id]` | Foto in een cirkel, chips, ingrediënten afvinken (doorstrepen), genummerde stappen, glutenvrije aanpassing, frequentie, favoriet |
-| Gerechten | `/gerechten` | Zoekveld, chips per soort en "♥ Favorieten (n)", tegels met foto, tijd, glutenvrij of glutenvrij*; plus-knop (toevoegen) en camera-knop (importeren) |
+| Recept | `/gerechten/[id]` | Foto in een cirkel, chips, ingrediënten afvinken (doorstrepen), genummerde stappen, glutenvrije aanpassing, frequentie, favoriet, knop Foto vervangen |
+| Gerechten | `/gerechten` | Zoekveld, chips per soort en "♥ Favorieten (n)", tegels met foto, tijd, glutenvrij of glutenvrij*; knoppen + Nieuw en Importeer van link |
+| Importeren | `/gerechten/importeren` | Link plakken, recept ophalen, nakijken in het gewone formulier en bewaren |
 | Winkellijst | `/winkellijst` | Items per afdeling, afvinken, eigen item toevoegen, WhatsApp-knop |
 | Taken | `/taken` | Filter per gezinslid (avatars), taken per dag, afvinken, sjablonen, plusknop |
 | Agenda | `/agenda` | Weekbalk met 7 dagen en stippen (oranje = open, groen = klaar), activiteiten per dag met uur en avatars, link naar Google Agenda |
@@ -45,6 +46,15 @@ Geen wachtwoord. Je typt je e-mailadres en krijgt een mail met een link.
 - Zoeken: op naam of op ingrediënt; bij een treffer op ingrediënt toont de tegel "bevat: <ingrediënt>". Accenten en hoofdletters tellen niet mee. Filters: favorieten en soort, samen te gebruiken. Het hartje geldt voor het hele gezin. Code: `src/lib/gerechten` (`filterGerechten`, met tests) en `src/components/GerechtenFilter.tsx`.
 - Receptscherm (`/gerechten/<id>`): foto, hartje, tijd, soort en glutenvrij, de glutenvrije aanpassing, ingrediënten om af te vinken (niet bewaard), genummerde stappen, bron en de frequentie.
 - Eigen gerecht: `/gerechten/nieuw` en `/gerechten/<id>/aanpassen`. Ingrediënten en stappen één per lijn; streepjes en nummers vooraan vallen weg. De foto wordt in de browser verkleind tot 1000 px (JPEG, zonder locatiegegevens) en staat in de privé-bucket `gerechten`; de app toont hem met een link die een uur werkt. Alleen eigen gerechten zijn aan te passen en te verwijderen.
+- Foto vervangen kan bij elk gerecht op het receptscherm. Bij een eigen gerecht verandert de foto van dat gerecht. Standaardgerechten zijn gedeeld met andere gezinnen: daar komt de foto in `gerecht_voorkeuren.foto_path` en ziet alleen het eigen gezin hem. Overal waar een gerecht staat, gaat de foto van het gezin voor. Het oude eigen bestand wordt gewist.
+
+### Importeren van een link
+
+- Geen AI en geen sleutel: receptensites zetten hun recept als schema.org `Recipe` in de pagina (JSON-LD, ook in `@graph`, of microdata). `leesRecept` in `src/lib/gerechten/recept.ts` haalt er naam, tijd (`totalTime`, anders voorbereiding + kooktijd), ingrediënten, stappen en foto uit. De bron is de naam van de site.
+- Soort en glutenvrij staan niet (betrouwbaar) in de pagina: die kiest de gebruiker. Niets wordt bewaard voor iemand op Opslaan tikt.
+- De foto wordt opgehaald en in de browser verkleind, en komt bij het opslaan in de eigen bucket; er wordt nooit naar de andere site gelinkt. Vervangen of weglaten kan meteen of later.
+- De server haalt alleen openbare adressen op (`src/lib/gerechten/ophalen.ts` en `link.ts`): http of https op de gewone poort, geen interne IP-adressen (nagekeken op het adres waarmee echt verbonden wordt, ook na doorsturen), hoogstens 10 seconden, 5 MB per pagina en 3,5 MB per foto.
+- Getest op 19/12/2026 met echte recepten: Dagelijkse Kost, 15gram, njam! en Leuke Recepten werken. Colruyt en Albert Heijn weigeren programma's, en Libelle Lekker geeft geen recept terug; dat omzeilen we niet. De app zegt het dan, en het recept kan met + Nieuw.
 - Frequentie per gerecht: `2w` Elke 2 weken (gewicht 6), `m` Maandelijks (gewicht 3, standaard), `s` Sporadisch (gewicht 1).
 
 ## Weekmenu-algoritme (`src/lib/menu`)

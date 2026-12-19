@@ -14,25 +14,29 @@ type Rij = Omit<Tables<"gerechten">, "created_at">;
 async function maakGerechten(supabase: Supabase, gezinId: string, rijen: Rij[]): Promise<Gerecht[]> {
   const { data: voorkeuren, error } = await supabase
     .from("gerecht_voorkeuren")
-    .select("gerecht_id, favoriet, frequentie")
+    .select("gerecht_id, favoriet, frequentie, foto_path")
     .eq("gezin_id", gezinId);
   if (error) throw error;
-  // Foto's van eigen gerechten zijn privé: maak links die een uur werken.
-  const paden = rijen.flatMap((r) => (r.gezin_id && r.foto_path ? [r.foto_path] : []));
+  const perGerecht = new Map(voorkeuren.map((v) => [v.gerecht_id, v]));
+  /** Pad in Storage: van een eigen gerecht, of de foto die het gezin bij een standaardgerecht zette. */
+  const eigenFoto = (r: Rij) => (r.gezin_id ? r.foto_path : (perGerecht.get(r.id)?.foto_path ?? null));
+  // Die foto's zijn privé: maak links die een uur werken.
+  const paden = rijen.flatMap((r) => eigenFoto(r) ?? []);
   const links = new Map<string, string>();
   if (paden.length) {
     const { data } = await supabase.storage.from("gerechten").createSignedUrls(paden, 3600);
     data?.forEach((l) => l.path && l.signedUrl && links.set(l.path, l.signedUrl));
   }
-  const perGerecht = new Map(voorkeuren.map((v) => [v.gerecht_id, v]));
-  return rijen.map(({ gezin_id, foto_path, soort, updated_at, ...rest }) => {
+  return rijen.map((rij) => {
+    const { gezin_id, foto_path, soort, updated_at, ...rest } = rij;
+    const eigen = eigenFoto(rij);
     const v = perGerecht.get(rest.id);
     return {
       ...rest,
       soort: isSoort(soort) ? soort : "veg",
       gewijzigd: updated_at,
       eigen: gezin_id !== null,
-      foto: gezin_id && foto_path ? (links.get(foto_path) ?? null) : foto_path,
+      foto: (eigen && links.get(eigen)) || (gezin_id ? null : foto_path),
       favoriet: v?.favoriet ?? false,
       frequentie: isFrequentie(v?.frequentie) ? v.frequentie : "m",
     };

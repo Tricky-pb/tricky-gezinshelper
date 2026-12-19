@@ -204,7 +204,7 @@ Doel: het gezin motiveert elkaar met weekdoelen, een vlam-streak en een beloning
 ## Fase 6: vandaag-scherm en extra's
 
 - [x] **6.1** Startscherm Vandaag: het gerecht van vandaag met de knop Recept, taken en agenda van vandaag, sportstatus. *Klaar op 19/12/2026.*
-- [ ] **6.2** Recept importeren uit een screenshot of geplakte tekst met de Claude API (server-side, `ANTHROPIC_API_KEY` alleen op Vercel). Claude vult het formulier van stap 2.5 in; jij controleert en bewaart.
+- [x] **6.2** Recept importeren van een link, zonder AI en zonder sleutel (keuze van Tricky op 19/12/2026, in plaats van een import met de Claude API): de app leest het recept uit de pagina van een receptensite en vult het formulier van stap 2.5 in; jij kiest de soort, controleert en bewaart. En bij elk gerecht, ook een standaardgerecht, een knop "Foto vervangen". *Klaar op 19/12/2026. Colruyt, Albert Heijn en Libelle Lekker laten het ophalen niet toe; Dagelijkse Kost, 15gram, njam! en Leuke Recepten werken.*
 - [ ] **6.3** De app installeerbaar maken op gsm (PWA: icoon op het startscherm, werkt kort offline). *Icoon en manifest staan er al sinds 16/12/2026 (`src/app/manifest.ts`, `src/app/apple-icon.png`, `public/icons/`); offline werken nog niet.*
 - [ ] **6.4** Bestaande demodata overnemen: een knop in de oude demo die de `localStorage` als bestand bewaart, en een import in `/instellingen`.
 
