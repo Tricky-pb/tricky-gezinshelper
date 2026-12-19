@@ -1,4 +1,5 @@
 // WhatsApp-teksten volgens docs/APP.md: kop, scheidingslijn, en delen via wa.me.
+import { AFDELINGEN, itemTekst, perAfdeling, type LijstItem } from "@/lib/winkellijst/lijst";
 import { dagnaam, periode } from "@/lib/datum";
 import type { Soort } from "@/lib/gerechten/gerecht";
 
@@ -23,6 +24,19 @@ export function uitnodigingTekst(gezinsnaam: string, url: string): string {
     `👉 ${url}`,
     "",
     "_Tik op de link en log in met je e-mailadres. Geen wachtwoord nodig._",
+  ].join("\n");
+}
+
+/** Wat nog te kopen is, per afdeling. Wat in huis is, gaat niet mee. */
+export function winkellijstTekst(items: LijstItem[], van: string, tot: string): string {
+  const groepen = perAfdeling(items).map(({ afdeling, items: lijst }) =>
+    ["", `${AFDELINGEN[afdeling].emoji} *${AFDELINGEN[afdeling].naam}*`, ...lijst.map((i) => `> ${itemTekst(i)}`)].join("\n"),
+  );
+  return [
+    kop(`🛒 Winkellijst · ${periode(van, tot)}`),
+    ...(groepen.length ? groepen : ["", "_Alles is al in huis._"]),
+    "",
+    "💜 _Fijne boodschappen!_ 💜",
   ].join("\n");
 }
 

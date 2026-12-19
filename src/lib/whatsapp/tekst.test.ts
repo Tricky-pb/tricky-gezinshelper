@@ -1,5 +1,6 @@
+import { bouwLijst } from "@/lib/winkellijst/lijst";
 import { describe, expect, it } from "vitest";
-import { kop, menuTekst, uitnodigingTekst, waLink } from "./tekst";
+import { kop, menuTekst, winkellijstTekst, uitnodigingTekst, waLink } from "./tekst";
 
 describe("WhatsApp-teksten", () => {
   it("heeft de vaste kop met scheidingslijn", () => {
@@ -47,6 +48,28 @@ describe("WhatsApp-teksten", () => {
         "💜 _Smakelijk!_ 💜",
       ].join("\n"),
     );
+  });
+
+  it("maakt de winkellijst per afdeling, zonder wat in huis is", () => {
+    const dag = { datum: "2026-12-15", gerecht: { id: "a", naam: "A", ingredienten: ["4 zalmfilets", "2 stronken prei", "4 tomaten", "zout"], glutenvrij_alternatief: null }, opWinkellijst: true, aangepast: false };
+    const lijst = bouwLijst([dag], [{ datum: "2026-12-15", sleutel: "a:zout" }], []);
+    expect(winkellijstTekst(lijst, "2026-12-15", "2026-12-21")).toBe(
+      [
+        "❤️ *TRICKY GEZINSHELPER* ❤️",
+        "_🛒 Winkellijst · 15 – 21 december_",
+        "━━━━━━━━━━━━━━━━",
+        "",
+        "🥦 *Groenten en fruit*",
+        "> 2 stronken prei",
+        "> 4 tomaten",
+        "",
+        "🥩 *Vlees en vis*",
+        "> 4 zalmfilets",
+        "",
+        "💜 _Fijne boodschappen!_ 💜",
+      ].join("\n"),
+    );
+    expect(winkellijstTekst([], "2026-12-15", "2026-12-21")).toContain("\n\n_Alles is al in huis._\n\n");
   });
 
   it("codeert de tekst voor wa.me", () => {

@@ -17,7 +17,7 @@ async function Inhoud() {
       <p className="-mt-3 text-muted">
         {periode(van, tot)} · {gerechten} {gerechten === 1 ? "gerecht" : "gerechten"}
       </p>
-      <Winkellijst items={items} />
+      <Winkellijst items={items} van={van} tot={tot} />
     </>
   );
 }
