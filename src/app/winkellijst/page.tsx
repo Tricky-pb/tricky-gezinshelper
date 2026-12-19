@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Kop } from "@/components/Kop";
+import { Live } from "@/components/Live";
 import { NavBar } from "@/components/NavBar";
 import { periode } from "@/lib/datum";
 import { eisGezin } from "@/lib/gezin/server";
@@ -14,6 +15,8 @@ async function Inhoud() {
   const { items, van, tot, gerechten } = await getWinkellijst(ctx);
   return (
     <>
+      <Live tabel="winkellijst_items" gezinId={ctx.gezin.id} />
+      <Live tabel="weekmenu" gezinId={ctx.gezin.id} />
       <p className="-mt-3 text-muted">
         {periode(van, tot)} · {gerechten} {gerechten === 1 ? "gerecht" : "gerechten"}
       </p>
