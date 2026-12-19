@@ -155,7 +155,10 @@ De taken en de agenda volgen hetzelfde patroon, met per dag "Maandag 15". Delen 
 
 - Elk gezinslid heeft een kleur; taken en activiteiten tonen de avatars (initialen) van wie het doet. Klaar = volle kleur, open = lichte kleur.
 - Standaard taaksjablonen: Hout naar binnen halen, Hout klieven, Gras maaien, Afspraak maken elektricien, Bladeren opruimen, Vuilnis buiten zetten, Ramen wassen, Auto naar garage.
-- Herhalende taken staan elke maandag weer open.
+- Scherm `/taken` (code: `src/lib/planning`, met tests): deze week of volgende week, filter per gezinslid, taken per dag. Tik op het vakje om af te vinken, op de tekst om aan te passen of te verwijderen. Nieuwe taak met de zwevende plusknop: titel (of een sjabloon), dag, wie, "Elke week opnieuw" en "Bewaar bij Snel kiezen". Sjablonen verwijder je met "Aanpassen".
+- Herhalende taken staan elke maandag weer open. Die van volgende week kan je nog niet afvinken.
+- Een eenmalige taak die vorige week niet klaar raakte, blijft bovenaan staan onder "Nog van vorige week" tot ze klaar is.
+- Live: wat de ene toevoegt of afvinkt, ziet de andere meteen.
 - Google Agenda-link: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=<titel>&details=<namen>&dates=<begin>/<eind>` (met uur: `YYYYMMDDTHHMM00`, zonder uur: de hele dag).
 
 ## Sport en streak
@@ -201,5 +204,8 @@ Alles is te zien op `/stijl` (open zonder login, met verzonnen namen). De kleure
 | Tile | `src/components/Tile.tsx` | Gerechttegel in de kleur van de soort, met foto of emoji als bord; `groot` voor vandaag (in een raster van twee kolommen) |
 | Avatar, AvatarStapel | `src/components/Avatar.tsx` | Rondje in de gezinskleur met één letter, of twee als namen met dezelfde letter beginnen |
 | Sheet | `src/components/Sheet.tsx` | Paneel van onder; sluit met de knop, Escape of een tik ernaast |
+| LedenFilter, WieKiezer | `src/components/Leden.tsx` | Filter per gezinslid; een of meer gezinsleden aanduiden |
+| PlanRij | `src/components/PlanRij.tsx` | Taak of activiteit in de kleur van wie ze doet |
+| PlusKnop | `src/components/PlusKnop.tsx` | Zwevende plusknop; geef de pagina onderaan `pb-44` |
 | NavBar | `src/components/NavBar.tsx` | Zwevende onderbalk; geef de pagina onderaan `pb-24`. Toont alleen de schermen die in `KLAAR` staan (`src/lib/navigatie.ts`): zet een nieuw scherm daarbij zodra het klaar is. Gerechten hoort bij Menu; `/vandaag` gaat tot stap 6.1 naar `/` |
 | ThemaKeuze | `src/components/ThemaKeuze.tsx` | Systeem, Licht of Donker; per toestel bewaard in `localStorage` (`thema`). Staat voorlopig op `/`, later in Instellingen |

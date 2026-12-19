@@ -184,7 +184,7 @@ Doel: in de winkel vink je samen af, en wat thuis al in de kast staat komt er ni
 Doel: iedereen ziet wie wat doet en wat er gepland is, met een kleur per gezinslid.
 
 - [x] **4.1** Migratie voor `taken`, `taak_sjablonen` en `activiteiten`. *Klaar op 19/12/2026. Ook de standaardsjablonen in gezin_maken en voor bestaande gezinnen.*
-- [ ] **4.2** Taken: titel, dag, wie (een of meer gezinsleden), afvinken, filter per persoon, herhalend (staat elke maandag opnieuw open). Sjablonen zoals "Hout naar binnen halen", "Vuilnis buiten zetten".
+- [x] **4.2** Taken: titel, dag, wie (een of meer gezinsleden), afvinken, filter per persoon, herhalend (staat elke maandag opnieuw open). Sjablonen zoals "Hout naar binnen halen", "Vuilnis buiten zetten". *Klaar op 19/12/2026.*
 - [ ] **4.3** Agenda: weekbalk met stippen (open of klaar), per dag de activiteiten met uur en wie, toevoegen met de zwevende plusknop.
 - [ ] **4.4** Link "Zet in Google Agenda" per activiteit, en de agenda en taken delen via WhatsApp.
 
