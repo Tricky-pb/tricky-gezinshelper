@@ -358,6 +358,59 @@ export type Database = {
           },
         ]
       }
+      sport_planning: {
+        Row: {
+          created_at: string
+          datum: string
+          gewist: boolean
+          gezin_id: string
+          gezinslid_id: string
+          id: string
+          sport_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          datum: string
+          gewist?: boolean
+          gezin_id: string
+          gezinslid_id: string
+          id?: string
+          sport_id: string
+        }
+        Update: {
+          created_at?: string
+          datum?: string
+          gewist?: boolean
+          gezin_id?: string
+          gezinslid_id?: string
+          id?: string
+          sport_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sport_planning_gezin_id_fkey"
+            columns: ["gezin_id"]
+            isOneToOne: false
+            referencedRelation: "gezinnen"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sport_planning_gezinslid_id_fkey"
+            columns: ["gezinslid_id"]
+            isOneToOne: false
+            referencedRelation: "gezinsleden"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sport_planning_sport_id_fkey"
+            columns: ["sport_id"]
+            isOneToOne: false
+            referencedRelation: "sporten"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sporten: {
         Row: {
           created_at: string
@@ -668,6 +721,16 @@ export type Database = {
           gedaan: boolean
           gezin: string
           gezinslid: string
+          sport: string
+        }
+        Returns: undefined
+      }
+      sport_plannen: {
+        Args: {
+          dag: string
+          gepland: boolean
+          gezin: string
+          gezinsleden: string[]
           sport: string
         }
         Returns: undefined

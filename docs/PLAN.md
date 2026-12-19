@@ -96,7 +96,7 @@ tricky-gezinshelper/
 | `winkellijst_items` | Wat al in huis is, en extra items die je zelf toevoegt |
 | `taken`, `taak_sjablonen` | Klusjes per gezinslid, en de vaste lijst om snel te kiezen |
 | `activiteiten` | Agenda: dag, uur, wie |
-| `sporten`, `sport_logs` | De sportlijst van het gezin en wat iemand deed |
+| `sporten`, `sport_logs`, `sport_planning` | De sportlijst van het gezin, wat iemand deed en wat gepland is |
 | `streaks`, `beloningen` | De vlam-streak van het gezin en de beloningen om te winnen |
 
 Elke tabel heeft `gezin_id` en Row Level Security: je ziet alleen de data van je eigen gezin.
@@ -207,6 +207,7 @@ Doel: het gezin motiveert elkaar met weekdoelen, een vlam-streak en een beloning
 - [x] **6.2** Recept importeren van een link, zonder AI en zonder sleutel (keuze van Tricky op 19/12/2026, in plaats van een import met de Claude API): de app leest het recept uit de pagina van een receptensite en vult het formulier van stap 2.5 in; jij kiest de soort, controleert en bewaart. En bij elk gerecht, ook een standaardgerecht, een knop "Foto vervangen". *Klaar op 19/12/2026. Colruyt, Albert Heijn en Libelle Lekker laten het ophalen niet toe; Dagelijkse Kost, 15gram, njam! en Leuke Recepten werken.*
 - [x] **6.3** De app installeerbaar maken op gsm (PWA: icoon op het startscherm, werkt kort offline). *Icoon en manifest staan er al sinds 16/12/2026 (`src/app/manifest.ts`, `src/app/apple-icon.png`, `public/icons/`); offline werken nog niet.* *Klaar op 19/12/2026. Zonder internet opent de app met een eigen scherm en gaat ze vanzelf verder; de service worker bewaart geen gezinsgegevens.*
 - [x] **6.4** Bestaande demodata overnemen: de gegevens uit de `localStorage` van de demo kopiëren via de console van de browser, en een import in `/instellingen/overnemen`. (Een knop in de demo zelf kan niet: dat is een artifact.) *Klaar op 19/12/2026. De uitleg staat in docs/APP.md en op het scherm zelf.*
+- [x] **6.5** Sport vooraf plannen, op vraag van Tricky (19/12/2026), zoals in de demo: per dag van deze en volgende week, voor één of meer gezinsleden, ook kinderen zonder account. Geplande sport van vandaag staat op Vandaag en in het WhatsApp-bericht; afvinken telt mee voor de ring en de streak. *Klaar op 19/12/2026.*
 
 ## Fase 7: testers en lancering
 

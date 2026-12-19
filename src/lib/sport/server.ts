@@ -2,7 +2,7 @@
 import "server-only";
 import { plusDagen } from "@/lib/datum";
 import type { eisGezin } from "@/lib/gezin/server";
-import type { Sport, SportLid, SportLog } from "./sport";
+import type { Sport, SportLid, SportLog, SportPlan } from "./sport";
 import type { Beloning, Streak } from "./streak";
 
 type Context = Awaited<ReturnType<typeof eisGezin>>;
@@ -36,6 +36,19 @@ export async function getSportLogs({ supabase, gezin }: Context, week: string): 
     .lte("datum", plusDagen(week, 6));
   if (error) throw error;
   return data.map((l) => ({ lidId: l.gezinslid_id, sportId: l.sport_id, datum: l.datum }));
+}
+
+/** Geplande sport van `van` tot en met `tot`. */
+export async function getSportPlanning({ supabase, gezin }: Context, van: string, tot: string): Promise<SportPlan[]> {
+  const { data, error } = await supabase
+    .from("sport_planning")
+    .select("gezinslid_id, sport_id, datum")
+    .eq("gezin_id", gezin.id)
+    .eq("gewist", false)
+    .gte("datum", van)
+    .lte("datum", tot);
+  if (error) throw error;
+  return data.map((p) => ({ lidId: p.gezinslid_id, sportId: p.sport_id, datum: p.datum }));
 }
 
 /** De streak van het gezin. Sluit eerst de voorbije weken af als dat nog niet gebeurd is. */

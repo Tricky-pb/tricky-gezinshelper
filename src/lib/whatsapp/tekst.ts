@@ -4,6 +4,7 @@ import type { TaakInWeek } from "@/lib/planning/taken";
 import { AFDELINGEN, itemTekst, perAfdeling, type LijstItem } from "@/lib/winkellijst/lijst";
 import { dagLang, dagnaam, periode, plusDagen } from "@/lib/datum";
 import type { Soort } from "@/lib/gerechten/gerecht";
+import type { SportOpDag } from "@/lib/sport/sport";
 
 export const SCHEIDING = "━━━━━━━━━━━━━━━━";
 
@@ -60,14 +61,22 @@ const dagMetNr = (datum: string) => {
 
 export type EtenVandaag = { soort: Soort; naam: string; glutenvrijAangepast: boolean };
 
-/** Eten, agenda en taken van één dag. */
-export function vandaagTekst(dag: AgendaDag, eten: EtenVandaag | null, leden: { id: string; naam: string }[]): string {
+/** Eén regel per sport, met wie samen gaat; wie al klaar is, staat apart met een vinkje. */
+function sportRegels(sport: SportOpDag[], leden: { id: string; naam: string }[]): string[] {
+  const groepen = new Map<string, SportOpDag[]>();
+  for (const s of sport) groepen.set(`${s.sportId}${s.klaar}`, [...(groepen.get(`${s.sportId}${s.klaar}`) ?? []), s]);
+  return [...groepen.values()].map((g) => `${g[0].naam}${namenVan(g.map((s) => s.lidId), leden)}${g[0].klaar ? " ✅" : ""}`);
+}
+
+/** Eten, agenda, geplande sport en taken van één dag. */
+export function vandaagTekst(dag: AgendaDag, eten: EtenVandaag | null, leden: { id: string; naam: string }[], sport: SportOpDag[] = []): string {
   const vink = (klaar: boolean) => (klaar ? " ✅" : "");
   const blok = (titel: string, regels: string[]) => (regels.length ? ["", titel, ...regels.map((r) => `> ${r}`)] : []);
   return [
     kop(`☀️ Vandaag · ${dagLang(dag.datum)}`),
     ...(eten ? blok(`${SOORT_EMOJI[eten.soort]} *Eten*`, [`${eten.naam}${eten.glutenvrijAangepast ? " _(glutenvrij)_" : ""}`]) : []),
     ...blok("⏰ *Gepland*", dag.activiteiten.map((a) => `${a.van ? `${uurTekst(a)} ` : ""}${a.titel}${namenVan(a.wie, leden)}${vink(a.klaar)}`)),
+    ...blok("🏃 *Sport*", sportRegels(sport, leden)),
     ...blok("📌 *Taken*", dag.taken.map((t) => `${t.titel}${namenVan(t.wie, leden)}${vink(t.klaar)}`)),
     "",
     "💜 _Fijne dag!_ 💜",

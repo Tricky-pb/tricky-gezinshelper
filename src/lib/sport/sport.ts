@@ -3,12 +3,40 @@
 export type SportLid = { id: string; naam: string; kleur: number; doel: number; magDoel: boolean };
 export type Sport = { id: string; naam: string };
 export type SportLog = { lidId: string; sportId: string | null; datum: string };
+/** Vooraf gepland. Gedaan = er is ook een log van hetzelfde lid, dezelfde sport en dezelfde dag. */
+export type SportPlan = { lidId: string; sportId: string; datum: string };
+export type SportOpDag = SportPlan & { naam: string; klaar: boolean };
 
 export const MAX_DOEL = 14;
 
 /** Hoe vaak iemand deze week gesport heeft. Elke sport op elke dag telt één keer. */
 export function gedaan(logs: SportLog[], lidId: string): number {
   return logs.filter((l) => l.lidId === lidId).length;
+}
+
+export function zelfdeSport(a: SportLog, b: SportLog): boolean {
+  return a.lidId === b.lidId && a.sportId === b.sportId && a.datum === b.datum;
+}
+
+/** Wat er op een dag gepland is, in de volgorde van de sportlijst en dan van de leden. Een gewiste sport valt weg. */
+export function geplandOpDag(planning: SportPlan[], logs: SportLog[], sporten: Sport[], leden: { id: string }[], datum: string): SportOpDag[] {
+  return sporten.flatMap((s) =>
+    leden.flatMap((l) => {
+      const p = planning.find((x) => zelfdeSport(x, { lidId: l.id, sportId: s.id, datum }));
+      return p ? [{ ...p, naam: s.naam, klaar: logs.some((x) => zelfdeSport(x, p)) }] : [];
+    }),
+  );
+}
+
+/** Een bolletje per gezinslid in de dagstrip: vol als iemand die dag sportte, open als er nog iets gepland staat. */
+export function dagBolletjes<L extends { id: string }>(planning: SportPlan[], logs: SportLog[], leden: L[], datum: string): { lid: L; gedaan: boolean; gepland: boolean }[] {
+  return leden
+    .map((lid) => ({
+      lid,
+      gedaan: logs.some((x) => x.lidId === lid.id && x.datum === datum),
+      gepland: planning.some((p) => p.lidId === lid.id && p.datum === datum && !logs.some((x) => zelfdeSport(x, p))),
+    }))
+    .filter((b) => b.gedaan || b.gepland);
 }
 
 /** Haalt het gezin deze week zijn doel? null = niemand heeft een doel, de week telt niet. */

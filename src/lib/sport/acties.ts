@@ -1,6 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { isDatum, vandaag } from "@/lib/datum";
+import { isDatum, plusDagen, vandaag } from "@/lib/datum";
 import { eisGezin } from "@/lib/gezin/server";
 import { maandagVan } from "@/lib/planning/taken";
 import { MAX_DOEL } from "./sport";
@@ -26,6 +26,19 @@ export async function sportLoggen(l: { lidId: string; sportId: string; datum: st
   if (l.datum > nu) return { fout: "Die dag moet nog komen." };
   const { supabase, gezin } = await eisGezin();
   const { error } = await supabase.rpc("sport_loggen", { gezin: gezin.id, gezinslid: l.lidId, sport: l.sportId, dag: l.datum, gedaan: l.gedaan === true });
+  return klaar(error);
+}
+
+/** Sport vooraf plannen of terug weghalen, deze en volgende week. Telt pas mee als ze afgevinkt is. */
+export async function sportPlannen(p: { lidIds: string[]; sportId: string; datum: string; gepland: boolean }): Promise<SportUitslag> {
+  const leden = Array.isArray(p.lidIds) ? p.lidIds : [];
+  if (!leden.length || leden.length > 50 || !leden.every((id) => UUID.test(id)) || !UUID.test(p.sportId) || !isDatum(p.datum)) return MISLUKT;
+  const nu = vandaag();
+  const gepland = p.gepland === true;
+  if (gepland && p.datum < nu) return { fout: "Die dag is al voorbij." };
+  if (p.datum < maandagVan(nu) || p.datum > plusDagen(maandagVan(nu), 13)) return { fout: "Plannen kan voor deze en volgende week." };
+  const { supabase, gezin } = await eisGezin();
+  const { error } = await supabase.rpc("sport_plannen", { gezin: gezin.id, gezinsleden: leden, sport: p.sportId, dag: p.datum, gepland });
   return klaar(error);
 }
 
