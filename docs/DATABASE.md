@@ -130,6 +130,8 @@ PK `(gezin_id, gerecht_id)`. Geen rij betekent: geen favoriet, maandelijks. RLS:
 
 ### `weekmenu`
 
+Migratie: `supabase/migrations/20261219072000_weekmenu.sql` (stap 2.6).
+
 | Kolom | Type | Uitleg |
 | --- | --- | --- |
 | `id` | uuid, PK | |
@@ -140,9 +142,14 @@ PK `(gezin_id, gerecht_id)`. Geen rij betekent: geen favoriet, maandelijks. RLS:
 | `vast` | boolean, default false | Vastgezet met de punaise: blijft staan bij een nieuw voorstel |
 | `glutenvrij_aangepast` | boolean, default false | Toon de glutenvrije aanpassing |
 | `op_winkellijst` | boolean, default true | |
-| `updated_at` | timestamptz | |
+| `created_at`, `updated_at` | timestamptz | |
 
-Unique `(gezin_id, datum)`. Realtime aan.
+Unique `(gezin_id, datum)`. Realtime aan. RLS: alleen het eigen gezin, en alleen gerechten die dat gezin kan zien.
+
+Functies (security invoker, dus met de RLS van de gebruiker):
+
+- `weekmenu_opslaan(gezin uuid, dagen jsonb, vervang boolean)` – bewaart een voorstel in één keer. `vervang = false` vult alleen ontbrekende dagen aan; `true` vervangt ook bestaande dagen, maar nooit een vastgezette dag.
+- `weekmenu_verwisselen(gezin uuid, dag_a date, dag_b date)` – wisselt twee dagen, met punaise en winkellijst erbij.
 
 ### `winkellijst_items`
 
