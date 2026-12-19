@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { Avatar } from "@/components/Avatar";
-import { Button } from "@/components/Button";
+import { Button, knopKlasse } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { Kop } from "@/components/Kop";
 import { NavBar } from "@/components/NavBar";
@@ -98,6 +99,13 @@ export default function InstellingenPage() {
           <Menu />
         </Suspense>
       </section>
+      <Card className="flex flex-col gap-3">
+        <h2 className="text-lg font-extrabold">Gegevens uit de demo</h2>
+        <p className="text-sm text-muted">Neem eigen gerechten, hartjes, taken en afspraken uit de oude demo over.</p>
+        <Link href="/instellingen/overnemen" className={knopKlasse("rand")}>
+          Overnemen
+        </Link>
+      </Card>
       <h2 className="-mb-2 text-2xl font-extrabold">Op dit toestel</h2>
       <Card className="flex flex-col gap-3">
         <h3 className="text-lg font-extrabold">Thema</h3>
