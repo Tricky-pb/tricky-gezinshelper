@@ -228,6 +228,7 @@ export type Database = {
       }
       gezin_maken: { Args: { leden: Json; naam: string }; Returns: string }
       is_beheerder: { Args: { g: string }; Returns: boolean }
+      is_eigen_gezinsmap: { Args: { pad: string }; Returns: boolean }
       is_gezinslid: { Args: { g: string }; Returns: boolean }
       nieuwe_uitnodigingscode: {
         Args: Record<PropertyKey, never>

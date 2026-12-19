@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
+import { knopKlasse } from "@/components/Button";
 import { Kop } from "@/components/Kop";
 import { getGerechten } from "@/lib/gerechten/server";
 import { eisGezin } from "@/lib/gezin/server";
@@ -15,7 +17,11 @@ async function Inhoud() {
 export default function GerechtenPage() {
   return (
     <main className="flex flex-col gap-5 pb-24">
-      <Kop titel="Gerechten" terug={{ href: "/", naam: "Start" }} />
+      <Kop titel="Gerechten" terug={{ href: "/", naam: "Start" }}>
+        <Link href="/gerechten/nieuw" className={knopKlasse("rand")}>
+          + Nieuw
+        </Link>
+      </Kop>
       <Suspense fallback={<p className="text-muted">Even laden…</p>}>
         <Inhoud />
       </Suspense>

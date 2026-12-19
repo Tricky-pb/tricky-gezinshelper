@@ -7,9 +7,9 @@ import { isFrequentie, isSoort, type Gerecht } from "./gerecht";
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
 const VELDEN =
-  "id, gezin_id, naam, soort, emoji, foto_path, bereidingstijd_min, glutenvrij, glutenvrij_alternatief, ingredienten, stappen, bron" as const;
+  "id, gezin_id, naam, soort, emoji, foto_path, bereidingstijd_min, glutenvrij, glutenvrij_alternatief, ingredienten, stappen, bron, updated_at" as const;
 
-type Rij = Omit<Tables<"gerechten">, "created_at" | "updated_at">;
+type Rij = Omit<Tables<"gerechten">, "created_at">;
 
 async function maakGerechten(supabase: Supabase, gezinId: string, rijen: Rij[]): Promise<Gerecht[]> {
   const { data: voorkeuren, error } = await supabase
@@ -17,14 +17,22 @@ async function maakGerechten(supabase: Supabase, gezinId: string, rijen: Rij[]):
     .select("gerecht_id, favoriet, frequentie")
     .eq("gezin_id", gezinId);
   if (error) throw error;
+  // Foto's van eigen gerechten zijn privé: maak links die een uur werken.
+  const paden = rijen.flatMap((r) => (r.gezin_id && r.foto_path ? [r.foto_path] : []));
+  const links = new Map<string, string>();
+  if (paden.length) {
+    const { data } = await supabase.storage.from("gerechten").createSignedUrls(paden, 3600);
+    data?.forEach((l) => l.path && l.signedUrl && links.set(l.path, l.signedUrl));
+  }
   const perGerecht = new Map(voorkeuren.map((v) => [v.gerecht_id, v]));
-  return rijen.map(({ gezin_id, foto_path, soort, ...rest }) => {
+  return rijen.map(({ gezin_id, foto_path, soort, updated_at, ...rest }) => {
     const v = perGerecht.get(rest.id);
     return {
       ...rest,
       soort: isSoort(soort) ? soort : "veg",
+      gewijzigd: updated_at,
       eigen: gezin_id !== null,
-      foto: foto_path,
+      foto: gezin_id && foto_path ? (links.get(foto_path) ?? null) : foto_path,
       favoriet: v?.favoriet ?? false,
       frequentie: isFrequentie(v?.frequentie) ? v.frequentie : "m",
     };
