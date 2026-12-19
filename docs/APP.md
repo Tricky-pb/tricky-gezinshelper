@@ -10,7 +10,7 @@ Zwevende onderbalk met vijf knoppen: **Vandaag**, **Menu**, **Taken**, **Agenda*
 
 | Scherm | Route | Inhoud |
 | --- | --- | --- |
-| Vandaag | `/vandaag` | Woordmerk, datum, groot kaartje met het gerecht van vandaag (foto rechts, knop Recept), taken van vandaag, agenda van vandaag, sportringen |
+| Vandaag | `/vandaag` | Startscherm. Woordmerk en knop Instellingen, groet en datum, groot kaartje met het gerecht van vandaag (foto rechts, knop Recept), agenda en taken van vandaag om af te vinken (met een link naar taken die van eerder open staan), WhatsApp-knop, sportringen met de stand van de streak, en wat we morgen eten. Ververst live |
 | Weekmenu | `/menu` | 7 tegels in twee kolommen vanaf vandaag; vandaag groot met badge "Vandaag" en bereidingstijd. Onderaan: Winkellijst (aantal gerechten) en Nieuw voorstel; daaronder "Alle gerechten" |
 | Recept | `/gerechten/[id]` | Foto in een cirkel, chips, ingrediënten afvinken (doorstrepen), genummerde stappen, glutenvrije aanpassing, frequentie, favoriet |
 | Gerechten | `/gerechten` | Zoekveld, chips per soort en "♥ Favorieten (n)", tegels met foto, tijd, glutenvrij of glutenvrij*; plus-knop (toevoegen) en camera-knop (importeren) |
@@ -18,11 +18,11 @@ Zwevende onderbalk met vijf knoppen: **Vandaag**, **Menu**, **Taken**, **Agenda*
 | Taken | `/taken` | Filter per gezinslid (avatars), taken per dag, afvinken, sjablonen, plusknop |
 | Agenda | `/agenda` | Weekbalk met 7 dagen en stippen (oranje = open, groen = klaar), activiteiten per dag met uur en avatars, link naar Google Agenda |
 | Sport | `/sport` | Ring per gezinslid (gedaan/doel), sporten afvinken, vlammetjes van de streak, beloning en voortgang |
-| Instellingen | `/instellingen` | Gezin en leden (naam, kleur, sportdoel), uitnodigen, menu-aantallen en voorkeuzes, glutenvrij, thema (licht, donker, systeem), uitloggen |
+| Instellingen | `/instellingen` | Gezin en leden, uitnodigen (WhatsApp-knop, de link en Kopieer; voor de beheerder "Nieuwe link maken"), menu-aantallen en voorkeuzes, glutenvrij, thema (licht, donker, systeem), uitloggen. Weekdoelen voor sport stel je in op Sport. Namen en kleuren aanpassen kan nog niet |
 | Inloggen | `/login` | Woordmerk, e-mailadres, knop "Stuur mij een inloglink", daarna "Check je mail". Met `?fout=link` een melding dat de link niet werkt; met `?next=` ga je na het inloggen terug |
 | Uitnodiging | `/join/<code>` | Eerst inloggen (de proxy stuurt naar `/login?next=/join/<code>`, met de melding "Log in om bij je gezin te komen"). Dan "Kom erbij in <gezin>": kies een gezinslid zonder account of "Ik sta er niet bij", knop "Kom erbij" (roept `gezin_joinen` aan). Zit je al in een gezin, of werkt de code niet, dan een melding |
 | Welkom | `/welkom` | Na de eerste login zonder gezin: naam van het gezin, gezinsleden met naam, kleur (4 bolletjes) en "Dit ben ik", knop "Gezin maken" (roept `gezin_maken` aan) |
-| Start (voorlopig) | `/` | Naam van het gezin, de leden met kleur en of ze een account hebben, kaart "Nodig je gezin uit" (WhatsApp-knop, de link en Kopieer; voor de beheerder "Nieuwe link maken"), uitloggen. Wordt Vandaag in stap 6.1. Zonder login naar `/login`, zonder gezin naar `/welkom` |
+| Start | `/` | Gaat door naar `/vandaag`. Zonder login naar `/login`, zonder gezin naar `/welkom` |
 
 ## Inloggen (magic link)
 
@@ -131,6 +131,25 @@ Kom erbij in de Gezinshelper van *Gezin Bleys*: samen het weekmenu, de winkellij
 _Tik op de link en log in met je e-mailadres. Geen wachtwoord nodig._
 ```
 
+Vandaag (`vandaagTekst`); een deel zonder inhoud valt weg:
+
+```
+❤️ *TRICKY GEZINSHELPER* ❤️
+_☀️ Vandaag · dinsdag 15 december_
+━━━━━━━━━━━━━━━━
+
+🐟 *Eten*
+> Zalm met prei en room
+
+⏰ *Gepland*
+> 16:30 – 17:15 Zwemles · Leni
+
+📌 *Taken*
+> Vuilnis buiten zetten · Patriek ✅
+
+💜 _Fijne dag!_ 💜
+```
+
 Weekmenu (`menuTekst`), zeven dagen vanaf vandaag, met de emoji van de soort (🐟 🥦 🍗 🥩 🍟):
 
 ```
@@ -235,5 +254,6 @@ Alles is te zien op `/stijl` (open zonder login, met verzonnen namen). De kleure
 | LedenFilter, WieKiezer | `src/components/Leden.tsx` | Filter per gezinslid; een of meer gezinsleden aanduiden |
 | PlanRij | `src/components/PlanRij.tsx` | Taak of activiteit in de kleur van wie ze doet |
 | PlusKnop | `src/components/PlusKnop.tsx` | Zwevende plusknop; geef de pagina onderaan `pb-44` |
-| NavBar | `src/components/NavBar.tsx` | Zwevende onderbalk; geef de pagina onderaan `pb-24`. Toont alleen de schermen die in `KLAAR` staan (`src/lib/navigatie.ts`): zet een nieuw scherm daarbij zodra het klaar is. Gerechten hoort bij Menu; `/vandaag` gaat tot stap 6.1 naar `/` |
-| ThemaKeuze | `src/components/ThemaKeuze.tsx` | Systeem, Licht of Donker; per toestel bewaard in `localStorage` (`thema`). Staat voorlopig op `/`, later in Instellingen |
+| NavBar | `src/components/NavBar.tsx` | Zwevende onderbalk; geef de pagina onderaan `pb-24`. Toont alleen de schermen die in `KLAAR` staan (`src/lib/navigatie.ts`): zet een nieuw scherm daarbij zodra het klaar is. Gerechten hoort bij Menu, Instellingen bij Vandaag |
+| ThemaKeuze | `src/components/ThemaKeuze.tsx` | Systeem, Licht of Donker; per toestel bewaard in `localStorage` (`thema`). Staat in Instellingen |
+| Ring, RingBeeld | `src/components/Ring.tsx` | Sportring als knop (Sport) of alleen als beeld (Vandaag) |

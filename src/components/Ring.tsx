@@ -1,19 +1,17 @@
-type Props = { naam: string; kleur: number; gedaan: number; doel: number; gekozen: boolean; onKies: () => void };
+type Beeld = { naam: string; kleur: number; gedaan: number; doel: number };
 
 const R = 30;
 const OMTREK = 2 * Math.PI * R;
 
-/** Ring die volloopt tot het weekdoel. Zonder doel staat alleen het aantal er. */
-export function Ring({ naam, kleur, gedaan, doel, gekozen, onKies }: Props) {
+/** Ring die volloopt tot het weekdoel, met de naam eronder. Zonder doel staat alleen het aantal er. */
+export function RingBeeld({ naam, kleur, gedaan, doel }: Beeld) {
   const vol = doel > 0 && gedaan >= doel;
   const deel = doel > 0 ? Math.min(1, gedaan / doel) : 0;
   return (
-    <button
-      type="button"
-      aria-pressed={gekozen}
+    <span
+      role="img"
       aria-label={`${naam}: ${doel ? `${gedaan} van ${doel} keer gesport${vol ? ", doel gehaald" : ""}` : `${gedaan} keer gesport, geen doel`}`}
-      onClick={onKies}
-      className={`flex w-20 flex-col items-center gap-1 rounded-2xl border-2 p-1.5 ${gekozen ? "border-accent" : "border-transparent"}`}
+      className="flex w-16 flex-col items-center gap-1"
     >
       <span className="relative grid size-16 place-items-center">
         <svg viewBox="0 0 72 72" className="absolute inset-0 -rotate-90" aria-hidden="true" fill="none" strokeWidth="8">
@@ -25,6 +23,15 @@ export function Ring({ naam, kleur, gedaan, doel, gekozen, onKies }: Props) {
         <span className="relative text-lg font-extrabold">{vol ? "✓" : doel ? `${gedaan}/${doel}` : gedaan || "–"}</span>
       </span>
       <span className="w-full truncate text-center text-sm font-bold">{naam}</span>
+    </span>
+  );
+}
+
+/** Ring als knop, om een gezinslid te kiezen. */
+export function Ring({ gekozen, onKies, ...beeld }: Beeld & { gekozen: boolean; onKies: () => void }) {
+  return (
+    <button type="button" aria-pressed={gekozen} onClick={onKies} className={`flex w-20 justify-center rounded-2xl border-2 p-1.5 ${gekozen ? "border-accent" : "border-transparent"}`}>
+      <RingBeeld {...beeld} />
     </button>
   );
 }

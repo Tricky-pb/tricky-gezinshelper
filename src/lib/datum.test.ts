@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dagKort, dagnaam, isDatum, periode, plusDagen, vandaag, weekdag } from "./datum";
+import { dagKort, dagLang, dagnaam, groet, isDatum, periode, plusDagen, vandaag, weekdag } from "./datum";
 
 describe("datum", () => {
   it("neemt de Belgische dag, niet die van de server", () => {
@@ -23,4 +23,14 @@ describe("datum", () => {
     expect(isDatum("2026-12-21")).toBe(true);
     for (const x of ["2026-02-30", "21-12-2026", "", null]) expect(isDatum(x)).toBe(false);
   });
+});
+
+describe("groet en dagLang", () => {
+  it("volgt het uur in België", () => {
+    expect(groet(new Date("2026-12-19T10:59:00Z"))).toBe("Goedemorgen");
+    expect(groet(new Date("2026-12-19T11:00:00Z"))).toBe("Goedemiddag");
+    expect(groet(new Date("2026-12-19T17:00:00Z"))).toBe("Goedenavond");
+    expect(groet(new Date("2026-12-18T23:30:00Z"))).toBe("Goedemorgen");
+  });
+  it("schrijft de dag voluit", () => expect(dagLang("2026-12-19")).toBe("zaterdag 19 december"));
 });

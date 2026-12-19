@@ -14,6 +14,7 @@ const MAX_TITEL = 120;
 function klaar(error: unknown): Uitslag {
   revalidatePath("/taken");
   revalidatePath("/agenda");
+  revalidatePath("/vandaag");
   return error ? MISLUKT : {};
 }
 

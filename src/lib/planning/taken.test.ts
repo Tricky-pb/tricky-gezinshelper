@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isVoor, maandagVan, takenInWeek, type Taak } from "./taken";
+import { isVoor, maandagVan, openVanEerder, takenInWeek, type Taak } from "./taken";
 
 const DEZE = "2026-12-14";
 const VOLGENDE = "2026-12-21";
@@ -38,5 +38,13 @@ describe("taken per week", () => {
     const lijst = takenInWeek([taak({ titel: "B", dag: 1 }), taak({ titel: "Z" }), taak({ titel: "A", dag: 1 })], DEZE, DEZE);
     expect(lijst.map((t) => t.titel)).toEqual(["Z", "A", "B"]);
     expect([isVoor(["a"], null), isVoor(["a"], "a"), isVoor(["a"], "b"), isVoor([], "b")]).toEqual([true, true, false, false]);
+  });
+});
+
+describe("openVanEerder", () => {
+  const t = (x: Partial<Taak>): Taak => ({ id: "x", titel: "x", dag: 0, weekStart: "2026-12-14", wie: [], herhalend: false, klaarWeek: null, ...x });
+  it("telt open taken van voor vandaag, niet die van vandaag of later", () => {
+    const taken = [t({}), t({ klaarWeek: "2026-12-14" }), t({ dag: 5 }), t({ dag: 6 }), t({ dag: 6, weekStart: "2026-12-07" })];
+    expect(openVanEerder(taken, "2026-12-19")).toBe(2);
   });
 });
