@@ -35,6 +35,9 @@ async function Inhoud() {
         {ctx.gezin.glutenvrij && " · glutenvrij staat aan"}
       </p>
       <Weekmenu dagen={dagen} gerechten={gerechten} glutenvrij={ctx.gezin.glutenvrij} />
+      <Link href="/winkellijst" className={knopKlasse()}>
+        🛒 Winkellijst
+      </Link>
       <NieuwVoorstel uitleg={uitlegVoorstel(dagen)} />
       <WhatsAppKnop tekst={tekst}>Deel het weekmenu</WhatsAppKnop>
       <div className="grid grid-cols-2 gap-3">

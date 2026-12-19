@@ -72,12 +72,15 @@ Tests: vastgezette dagen blijven, vrijdag is friet, geen twee dezelfde soorten n
 
 ## Winkellijst
 
-- Ingrediënten van alle gerechten in het menu met `op_winkellijst = true`, plus eigen items.
+- Scherm `/winkellijst`, te openen vanaf het weekmenu en de startpagina. Code: `src/lib/winkellijst` (`bouwLijst`, `afdelingVan`, met tests).
+- Ingrediënten van alle gerechten in het menu (zeven dagen vanaf vandaag) met `op_winkellijst = true`, plus eigen items. Kraanwater ("3 dl water") komt er niet op. Is de glutenvrije aanpassing nodig, dan staat die erbij onder Droog, sauzen en overig.
+- Dezelfde tekst in meerdere gerechten is één lijn: "2 uien (2×)". Onder elk item staat voor welke gerechten het is.
 - Afdeling bepalen met trefwoorden (uit `WAG` in de demo, hoofdletterongevoelig):
   - 🥦 **Groenten en fruit**: witloof, champignon, mango, bessen, sjalot, prei, ui, tomaat, paprika, wortel, courgette, aubergine, sla, salade, spinazie, broccoli, bloemkool, asperge, komkommer, aardappel, look, citroen, appel, peterselie, bieslook, basilicum, munt, selder, pompoen, mais, erwt, boon, avocado, banaan, fruit, gember, spruit, koolrabi, rucola, lente-ui
   - 🥩 **Vlees en vis**: kip, gehakt, vlees, worst, spek, ham, zalm, kabeljauw, vis, garnaal, tonijn, balletjes, steak, filet, burger, bacon, scampi
   - 🥛 **Zuivel en eieren**: melk, room, boter, kaas, yoghurt, ei, eieren, eitjes, mozzarella, parmezaan, feta, mascarpone, crème, slagroom
   - 🥫 **Droog, sauzen en overig**: al de rest
+- Verfijningen op de demo, omdat ze anders in de verkeerde afdeling vielen: bouillon, kokosmelk, azijn, pepersaus, paprikapoeder en tomaten in blik horen bij overig; garnalensalade bij vlees en vis; kropsla, slamix, krieltjes en paddenstoelen bij groenten; beenham, hoevekip, forel, rog en bitterballen bij vlees en vis.
 - De eerste afdeling die past wint. Afgevinkt = in huis, en gaat niet mee in het WhatsApp-bericht.
 
 ## WhatsApp-teksten
