@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { isDatum } from "@/lib/datum";
 import { getGerecht, getGerechten } from "@/lib/gerechten/server";
 import { eisGezin } from "@/lib/gezin/server";
-import { kiesGerecht, moetAangepast } from "./menu";
+import { kiesGerecht, leesAantallen, maakVoorstel, moetAangepast, type Aantallen } from "./menu";
 import { leesRijen, menuDatums } from "./server";
 
 /** `fout` is een zin voor op het scherm. */
@@ -66,5 +66,42 @@ export async function verwisselDagen(a: string, b: string): Promise<MenuUitslag>
   if (!isDatum(a) || !isDatum(b)) return MISLUKT;
   const { supabase, gezin } = await eisGezin();
   const { error } = await supabase.rpc("weekmenu_verwisselen", { gezin: gezin.id, dag_a: a, dag_b: b });
+  return klaar(error);
+}
+
+/** Nieuw voorstel voor alle dagen die niet vastgezet zijn. */
+export async function nieuwVoorstel(): Promise<MenuUitslag> {
+  const ctx = await eisGezin();
+  const { supabase, gezin } = ctx;
+  const datums = menuDatums();
+  const [rijen, gerechten] = await Promise.all([leesRijen(ctx, datums), getGerechten(supabase, gezin.id)]);
+  const dagen = maakVoorstel({
+    datums,
+    // Een vastgezette dag zonder gerecht (het gerecht is verwijderd) krijgt gewoon een nieuw gerecht.
+    behoud: new Map(rijen.filter((r) => r.vast && r.gerecht_id).map((r) => [r.datum, r])),
+    gerechten,
+    aantallen: leesAantallen(gezin.menu_aantallen),
+    glutenvrij: gezin.glutenvrij,
+  });
+  const leeg = rijen.filter((r) => r.vast && !r.gerecht_id).map((r) => r.datum);
+  if (leeg.length) {
+    await supabase.from("weekmenu").update({ vast: false }).eq("gezin_id", gezin.id).is("gerecht_id", null).in("datum", leeg);
+  }
+  const { error } = await supabase.rpc("weekmenu_opslaan", { gezin: gezin.id, dagen, vervang: true });
+  return klaar(error);
+}
+
+/** Aantal dagen per soort en glutenvrij, voor het hele gezin. Geldt vanaf het volgende voorstel. */
+export async function zetMenuInstellingen(deel: { aantallen?: Aantallen; glutenvrij?: boolean }): Promise<MenuUitslag> {
+  const { supabase, gezin } = await eisGezin();
+  const { error } = await supabase
+    .from("gezinnen")
+    .update({
+      ...(deel.aantallen && { menu_aantallen: leesAantallen(deel.aantallen) }),
+      ...(deel.glutenvrij !== undefined && { glutenvrij: deel.glutenvrij === true }),
+    })
+    .eq("id", gezin.id);
+  revalidatePath("/instellingen");
+  revalidatePath("/gerechten", "layout");
   return klaar(error);
 }
