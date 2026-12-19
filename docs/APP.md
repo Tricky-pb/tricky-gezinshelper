@@ -149,7 +149,28 @@ _🍽️ Weekmenu · 15 – 21 december_
 
 Een dag zonder gerecht: `> nog te kiezen`. `_(glutenvrij)_` staat erbij als de glutenvrije aanpassing nodig is.
 
-De taken en de agenda volgen hetzelfde patroon, met per dag "Maandag 15". Delen gaat via `https://wa.me/?text=<tekst>`.
+Weekplanning (`agendaTekst`), de zeven dagen die op het scherm staan, met het filter per gezinslid:
+
+```
+❤️ *TRICKY GEZINSHELPER* ❤️
+_🗓️ Weekplanning · 15 – 21 december_
+━━━━━━━━━━━━━━━━
+
+🗓️ *Dinsdag 15 · vandaag*
+> 🕒 16:30 – 17:15 Tandarts · An, Bram
+> 📌 Vuilnis buiten zetten · Bram
+
+🗓️ *Woensdag 16*
+_niets gepland_
+
+💜 _Fijne week samen!_ 💜
+```
+
+Klaar = ✅ in plaats van 🕒 of 📌.
+
+Taken (`takenTekst`), alleen de dagen met taken: titel `_✅ Taken · 14 – 20 december_`, dezelfde regels, eerst `🗓️ *Nog van vorige week*`, en onderaan `💜 _Samen is het zo gedaan!_ 💜`. Zonder taken: `_Geen taken gepland._`.
+
+ Delen gaat via `https://wa.me/?text=<tekst>`.
 
 ## Taken en agenda
 
@@ -161,7 +182,7 @@ De taken en de agenda volgen hetzelfde patroon, met per dag "Maandag 15". Delen 
 - Live: wat de ene toevoegt of afvinkt, ziet de andere meteen.
 - Scherm `/agenda` (`src/lib/planning/agenda.ts`, met tests): een weekbalk met zeven dagen vanaf vandaag en een stip per dag (oranje = nog iets open, groen = alles klaar). Met de pijlen ga je een week terug of zo ver vooruit als je wil. Per dag eerst wat de hele dag duurt, dan op uur, dan de taken. Filter per gezinslid.
 - Activiteit: titel, datum, van en tot (mag leeg: hele dag; tot vroeger dan van = de dag erna), wie. Toevoegen met de zwevende plusknop of "Niets gepland +", aanpassen of verwijderen door op de tekst te tikken.
-- Google Agenda-link: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=<titel>&details=<namen>&dates=<begin>/<eind>` (met uur: `YYYYMMDDTHHMM00`, zonder uur: de hele dag).
+- Google Agenda-link: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=<titel>&details=<namen>&dates=<begin>/<eind>` (met uur: `YYYYMMDDTHHMM00`, zonder uur: de hele dag; zonder einduur: één uur; tijdzone `ctz=Europe/Brussels`). Code: `src/lib/planning/google.ts`. Openen met het kalendertje naast de activiteit; er gaat niets vanzelf naar Google.
 
 ## Sport en streak
 

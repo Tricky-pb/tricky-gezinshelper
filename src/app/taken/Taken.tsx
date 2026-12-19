@@ -4,10 +4,12 @@ import { LedenFilter } from "@/components/Leden";
 import { PlanRij } from "@/components/PlanRij";
 import { PlusKnop } from "@/components/PlusKnop";
 import { Sheet } from "@/components/Sheet";
+import { WhatsAppKnop } from "@/components/WhatsAppKnop";
 import { dagnaam, periode, plusDagen } from "@/lib/datum";
 import { taakKlaar } from "@/lib/planning/acties";
 import type { Lid } from "@/lib/planning/server";
 import { isVoor, takenInWeek, type Taak, type TaakInWeek } from "@/lib/planning/taken";
+import { takenTekst } from "@/lib/whatsapp/tekst";
 import { TaakForm } from "./TaakForm";
 
 type Props = { taken: Taak[]; leden: Lid[]; sjablonen: { id: string; titel: string }[]; vandaag: string; dezeWeek: string };
@@ -101,6 +103,8 @@ export function Taken({ taken: opgeslagen, leden, sjablonen, vandaag, dezeWeek }
         </section>
       ))}
       {!groepen.length && <p className="rounded-3xl border border-line bg-card p-5">Nog niets gepland. Tik op de plusknop om een taak toe te voegen.</p>}
+
+      {lijst.length > 0 && <WhatsAppKnop tekst={takenTekst(lijst, leden, week, vandaag)}>Deel de taken</WhatsAppKnop>}
 
       <PlusKnop label="Taak toevoegen" onClick={() => open(null)} />
       <Sheet open={form.open} titel={form.taak ? "Taak aanpassen" : "Nieuwe taak"} onSluit={sluit}>

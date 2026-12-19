@@ -5,11 +5,14 @@ import { LedenFilter } from "@/components/Leden";
 import { PlanRij } from "@/components/PlanRij";
 import { PlusKnop } from "@/components/PlusKnop";
 import { Sheet } from "@/components/Sheet";
+import { WhatsAppKnop } from "@/components/WhatsAppKnop";
 import { dagKort, dagnaam, periode, plusDagen, weekdag } from "@/lib/datum";
 import { activiteitKlaar, taakKlaar, type Uitslag } from "@/lib/planning/acties";
 import { agendaDagen, uurTekst, type Activiteit } from "@/lib/planning/agenda";
+import { googleLink } from "@/lib/planning/google";
 import type { Lid } from "@/lib/planning/server";
 import { maandagVan, type Taak } from "@/lib/planning/taken";
+import { agendaTekst } from "@/lib/whatsapp/tekst";
 import { ActiviteitForm } from "./ActiviteitForm";
 
 type Props = { activiteiten: Activiteit[]; taken: Taak[]; leden: Lid[]; vandaag: string };
@@ -121,6 +124,19 @@ export function Agenda({ activiteiten, taken, leden, vandaag }: Props) {
                     wie={a.wie}
                     onVink={(klaar) => vink({ soort: "activiteit", id: a.id, klaar }, () => activiteitKlaar(a.id, klaar))}
                     onOpen={() => open(a, a.datum)}
+                    actie={
+                      <a
+                        href={googleLink(a, leden.filter((l) => a.wie.includes(l.id)).map((l) => l.naam))}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Zet ${a.titel} in Google Agenda`}
+                        className="grid size-11 shrink-0 place-items-center rounded-full"
+                      >
+                        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M20 11V8.5a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3V17a3 3 0 0 0 3 3h5M4 10h16M8.5 3.5v4M15.5 3.5v4M18 15v6M15 18h6" />
+                        </svg>
+                      </a>
+                    }
                   />
                 ))}
                 {d.taken.map((t) => (
@@ -144,8 +160,9 @@ export function Agenda({ activiteiten, taken, leden, vandaag }: Props) {
           </section>
         ))}
       </div>
+      <WhatsAppKnop tekst={agendaTekst(dagen, leden, vandaag)}>Deel de weekplanning</WhatsAppKnop>
       <p className="text-sm text-muted">
-        Een taak aanpassen doe je bij{" "}
+        Met het kalendertje zet je een activiteit in Google Agenda. Een taak aanpassen doe je bij{" "}
         <Link href="/taken" className="font-bold underline underline-offset-4">
           Taken
         </Link>
