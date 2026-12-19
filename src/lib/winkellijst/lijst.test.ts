@@ -15,7 +15,7 @@ describe("afdelingen", () => {
     groenten: ["2 stronken prei", "1 ui", "2 rode uien", "1 bosje lente-uitjes", "1 kropsla", "320 g slamix", "200 g slaharten", "knoflook", "400 g spaghettigroenten", "425 g halve krieltjes met look en peterselie", "1 el citroensap"],
     vlees_vis: ["4 zalmfilets", "8 sneetjes beenham", "150 g garnalensalade", "1 hoevekip", "4 pepersteaks", "ca. 20 Ikea-balletjes", "400 g gemengde vis", "4 roggenvleugels", "1 lamsbout"],
     zuivel: ["1 ei", "1 eidooier", "6 eieren", "200 ml room", "boter, peper, zout", "8 sneetjes raclettekaas", "150 g geraspte gruyère", "Crème"],
-    overig: ["1 blokje kippenbouillon", "1 groentebouillonblokje", "1 blik kokosmelk", "70 g tomatenpuree", "paprikapoeder", "500 g spaghetti", "zout", "rodewijnazijn", "500 g pepersaus", "Wc-papier"],
+    overig: ["1 blokje kippenbouillon", "1 groentebouillonblokje", "1 blik kokosmelk", "70 g tomatenpuree", "paprikapoeder", "500 g spaghetti", "zout", "rodewijnazijn", "500 g pepersaus", "1 blik kikkererwten", "preiselsaus of ketchup", "400 g cappelletti met prosciutto en kaas", "Wc-papier"],
   };
   for (const [afdeling, teksten] of Object.entries(verwacht)) {
     it(afdeling, () => {

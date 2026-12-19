@@ -14,7 +14,7 @@ export const AFDELING_LIJST = Object.keys(AFDELINGEN) as Afdeling[];
 // Van boven naar onder: de eerste regel die past, wint. Vergeleken wordt met plat(): kleine letters, geen accenten.
 const REGELS: [Afdeling, RegExp][] = [
   // Uit een potje, blik of doos, ook al staat er een groente, vlees of melk in de naam.
-  ["overig", /bouillon|kokosmelk|pindakaas|paprikapoeder|tomaten(blokjes|puree|saus|passata|stukjes)|gepelde tomaten|pepersaus|azijn/],
+  ["overig", /bouillon|kokosmelk|pindakaas|paprikapoeder|tomaten(blokjes|puree|saus|passata|stukjes)|gepelde tomaten|pepersaus|azijn|kikkererwt|preisel|cappelletti/],
   // Anders wint "salade" of "look".
   ["vlees_vis", /garna(al|len)/],
   [
