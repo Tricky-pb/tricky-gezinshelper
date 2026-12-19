@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
-/* Huisstijl uit docs/APP.md. Het volledige thema en de onderdelen volgen in stap 1.9. */
+/*
+ * Huisstijl uit docs/APP.md en design/gezinshelper.html. Voorbeeld: /stijl.
+ * Het thema volgt het toestel, tenzij data-theme op <html> "light" of "dark" is
+ * (src/lib/thema.ts). De donkere waarden staan daarom twee keer: houd ze gelijk.
+ */
 :root {
   --bg: #fff4e4;
   --card: #fffcf7;
@@ -10,11 +14,50 @@
   --accent: #c9401a;
   --on-accent: #ffffff;
   --danger: #b3261e;
+  --glas: rgba(255,255,255,.85);
+  --schaduw: 0 10px 28px rgba(58,36,16,.22);
+  --vis: #dce9f2;
+  --vis-tekst: #1f4e6b;
+  --veg: #ddebdd;
+  --veg-tekst: #256036;
+  --kip: #f6e6c8;
+  --kip-tekst: #7a4e0c;
+  --vlees: #f2d9d2;
+  --vlees-tekst: #8a2f1d;
+  --friet: #f6e9b8;
+  --friet-tekst: #6b5410;
+  --tegel-vis-a: #cfe5f4;
+  --tegel-vis-b: #b3d5ec;
+  --tegel-vis-tekst: #1b4663;
+  --tegel-veg-a: #d3ebd6;
+  --tegel-veg-b: #b9debf;
+  --tegel-veg-tekst: #1f5b31;
+  --tegel-kip-a: #fce6ba;
+  --tegel-kip-b: #f8d48f;
+  --tegel-kip-tekst: #6b430a;
+  --tegel-vlees-a: #f8d3c8;
+  --tegel-vlees-b: #f0b9a9;
+  --tegel-vlees-tekst: #7a2a19;
+  --tegel-friet-a: #faedb0;
+  --tegel-friet-b: #f4dd7c;
+  --tegel-friet-tekst: #5e4a0c;
+  --lid-0: #d6e4fa;
+  --lid-0-tekst: #1b4a8a;
+  --lid-1: #f8dceb;
+  --lid-1-tekst: #8a2260;
+  --lid-2: #fbe3cc;
+  --lid-2-tekst: #8a4a0e;
+  --lid-3: #d3eee9;
+  --lid-3-tekst: #14665a;
   color-scheme: light;
+  --lid-0-fel: #4a90e2;
+  --lid-1-fel: #e5509a;
+  --lid-2-fel: #f28c28;
+  --lid-3-fel: #1fa894;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #111722;
     --card: #1a2230;
     --ink: #e9effa;
@@ -23,8 +66,90 @@
     --accent: #ff7a59;
     --on-accent: #1a1008;
     --danger: #ff8a80;
+    --glas: rgba(0,0,0,.3);
+    --schaduw: 0 10px 28px rgba(0,0,0,.45);
+    --vis: #1d3342;
+    --vis-tekst: #a9d2ec;
+    --veg: #1f3524;
+    --veg-tekst: #a6ddb2;
+    --kip: #3b2f17;
+    --kip-tekst: #ebc888;
+    --vlees: #3f231d;
+    --vlees-tekst: #f0b3a5;
+    --friet: #3a3315;
+    --friet-tekst: #ebd888;
+    --tegel-vis-a: #233248;
+    --tegel-vis-b: #1d2a3e;
+    --tegel-vis-tekst: #a9c8f5;
+    --tegel-veg-a: #25361f;
+    --tegel-veg-b: #1f2d1b;
+    --tegel-veg-tekst: #b5dea3;
+    --tegel-kip-a: #3b3016;
+    --tegel-kip-b: #31280f;
+    --tegel-kip-tekst: #f0d690;
+    --tegel-vlees-a: #432622;
+    --tegel-vlees-b: #371f1b;
+    --tegel-vlees-tekst: #f2b5a9;
+    --tegel-friet-a: #3f3412;
+    --tegel-friet-b: #352c0f;
+    --tegel-friet-tekst: #f0d77a;
+    --lid-0: #1d2e4a;
+    --lid-0-tekst: #a8c8f5;
+    --lid-1: #44223a;
+    --lid-1-tekst: #f2b4d8;
+    --lid-2: #44301a;
+    --lid-2-tekst: #f5c99a;
+    --lid-3: #17403a;
+    --lid-3-tekst: #9ee0d3;
     color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: #111722;
+  --card: #1a2230;
+  --ink: #e9effa;
+  --muted: #98a8c2;
+  --line: #2f3b50;
+  --accent: #ff7a59;
+  --on-accent: #1a1008;
+  --danger: #ff8a80;
+  --glas: rgba(0,0,0,.3);
+  --schaduw: 0 10px 28px rgba(0,0,0,.45);
+  --vis: #1d3342;
+  --vis-tekst: #a9d2ec;
+  --veg: #1f3524;
+  --veg-tekst: #a6ddb2;
+  --kip: #3b2f17;
+  --kip-tekst: #ebc888;
+  --vlees: #3f231d;
+  --vlees-tekst: #f0b3a5;
+  --friet: #3a3315;
+  --friet-tekst: #ebd888;
+  --tegel-vis-a: #233248;
+  --tegel-vis-b: #1d2a3e;
+  --tegel-vis-tekst: #a9c8f5;
+  --tegel-veg-a: #25361f;
+  --tegel-veg-b: #1f2d1b;
+  --tegel-veg-tekst: #b5dea3;
+  --tegel-kip-a: #3b3016;
+  --tegel-kip-b: #31280f;
+  --tegel-kip-tekst: #f0d690;
+  --tegel-vlees-a: #432622;
+  --tegel-vlees-b: #371f1b;
+  --tegel-vlees-tekst: #f2b5a9;
+  --tegel-friet-a: #3f3412;
+  --tegel-friet-b: #352c0f;
+  --tegel-friet-tekst: #f0d77a;
+  --lid-0: #1d2e4a;
+  --lid-0-tekst: #a8c8f5;
+  --lid-1: #44223a;
+  --lid-1-tekst: #f2b4d8;
+  --lid-2: #44301a;
+  --lid-2-tekst: #f5c99a;
+  --lid-3: #17403a;
+  --lid-3-tekst: #9ee0d3;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -43,4 +168,34 @@
 body {
   background: var(--bg);
   color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Sheet: schuift van onder in beeld. */
+.sheet::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.sheet[open] {
+  animation: sheet-in 0.2s ease-out;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

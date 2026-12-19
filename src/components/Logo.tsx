@@ -1,4 +1,4 @@
-// Het hart-logo: vier kwadranten in de gezinskleuren met een kruis in de achtergrondkleur.
+// Het hart-logo: vier kwadranten in de gezinskleuren met doorzichtige naden ertussen.
 export function Logo({ size = 40 }: { size?: number }) {
   return (
     <svg viewBox="0 0 200 200" width={size} height={size} aria-hidden="true">
@@ -9,12 +9,11 @@ export function Logo({ size = 40 }: { size?: number }) {
       </defs>
       <g transform="translate(100 102) scale(1.15) translate(-100 -105)">
         <g clipPath="url(#logo-hart)">
-          <rect x="0" y="0" width="100" height="105" fill="#4A90E2" />
-          <rect x="100" y="0" width="100" height="105" fill="#E5509A" />
-          <rect x="0" y="105" width="100" height="100" fill="#F28C28" />
-          <rect x="100" y="105" width="100" height="100" fill="#1FA894" />
+          <rect x="0" y="0" width="96.5" height="101.5" fill="#4A90E2" />
+          <rect x="103.5" y="0" width="96.5" height="101.5" fill="#E5509A" />
+          <rect x="0" y="108.5" width="96.5" height="96.5" fill="#F28C28" />
+          <rect x="103.5" y="108.5" width="96.5" height="96.5" fill="#1FA894" />
         </g>
-        <path d="M100 20 V190 M10 105 H190" stroke="var(--bg)" strokeWidth="7" />
       </g>
     </svg>
   );

@@ -1,6 +1,8 @@
 "use client";
 // Onboarding: naam van het gezin en de gezinsleden (naam, kleur, wie ben jij).
 import { useActionState, useState } from "react";
+import { Button } from "@/components/Button";
+import { Card } from "@/components/Card";
 import { GEZINSKLEUREN } from "@/lib/gezin/kleuren";
 import { MAX_LEDEN, type NieuwLid } from "@/lib/gezin/leden";
 import { gezinMaken, type WelkomState } from "./actions";
@@ -37,7 +39,7 @@ export function WelkomForm({ standaardNaam }: { standaardNaam: string }) {
     <form action={action} className="flex flex-col gap-6">
       <input type="hidden" name="leden" value={JSON.stringify(leden)} />
 
-      <section className="flex flex-col gap-2 rounded-3xl border border-line bg-card p-5">
+      <Card className="flex flex-col gap-2">
         <label htmlFor="naam" className="font-bold">
           Naam van jullie gezin
         </label>
@@ -49,9 +51,9 @@ export function WelkomForm({ standaardNaam }: { standaardNaam: string }) {
           placeholder="Gezin Peeters"
           className="min-h-11 rounded-xl border border-line bg-bg px-4 text-base outline-none focus:border-accent"
         />
-      </section>
+      </Card>
 
-      <section className="flex flex-col gap-4 rounded-3xl border border-line bg-card p-5">
+      <Card className="flex flex-col gap-4">
         <div>
           <h2 className="font-bold">Gezinsleden</h2>
           <p className="text-sm text-muted">
@@ -126,7 +128,7 @@ export function WelkomForm({ standaardNaam }: { standaardNaam: string }) {
             + Gezinslid toevoegen
           </button>
         )}
-      </section>
+      </Card>
 
       {state.fout && (
         <p className="text-sm text-danger" role="alert">
@@ -134,13 +136,9 @@ export function WelkomForm({ standaardNaam }: { standaardNaam: string }) {
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={bezig}
-        className="min-h-12 rounded-xl bg-accent px-4 text-lg font-bold text-on-accent disabled:opacity-60"
-      >
+      <Button type="submit" disabled={bezig}>
         {bezig ? "Bezig…" : "Gezin maken"}
-      </button>
+      </Button>
     </form>
   );
 }

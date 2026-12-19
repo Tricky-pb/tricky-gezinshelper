@@ -1,4 +1,4 @@
-// Het hart-logo met het woordmerk "TRICKY / GEZINSHELPER" (Chakra Petch). Volledige huisstijl: stap 1.9.
+// Het hart-logo met het woordmerk "TRICKY / GEZINSHELPER" (Chakra Petch).
 import { Logo } from "./Logo";
 
 export function Woordmerk() {
