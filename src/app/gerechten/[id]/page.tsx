@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { knopKlasse } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { Hartje } from "@/components/Hartje";
 import { Kop } from "@/components/Kop";
@@ -96,6 +98,12 @@ async function Recept({ params }: { params: PageProps<"/gerechten/[id]">["params
       <Card>
         <FrequentieKeuze id={g.id} frequentie={g.frequentie} />
       </Card>
+
+      {g.eigen && (
+        <Link href={`/gerechten/${g.id}/aanpassen`} className={knopKlasse("rand")}>
+          Gerecht aanpassen
+        </Link>
+      )}
     </article>
   );
 }

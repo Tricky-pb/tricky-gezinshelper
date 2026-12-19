@@ -41,6 +41,8 @@ export type Gerecht = Pick<
   foto: string | null;
   favoriet: boolean;
   frequentie: Frequentie;
+  /** Tijdstip van de laatste wijziging. */
+  gewijzigd: string;
 };
 
 /** Mag dit gerecht op tafel als het gezin glutenvrij eet? */

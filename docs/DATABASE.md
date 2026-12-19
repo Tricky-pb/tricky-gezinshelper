@@ -115,7 +115,7 @@ Migratie: `supabase/migrations/20261219061500_gerechten.sql` (stap 2.1). De stan
 
 RLS: lezen als `gezin_id is null or is_gezinslid(gezin_id)`; toevoegen, wijzigen en wissen alleen als `gezin_id is not null and is_gezinslid(gezin_id)`.
 `id` en `gezin_id` zijn na het toevoegen niet meer te wijzigen, en de foto van een eigen gerecht staat altijd onder `<gezin_id>/`.
-Storage-bucket `gerechten` (komt in stap 2.5) is privé; bestanden onder `<gezin_id>/`, alleen leesbaar en schrijfbaar voor leden van dat gezin.
+Storage-bucket `gerechten` (migratie `20261219064500_gerechten_fotos.sql`, stap 2.5) is privé, alleen JPEG tot 2 MB; bestanden onder `<gezin_id>/`, alleen te lezen, toe te voegen en te wissen door leden van dat gezin (functie `is_eigen_gezinsmap(pad)`).
 
 ### `gerecht_voorkeuren`
 
