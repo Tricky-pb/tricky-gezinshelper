@@ -4,6 +4,7 @@ import { Avatar } from "@/components/Avatar";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { PlanRij } from "@/components/PlanRij";
+import { SportIcoon } from "@/components/SportIcoon";
 import { Ring } from "@/components/Ring";
 import { dagKort, dagLang, dagnaam, plusDagen } from "@/lib/datum";
 import { sportLoggen, sportPlannen, sportToevoegen, sportWissen, zetSportDoel, type SportUitslag } from "@/lib/sport/acties";
@@ -231,6 +232,7 @@ export function Sport({ leden: l0, sporten: s0, logs: g0, planning: p0, ikId, we
                 <PlanRij
                   key={`${p.sportId}:${p.lidId}`}
                   titel={naam}
+                  icoon={<SportIcoon naam={naam} />}
                   onder={wie}
                   klaar={klaar}
                   leden={leden}

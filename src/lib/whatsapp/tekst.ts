@@ -62,10 +62,10 @@ const dagMetNr = (datum: string) => {
 export type EtenVandaag = { soort: Soort; naam: string; glutenvrijAangepast: boolean };
 
 /** Eén regel per sport, met wie samen gaat; wie al klaar is, staat apart met een vinkje. */
-function sportRegels(sport: SportOpDag[], leden: { id: string; naam: string }[]): string[] {
+function sportRegels(sport: SportOpDag[], leden: { id: string; naam: string }[]): { tekst: string; klaar: boolean }[] {
   const groepen = new Map<string, SportOpDag[]>();
   for (const s of sport) groepen.set(`${s.sportId}${s.klaar}`, [...(groepen.get(`${s.sportId}${s.klaar}`) ?? []), s]);
-  return [...groepen.values()].map((g) => `${g[0].naam}${namenVan(g.map((s) => s.lidId), leden)}${g[0].klaar ? " ✅" : ""}`);
+  return [...groepen.values()].map((g) => ({ tekst: `${g[0].naam}${namenVan(g.map((s) => s.lidId), leden)}`, klaar: g[0].klaar }));
 }
 
 /** Eten, agenda, geplande sport en taken van één dag. */
@@ -76,19 +76,21 @@ export function vandaagTekst(dag: AgendaDag, eten: EtenVandaag | null, leden: { 
     kop(`☀️ Vandaag · ${dagLang(dag.datum)}`),
     ...(eten ? blok(`${SOORT_EMOJI[eten.soort]} *Eten*`, [`${eten.naam}${eten.glutenvrijAangepast ? " _(glutenvrij)_" : ""}`]) : []),
     ...blok("⏰ *Gepland*", dag.activiteiten.map((a) => `${a.van ? `${uurTekst(a)} ` : ""}${a.titel}${namenVan(a.wie, leden)}${vink(a.klaar)}`)),
-    ...blok("🏃 *Sport*", sportRegels(sport, leden)),
+    ...blok("🏃 *Sport*", sportRegels(sport, leden).map((r) => `${r.tekst}${vink(r.klaar)}`)),
     ...blok("📌 *Taken*", dag.taken.map((t) => `${t.titel}${namenVan(t.wie, leden)}${vink(t.klaar)}`)),
     "",
     "💜 _Fijne dag!_ 💜",
   ].join("\n");
 }
 
-/** De agenda en de taken van zeven dagen. */
+/** Activiteiten, taken, sport en eten van zeven dagen. */
 export function agendaTekst(dagen: AgendaDag[], leden: { id: string; naam: string }[], vandaag: string): string {
   const blokken = dagen.map((d) => {
     const regels = [
       ...d.activiteiten.map((a) => `> ${a.klaar ? "✅" : "🕒"} ${a.van ? `${uurTekst(a)} ` : ""}${a.titel}${namenVan(a.wie, leden)}`),
       ...d.taken.map((t) => `> ${t.klaar ? "✅" : "📌"} ${t.titel}${namenVan(t.wie, leden)}`),
+      ...sportRegels(d.sport, leden).map((r) => `> ${r.klaar ? "✅" : "🏃"} ${r.tekst}`),
+      ...(d.eten ? [`> ${SOORT_EMOJI[d.eten.soort]} ${d.eten.naam}${d.eten.glutenvrijAangepast ? " _(glutenvrij)_" : ""}`] : []),
     ];
     return ["", `🗓️ *${dagMetNr(d.datum)}${d.datum === vandaag ? " · vandaag" : ""}*`, ...(regels.length ? regels : ["_niets gepland_"])].join("\n");
   });

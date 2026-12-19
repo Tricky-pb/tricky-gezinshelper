@@ -29,6 +29,16 @@ describe("agenda", () => {
     expect([stip(null), stip("x"), stip("y"), stip("z")]).toEqual(["open", "klaar", "open", "leeg"]);
   });
 
+  it("zet sport en eten erbij; eten alleen zonder filter en zonder stip", () => {
+    const sport = { lidId: "x", sportId: "s", datum: NU, naam: "Judo", klaar: true };
+    const eten = { datum: NU, id: "z", soort: "vis" as const, naam: "Zalm", emoji: "🐟", foto: null, minuten: 30, glutenvrijAangepast: false };
+    const dag = (lid: string | null, s = [sport]) => agendaDagen(NU, [], [], lid, NU, s, [eten])[0];
+    expect([dag(null).sport.length, dag(null).eten?.naam, dag(null).status]).toEqual([1, "Zalm", "klaar"]);
+    expect([dag("x").sport.length, dag("x").eten]).toEqual([1, null]);
+    expect([dag("y").sport.length, dag("y").status, dag(null, []).status]).toEqual([0, "leeg", "leeg"]);
+    expect(dag(null, [sport, { ...sport, lidId: "y", klaar: false }]).status).toBe("open");
+  });
+
   it("schrijft het uur", () => {
     expect([uurTekst({ van: "16:30", tot: "17:15" }), uurTekst({ van: "16:30", tot: null }), uurTekst({ van: null, tot: null })]).toEqual(["16:30 – 17:15", "16:30", "hele dag"]);
   });

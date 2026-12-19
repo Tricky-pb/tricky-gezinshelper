@@ -28,6 +28,13 @@ export function geplandOpDag(planning: SportPlan[], logs: SportLog[], sporten: S
   );
 }
 
+/** Alles van `van` tot en met `tot`, voor de agenda: wat gepland is en wat zonder planning gedaan is. */
+export function sportInPeriode(planning: SportPlan[], logs: SportLog[], sporten: Sport[], leden: { id: string }[], van: string, tot: string): SportOpDag[] {
+  const alles = [...planning, ...logs.filter((l): l is SportPlan => l.sportId !== null)];
+  const dagen = [...new Set(alles.map((x) => x.datum))].filter((d) => d >= van && d <= tot).sort();
+  return dagen.flatMap((d) => geplandOpDag(alles, logs, sporten, leden, d));
+}
+
 /** Een bolletje per gezinslid in de dagstrip: vol als iemand die dag sportte, open als er nog iets gepland staat. */
 export function dagBolletjes<L extends { id: string }>(planning: SportPlan[], logs: SportLog[], leden: L[], datum: string): { lid: L; gedaan: boolean; gepland: boolean }[] {
   return leden
