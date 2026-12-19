@@ -4,6 +4,8 @@ import { startTransition, useOptimistic, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { Sheet } from "@/components/Sheet";
+import { WhatsAppKnop } from "@/components/WhatsAppKnop";
+import { winkellijstTekst } from "@/lib/whatsapp/tekst";
 import { eigenItemToevoegen, eigenItemWissen, lijstLeegmaken, zetInHuis, type LijstUitslag } from "@/lib/winkellijst/acties";
 import { AFDELINGEN, afdelingVan, itemTekst, perAfdeling, type LijstItem } from "@/lib/winkellijst/lijst";
 
@@ -29,7 +31,7 @@ function pasToe(items: LijstItem[], w: Wijziging): LijstItem[] {
   }
 }
 
-export function Winkellijst({ items: opgeslagen }: { items: LijstItem[] }) {
+export function Winkellijst({ items: opgeslagen, van, tot }: { items: LijstItem[]; van: string; tot: string }) {
   const [items, toonAlvast] = useOptimistic(opgeslagen, pasToe);
   const [fout, setFout] = useState("");
   const [leegmaken, setLeegmaken] = useState(false);
@@ -110,6 +112,8 @@ export function Winkellijst({ items: opgeslagen }: { items: LijstItem[] }) {
           {fout}
         </p>
       )}
+
+      {teKopen > 0 && <WhatsAppKnop tekst={winkellijstTekst(items, van, tot)}>Stuur lijst via WhatsApp</WhatsAppKnop>}
 
       {groepen.map(({ afdeling, items: lijst }) => (
         <Card key={afdeling}>
