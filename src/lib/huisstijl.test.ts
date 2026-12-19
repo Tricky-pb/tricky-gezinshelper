@@ -1,7 +1,7 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { initialen } from "./gezin/initialen";
-import { actieveNav, NAV_ITEMS } from "./navigatie";
+import { KLAAR, NAV_ITEMS } from "./navigatie";
 import { leesThema } from "./thema";
 
 describe("huisstijl", () => {
@@ -23,12 +23,9 @@ describe("huisstijl", () => {
     expect(blok(':root:not([data-theme="light"])')).toEqual(gekozen);
   });
 
-  it("toont de juiste knop als actief", () => {
+  it("toont alleen knoppen naar schermen die bestaan", () => {
     expect(NAV_ITEMS.map((i) => i.naam)).toEqual(["Vandaag", "Menu", "Taken", "Agenda", "Sport"]);
-    expect(actieveNav("/menu")).toBe("/menu");
-    expect(actieveNav("/menu/x")).toBe("/menu");
-    expect(actieveNav("/menukaart")).toBeNull();
-    expect(actieveNav("/")).toBeNull();
+    for (const href of KLAAR) expect(existsSync(`src/app${href}/page.tsx`), href).toBe(true);
   });
 
   it("maakt initialen die verschillen binnen het gezin", () => {

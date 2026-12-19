@@ -1,8 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { actieveNav, NAV_ITEMS, type NavHref } from "@/lib/navigatie";
+import { KLAAR, NAV_ITEMS, type NavHref } from "@/lib/navigatie";
 
 const ICONEN: Record<NavHref, ReactNode> = {
   "/vandaag": <path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10" />,
@@ -31,10 +30,12 @@ type WeergaveProps = {
   actief: NavHref | null;
   /** Zonder onKies zijn het links; met onKies knoppen (voorbeeld op /stijl). */
   onKies?: (href: NavHref) => void;
+  /** Welke knoppen te zien zijn. */
+  items?: readonly (typeof NAV_ITEMS)[number][];
 };
 
 /** De zwevende onderbalk: de actieve knop is breder en toont zijn naam. */
-export function NavBarWeergave({ actief, onKies }: WeergaveProps) {
+export function NavBarWeergave({ actief, onKies, items = NAV_ITEMS }: WeergaveProps) {
   return (
     <nav
       aria-label="Hoofdmenu"
@@ -44,7 +45,7 @@ export function NavBarWeergave({ actief, onKies }: WeergaveProps) {
         className="pointer-events-auto mx-auto flex max-w-[440px] gap-0.5 rounded-[30px] border border-line bg-card p-1.5"
         style={{ boxShadow: "var(--schaduw)" }}
       >
-        {NAV_ITEMS.map((item) => {
+        {items.map((item) => {
           const aan = item.href === actief;
           const props = {
             "aria-label": item.label,
@@ -88,7 +89,9 @@ export function NavBarWeergave({ actief, onKies }: WeergaveProps) {
   );
 }
 
-/** De onderbalk in de app. Laat onderaan de pagina 96 px vrij (pb-24). */
-export function NavBar() {
-  return <NavBarWeergave actief={actieveNav(usePathname())} />;
+const ITEMS = NAV_ITEMS.filter((i) => KLAAR.includes(i.href));
+
+/** De onderbalk in de app, met alleen de schermen die al bestaan. Laat onderaan de pagina 96 px vrij (pb-24). */
+export function NavBar({ actief }: { actief: NavHref }) {
+  return <NavBarWeergave actief={actief} items={ITEMS} />;
 }
