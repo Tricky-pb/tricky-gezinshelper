@@ -4,10 +4,12 @@ import { Suspense } from "react";
 import { knopKlasse } from "@/components/Button";
 import { Kop } from "@/components/Kop";
 import { NavBar } from "@/components/NavBar";
+import { WhatsAppKnop } from "@/components/WhatsAppKnop";
 import { periode } from "@/lib/datum";
 import { eisGezin } from "@/lib/gezin/server";
-import { uitlegVoorstel } from "@/lib/menu/menu";
+import { moetAangepast, uitlegVoorstel } from "@/lib/menu/menu";
 import { getWeekmenu } from "@/lib/menu/server";
+import { menuTekst } from "@/lib/whatsapp/tekst";
 import { NieuwVoorstel } from "./NieuwVoorstel";
 import { Weekmenu } from "./Weekmenu";
 
@@ -16,6 +18,14 @@ export const metadata: Metadata = { title: "Weekmenu · Tricky Gezinshelper" };
 async function Inhoud() {
   const ctx = await eisGezin();
   const { dagen, gerechten } = await getWeekmenu(ctx);
+  const tekst = menuTekst(
+    dagen.map(({ datum, soort, gerecht }) => ({
+      datum,
+      soort,
+      naam: gerecht?.naam ?? null,
+      glutenvrijAangepast: !!gerecht && moetAangepast(ctx.gezin.glutenvrij, gerecht),
+    })),
+  );
   return (
     <>
       <p className="-mt-3 text-muted">
@@ -24,6 +34,7 @@ async function Inhoud() {
       </p>
       <Weekmenu dagen={dagen} gerechten={gerechten} glutenvrij={ctx.gezin.glutenvrij} />
       <NieuwVoorstel uitleg={uitlegVoorstel(dagen)} />
+      <WhatsAppKnop tekst={tekst}>Deel het weekmenu</WhatsAppKnop>
       <div className="grid grid-cols-2 gap-3">
         <Link href="/gerechten" className={knopKlasse("rand")}>
           📖 Gerechten
