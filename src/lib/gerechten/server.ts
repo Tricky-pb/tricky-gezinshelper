@@ -38,3 +38,10 @@ export async function getGerechten(supabase: Supabase, gezinId: string): Promise
   const lijst = await maakGerechten(supabase, gezinId, data);
   return lijst.sort((a, b) => a.naam.localeCompare(b.naam, "nl"));
 }
+
+/** Eén gerecht, of null als het niet bestaat of van een ander gezin is. */
+export async function getGerecht(supabase: Supabase, gezinId: string, id: string): Promise<Gerecht | null> {
+  const { data, error } = await supabase.from("gerechten").select(VELDEN).eq("id", id).maybeSingle();
+  if (error) throw error;
+  return data ? (await maakGerechten(supabase, gezinId, [data]))[0] : null;
+}

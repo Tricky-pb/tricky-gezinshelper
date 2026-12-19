@@ -43,6 +43,7 @@ Geen wachtwoord. Je typt je e-mailadres en krijgt een mail met een link.
 - 45 standaardgerechten uit de demo (`supabase/seed.sql`), 25 met een recept van Colruyt en 39 met een foto (de andere tonen hun emoji). Ingrediënten en stappen staan in de demo in één lijst `R[id]` gescheiden door `|`; de eerste `NI[id]` elementen zijn ingrediënten, de rest stappen. Bereidingstijd in `TM`, glutenvrije alternatieven in `ALT`.
 - Glutenvrij: een gerecht is `glutenvrij` of heeft een `glutenvrij_alternatief` ("glutenvrij te maken", in tegels `glutenvrij*`). Staat glutenvrij aan voor het gezin, dan komen alleen die gerechten in aanmerking en toont het menu de aanpassing.
 - Zoeken: op naam of op ingrediënt; bij een treffer op ingrediënt toont de tegel "bevat: <ingrediënt>". Accenten en hoofdletters tellen niet mee. Filters: favorieten en soort, samen te gebruiken. Het hartje geldt voor het hele gezin. Code: `src/lib/gerechten` (`filterGerechten`, met tests) en `src/components/GerechtenFilter.tsx`.
+- Receptscherm (`/gerechten/<id>`): foto, hartje, tijd, soort en glutenvrij, de glutenvrije aanpassing, ingrediënten om af te vinken (niet bewaard), genummerde stappen, bron en de frequentie.
 - Frequentie per gerecht: `2w` Elke 2 weken (gewicht 6), `m` Maandelijks (gewicht 3, standaard), `s` Sporadisch (gewicht 1).
 
 ## Weekmenu-algoritme (`src/lib/menu`)
