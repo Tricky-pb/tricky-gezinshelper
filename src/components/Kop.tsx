@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
-type Props = { titel: string; terug?: { href: string; naam: string }; children?: ReactNode };
+type Props = { titel?: string; terug?: { href: string; naam: string }; children?: ReactNode };
 
 /** Kop van een scherm: terugknop, titel en rechts een knop. */
 export function Kop({ titel, terug, children }: Props) {
@@ -12,10 +12,12 @@ export function Kop({ titel, terug, children }: Props) {
           <span aria-hidden="true">‹</span> {terug.naam}
         </Link>
       )}
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-3xl font-extrabold leading-tight">{titel}</h1>
-        {children}
-      </div>
+      {titel && (
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="text-3xl font-extrabold leading-tight">{titel}</h1>
+          {children}
+        </div>
+      )}
     </header>
   );
 }
