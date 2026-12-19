@@ -80,7 +80,9 @@ Tests: vastgezette dagen blijven, vrijdag is friet, geen twee dezelfde soorten n
   - 🥩 **Vlees en vis**: kip, gehakt, vlees, worst, spek, ham, zalm, kabeljauw, vis, garnaal, tonijn, balletjes, steak, filet, burger, bacon, scampi
   - 🥛 **Zuivel en eieren**: melk, room, boter, kaas, yoghurt, ei, eieren, eitjes, mozzarella, parmezaan, feta, mascarpone, crème, slagroom
   - 🥫 **Droog, sauzen en overig**: al de rest
-- Verfijningen op de demo, omdat ze anders in de verkeerde afdeling vielen: bouillon, kokosmelk, azijn, pepersaus, paprikapoeder en tomaten in blik horen bij overig; garnalensalade bij vlees en vis; kropsla, slamix, krieltjes en paddenstoelen bij groenten; beenham, hoevekip, forel, rog en bitterballen bij vlees en vis.
+- Verfijningen op de demo, omdat ze anders in de verkeerde afdeling vielen: bouillon, kokosmelk, azijn, pepersaus, preiselsaus, paprikapoeder, kikkererwten, cappelletti en tomaten in blik horen bij overig; garnalensalade bij vlees en vis; kropsla, slamix, krieltjes en paddenstoelen bij groenten; beenham, hoevekip, forel, rog en bitterballen bij vlees en vis.
+- Aantikken = in huis: het item gaat naar het inklapbare deel "In huis" onderaan, en daar kan je het terugzetten. Eigen items (hoogstens 120 tekens) voeg je bovenaan toe en wis je met het kruisje.
+- "Lijst leegmaken" (na bevestiging): alle ingrediënten gaan naar "In huis" en de eigen items verdwijnen, voor het hele gezin. Nieuwe dagen in het menu komen er vanzelf weer bij.
 - De eerste afdeling die past wint. Afgevinkt = in huis, en gaat niet mee in het WhatsApp-bericht.
 
 ## WhatsApp-teksten
