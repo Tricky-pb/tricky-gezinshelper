@@ -14,7 +14,7 @@ function zaad(n: number) {
 }
 
 const g = (id: string, soort: Soort, extra: Partial<Kandidaat> = {}): Kandidaat => ({
-  id, soort, glutenvrij: true, glutenvrij_alternatief: null, frequentie: "m", ...extra,
+  id, soort, glutenvrij: true, glutenvrij_alternatief: null, frequentie: "m", verborgen: false, ...extra,
 });
 const SOORTEN: Soort[] = ["vis", "veg", "kip", "vlees", "friet"];
 const BOEK = SOORTEN.flatMap((s) => Array.from({ length: 6 }, (_, i) => g(`${s}${i}`, s)));
@@ -25,6 +25,12 @@ const tel = (menu: { soort: Soort }[]) => Object.fromEntries(SOORTEN.map((s) => 
 const herhaalt = (menu: MenuDag[]) => menu.some((d, i) => i > 0 && d.soort === menu[i - 1].soort);
 
 describe("weekmenu", () => {
+  it("kiest nooit een verwijderd gerecht", () => {
+    const opties = { glutenvrij: false, random: () => 0.99 };
+    expect(kiesGerecht([g("a", "vis"), g("b", "vis", { verborgen: true })], "vis", opties)?.id).toBe("a");
+    expect(kiesGerecht([g("b", "vis", { verborgen: true })], "vis", opties)).toBeNull();
+  });
+
   it("volgt de aantallen, met friet op vrijdag, geen herhaling en geen dubbel gerecht", () => {
     for (let z = 0; z < 200; z++) {
       const start = plusDagen(WOENSDAG, z % 7);

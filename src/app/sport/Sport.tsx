@@ -75,7 +75,7 @@ export function Sport({ leden: l0, sporten: s0, logs: g0, planning: p0, ikId, we
       <Card className="flex flex-col gap-3">
         <div role="group" aria-label="Kies een gezinslid" className="flex flex-col gap-2">
           {ringRijen(leden).map((rij) => (
-            <div key={rij[0].id} className="flex justify-center gap-2">
+            <div key={rij[0].id} className="flex justify-center gap-1.5">
               {rij.map((l) => (
                 <Ring
                   key={l.id}
@@ -152,7 +152,7 @@ export function Sport({ leden: l0, sporten: s0, logs: g0, planning: p0, ikId, we
         {plannen && leden.length > 1 && !beheer && (
           <div role="group" aria-label="Wie doet mee?" className="flex flex-col gap-2">
             <span className="text-sm font-bold">Ook voor</span>
-            {ringRijen(leden.filter((l) => l.id !== lid.id)).map((rij) => (
+            {ringRijen(leden.filter((l) => l.id !== lid.id), 3).map((rij) => (
               <div key={rij[0].id} className="flex gap-2">
               {rij.map((l) => {
                 const aan = ook.includes(l.id);

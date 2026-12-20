@@ -11,9 +11,9 @@ export function RingBeeld({ naam, kleur, gedaan, doel }: Beeld) {
     <span
       role="img"
       aria-label={`${naam}: ${doel ? `${gedaan} van ${doel} keer gesport${vol ? ", doel gehaald" : ""}` : `${gedaan} keer gesport, geen doel`}`}
-      className="flex w-16 flex-col items-center gap-1"
+      className="flex w-full max-w-16 min-w-0 flex-col items-center gap-1"
     >
-      <span className="relative grid size-16 place-items-center">
+      <span className="relative grid aspect-square w-full place-items-center">
         <svg viewBox="0 0 72 72" className="absolute inset-0 -rotate-90" aria-hidden="true" fill="none" strokeWidth="8">
           <circle cx="36" cy="36" r={R} stroke="var(--line)" />
           {deel > 0 && (
@@ -22,7 +22,7 @@ export function RingBeeld({ naam, kleur, gedaan, doel }: Beeld) {
         </svg>
         <span className="relative text-lg font-extrabold">{vol ? "✓" : doel ? `${gedaan}/${doel}` : gedaan || "–"}</span>
       </span>
-      <span className="w-full truncate text-center text-sm font-bold">{naam}</span>
+      <span className="w-full truncate text-center text-sm font-bold tracking-tight">{naam}</span>
     </span>
   );
 }
@@ -30,7 +30,7 @@ export function RingBeeld({ naam, kleur, gedaan, doel }: Beeld) {
 /** Ring als knop, om een gezinslid te kiezen. */
 export function Ring({ gekozen, onKies, ...beeld }: Beeld & { gekozen: boolean; onKies: () => void }) {
   return (
-    <button type="button" aria-pressed={gekozen} onClick={onKies} className={`flex w-20 justify-center rounded-2xl border-2 p-1.5 ${gekozen ? "border-accent" : "border-transparent"}`}>
+    <button type="button" aria-pressed={gekozen} onClick={onKies} className={`flex min-w-0 max-w-20 flex-1 justify-center rounded-2xl border-2 px-0.5 py-1.5 ${gekozen ? "border-accent" : "border-transparent"}`}>
       <RingBeeld {...beeld} />
     </button>
   );

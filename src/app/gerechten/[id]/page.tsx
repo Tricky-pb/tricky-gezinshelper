@@ -10,6 +10,8 @@ import { Kop } from "@/components/Kop";
 import { SOORTEN } from "@/lib/gerechten/gerecht";
 import { getGerecht } from "@/lib/gerechten/server";
 import { eisGezin } from "@/lib/gezin/server";
+import { TerugzetKnop } from "../TerugzetKnop";
+import { VerwijderKnop } from "../VerwijderKnop";
 import { FotoVervangen } from "./FotoVervangen";
 import { FrequentieKeuze } from "./FrequentieKeuze";
 import { Ingredienten } from "./Ingredienten";
@@ -105,6 +107,14 @@ async function Recept({ params }: { params: PageProps<"/gerechten/[id]">["params
         Gerecht aanpassen
       </Link>
       {g.aangepast && <p className="-mt-2 text-center text-sm text-muted">Dit is jullie eigen versie van dit gerecht.</p>}
+      {g.verborgen ? (
+        <Card className="flex flex-col gap-3">
+          <p>Dit gerecht is verwijderd. Het komt niet meer in nieuwe weekmenu&apos;s.</p>
+          <TerugzetKnop id={g.id} naam={g.naam} />
+        </Card>
+      ) : (
+        <VerwijderKnop id={g.id} naam={g.naam} />
+      )}
     </article>
   );
 }

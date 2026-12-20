@@ -43,6 +43,8 @@ export type Gerecht = Pick<
   foto: string | null;
   favoriet: boolean;
   frequentie: Frequentie;
+  /** Verwijderd door dit gezin. Staat het al op het menu, dan is het recept nog te lezen. */
+  verborgen: boolean;
   /** Tijdstip van de laatste wijziging. */
   gewijzigd: string;
 };
