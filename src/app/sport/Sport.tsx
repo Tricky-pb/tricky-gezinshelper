@@ -8,7 +8,7 @@ import { SportIcoon } from "@/components/SportIcoon";
 import { Ring } from "@/components/Ring";
 import { dagKort, dagLang, dagnaam, plusDagen } from "@/lib/datum";
 import { sportLoggen, sportPlannen, sportToevoegen, sportWissen, zetSportDoel, type SportUitslag } from "@/lib/sport/acties";
-import { dagBolletjes, gedaan, geplandOpDag, MAX_DOEL, weekTekst, zelfdeSport, type Sport as SportSoort, type SportLid, type SportLog, type SportPlan } from "@/lib/sport/sport";
+import { dagBolletjes, gedaan, geplandOpDag, MAX_DOEL, ringRijen, weekTekst, zelfdeSport, type Sport as SportSoort, type SportLid, type SportLog, type SportPlan } from "@/lib/sport/sport";
 
 type Props = { leden: SportLid[]; sporten: SportSoort[]; logs: SportLog[]; planning: SportPlan[]; ikId: string | null; week: string; vandaag: string };
 type Stand = Pick<Props, "leden" | "sporten" | "logs" | "planning">;
@@ -73,12 +73,24 @@ export function Sport({ leden: l0, sporten: s0, logs: g0, planning: p0, ikId, we
   return (
     <>
       <Card className="flex flex-col gap-3">
-        <div role="group" aria-label="Kies een gezinslid" className="flex flex-wrap justify-around gap-2">
-          {leden.map((l) => (
-            <Ring key={l.id} naam={l.naam} kleur={l.kleur} gedaan={gedaan(logs, l.id)} doel={l.doel} gekozen={l.id === lid.id} onKies={() => {
-                setLidId(l.id);
-                setOok([]);
-              }} />
+        <div role="group" aria-label="Kies een gezinslid" className="flex flex-col gap-2">
+          {ringRijen(leden).map((rij) => (
+            <div key={rij[0].id} className="flex justify-center gap-2">
+              {rij.map((l) => (
+                <Ring
+                  key={l.id}
+                  naam={l.naam}
+                  kleur={l.kleur}
+                  gedaan={gedaan(logs, l.id)}
+                  doel={l.doel}
+                  gekozen={l.id === lid.id}
+                  onKies={() => {
+                    setLidId(l.id);
+                    setOok([]);
+                  }}
+                />
+              ))}
+            </div>
           ))}
         </div>
         <p role="status" className="text-center font-bold">
