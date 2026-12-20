@@ -459,6 +459,7 @@ export type Database = {
           laatste_week: string
           max_gemist: number
           reeks: boolean[]
+          startweek: string | null
         }
         ComputedFields: never
         Insert: {
@@ -472,6 +473,7 @@ export type Database = {
           laatste_week: string
           max_gemist?: number
           reeks?: boolean[]
+          startweek?: string | null
         }
         Update: {
           beloning_id?: string | null
@@ -484,6 +486,7 @@ export type Database = {
           laatste_week?: string
           max_gemist?: number
           reeks?: boolean[]
+          startweek?: string | null
         }
         Relationships: [
           {
@@ -699,6 +702,10 @@ export type Database = {
         Args: { beloning: string; gezin: string }
         Returns: undefined
       }
+      beloning_kiezen_op: {
+        Args: { beloning: string; gezin: string; vandaag: string }
+        Returns: undefined
+      }
       gezin_code_vernieuwen: { Args: { gezin: string }; Returns: string }
       gezin_info: { Args: { code: string }; Returns: Json }
       gezin_joinen: {
@@ -739,6 +746,10 @@ export type Database = {
       streak_afsluiten_op: {
         Args: { gezin: string; vandaag: string }
         Returns: undefined
+      }
+      streak_week_gehaald: {
+        Args: { gezin: string; week: string }
+        Returns: boolean
       }
       weekmenu_opslaan: {
         Args: { dagen: Json; gezin: string; vervang: boolean }

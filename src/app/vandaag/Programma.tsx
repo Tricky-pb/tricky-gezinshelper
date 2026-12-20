@@ -11,14 +11,15 @@ import type { Lid } from "@/lib/planning/server";
 import { maandagVan, openVanEerder, type Taak } from "@/lib/planning/taken";
 import { sportLoggen } from "@/lib/sport/acties";
 import type { SportOpDag } from "@/lib/sport/sport";
+import type { Streak } from "@/lib/sport/streak";
 import { vandaagTekst, type EtenVandaag } from "@/lib/whatsapp/tekst";
 
 type Stand = { activiteiten: Activiteit[]; taken: Taak[]; sport: SportOpDag[] };
 
 const sportId = (s: SportOpDag) => `${s.sportId}:${s.lidId}`;
-type Props = Stand & { leden: Lid[]; vandaag: string; eten: EtenVandaag | null };
+type Props = Stand & { leden: Lid[]; vandaag: string; eten: EtenVandaag | null; streak: Streak };
 
-export function Programma({ activiteiten, taken, sport, leden, vandaag, eten }: Props) {
+export function Programma({ activiteiten, taken, sport, leden, vandaag, eten, streak }: Props) {
   const [stand, toonAlvast] = useOptimistic({ activiteiten, taken, sport }, (oud: Stand, w: { id: string; klaar: boolean }): Stand => ({
     activiteiten: oud.activiteiten.map((a) => (a.id === w.id ? { ...a, klaar: w.klaar } : a)),
     taken: oud.taken.map((t) => (t.id === w.id ? { ...t, klaarWeek: w.klaar ? maandagVan(vandaag) : null } : t)),
@@ -45,7 +46,7 @@ export function Programma({ activiteiten, taken, sport, leden, vandaag, eten }: 
     <section className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-lg font-extrabold">Vandaag te doen</h2>
-        <WhatsAppKnop tekst={vandaagTekst(dag, eten, leden, stand.sport)} label="Deel vandaag via WhatsApp" />
+        <WhatsAppKnop tekst={vandaagTekst(dag, eten, leden, stand.sport, streak)} label="Deel vandaag via WhatsApp" />
       </div>
       {fout && (
         <p role="alert" className="font-bold text-danger">
@@ -63,7 +64,7 @@ export function Programma({ activiteiten, taken, sport, leden, vandaag, eten }: 
             <PlanRij
               key={sportId(s)}
               titel={s.naam}
-                  icoon={<SportIcoon naam={s.naam} />}
+              icoon={<SportIcoon naam={s.naam} />}
               onder="sport"
               klaar={s.klaar}
               leden={leden}

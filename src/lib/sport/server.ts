@@ -51,7 +51,7 @@ export async function getSportPlanning({ supabase, gezin }: Context, van: string
   return data.map((p) => ({ lidId: p.gezinslid_id, sportId: p.sport_id, datum: p.datum }));
 }
 
-/** De streak van het gezin. Sluit eerst de voorbije weken af als dat nog niet gebeurd is. */
+/** De streak van het gezin, zonder de lopende week (zie streakMetWeek). Sluit eerst de voorbije weken af als dat nog niet gebeurd is. */
 export async function getStreak({ supabase, gezin }: Context, week: string): Promise<{ streak: Streak; beloningen: Beloning[] }> {
   const lees = async () => {
     const { data, error } = await supabase.from("streaks").select("*").eq("gezin_id", gezin.id).single();
@@ -59,7 +59,7 @@ export async function getStreak({ supabase, gezin }: Context, week: string): Pro
     return data;
   };
   let s = await lees();
-  if (s.laatste_week < plusDagen(week, -7)) {
+  if ((s.startweek ?? plusDagen(s.laatste_week, 7)) < week) {
     const { error } = await supabase.rpc("streak_afsluiten", { gezin: gezin.id });
     if (error) throw error;
     s = await lees();
@@ -78,6 +78,8 @@ export async function getStreak({ supabase, gezin }: Context, week: string): Pro
       reeks: s.reeks,
       beste: s.beste,
       laatsteWeek: s.laatste_week,
+      startWeek: s.startweek,
+      dezeWeek: false,
       bericht: s.bericht,
     },
   };

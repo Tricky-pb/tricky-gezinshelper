@@ -14,7 +14,8 @@ import { moetAangepast } from "@/lib/menu/menu";
 import { getWeekmenu, type Dag } from "@/lib/menu/server";
 import { getActiviteiten, getLeden, getTaken } from "@/lib/planning/server";
 import { maandagVan } from "@/lib/planning/taken";
-import { geplandOpDag } from "@/lib/sport/sport";
+import { geplandOpDag, weekGehaald } from "@/lib/sport/sport";
+import { streakMetWeek } from "@/lib/sport/streak";
 import { getSporten, getSportLeden, getSportLogs, getSportPlanning, getStreak } from "@/lib/sport/server";
 import { Programma } from "./Programma";
 import { SportKaart } from "./SportKaart";
@@ -54,7 +55,7 @@ async function Inhoud() {
   const ctx = await eisGezin();
   const nu = vandaag();
   const week = maandagVan(nu);
-  const [{ dagen }, taken, activiteiten, leden, sport, logs, sporten, planning, { streak }] = await Promise.all([
+  const [{ dagen }, taken, activiteiten, leden, sport, logs, sporten, planning, { streak: afgesloten }] = await Promise.all([
     getWeekmenu(ctx),
     getTaken(ctx, week),
     getActiviteiten(ctx, nu),
@@ -65,6 +66,7 @@ async function Inhoud() {
     getSportPlanning(ctx, nu, nu),
     getStreak(ctx, week),
   ]);
+  const streak = streakMetWeek(afgesloten, weekGehaald(sport.leden, logs), week);
   const eten = dagen.find((d) => d.datum === nu);
   const morgen = dagen.find((d) => d.datum === plusDagen(nu, 1))?.gerecht;
 
@@ -82,6 +84,7 @@ async function Inhoud() {
         sport={geplandOpDag(planning, logs, sporten, leden, nu)}
         leden={leden}
         vandaag={nu}
+        streak={streak}
         eten={eten?.gerecht ? { soort: eten.soort, naam: eten.gerecht.naam, glutenvrijAangepast: moetAangepast(ctx.gezin.glutenvrij, eten.gerecht) } : null}
       />
       <SportKaart leden={sport.leden} logs={logs} streak={streak} />

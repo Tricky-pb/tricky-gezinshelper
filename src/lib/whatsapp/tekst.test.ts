@@ -47,6 +47,15 @@ describe("WhatsApp-teksten", () => {
     expect(vandaagTekst(leeg, null, leden, [s("a", false), s("b", true), s("c", false)])).toContain("\n\n🏃 *Sport*\n> Dansen · An, Cas\n> Dansen · Bo ✅\n\n💜");
   });
 
+  it("zet de streak in het bericht zodra de week gehaald is", () => {
+    const leeg = agendaDagen("2026-12-19", [], [], null, "2026-12-19")[0];
+    const beloning = { id: "b", emoji: "🍣", naam: "Sushi-avond", weken: 5 };
+    const tekst = (dezeWeek: boolean, gewonnen: typeof beloning | null = null) => vandaagTekst(leeg, null, [], [], { beloning, gewonnen, goed: 2, dezeWeek });
+    expect(tekst(true)).toContain("\n\n🔥 *Sportstreak*\n> Iedereen haalde zijn weekdoel!\n> 2 van 5 weken voor 🍣 Sushi-avond\n\n💜");
+    expect(tekst(false)).not.toContain("Sportstreak");
+    expect(tekst(true, beloning)).toContain("\n> 🍣 Sushi-avond is vrijgespeeld! 🎉\n");
+  });
+
   it("maakt de uitnodiging met de link", () => {
     const t = uitnodigingTekst("Gezin Bleys", "https://tricky-gezinshelper.vercel.app/join/ABCDEFGH23");
     expect(t.split("\n")).toEqual([

@@ -49,9 +49,12 @@ export function Beloningen({ streak, beloningen: b0 }: { streak: Streak; belonin
     setFout("");
   };
 
+  // De lopende week blijft meetellen, ook voor een andere beloning.
+  const vervalt = streak.goed - (streak.dezeWeek ? 1 : 0);
+
   function kies(b: Beloning) {
     // Is er al iets opgebouwd, vraag dan eerst of dat weg mag.
-    if (!streak.gewonnen && streak.reeks.length > 0 && bevestig?.id !== b.id) setBevestig(b);
+    if (!streak.gewonnen && streak.reeks.length > (streak.dezeWeek ? 1 : 0) && bevestig?.id !== b.id) setBevestig(b);
     else doe(null, () => beloningKiezen(b.id), sluit);
   }
 
@@ -85,7 +88,7 @@ export function Beloningen({ streak, beloningen: b0 }: { streak: Streak; belonin
         {bevestig ? (
           <div className="flex flex-col gap-4">
             <p>
-              Gaan jullie voor {bevestig.emoji} <b>{bevestig.naam}</b>? De telling begint dan opnieuw: jullie {streak.goed} goede {streak.goed === 1 ? "week vervalt" : "weken vervallen"}.
+              Gaan jullie voor {bevestig.emoji} <b>{bevestig.naam}</b>? De telling begint dan opnieuw: jullie {vervalt} goede {vervalt === 1 ? "week vervalt" : "weken vervallen"}.
             </p>
             <Button disabled={bezig} onClick={() => kies(bevestig)}>
               Ja, begin opnieuw
