@@ -150,19 +150,21 @@ export function Sport({ leden: l0, sporten: s0, logs: g0, planning: p0, ikId, we
           </div>
         )}
         {plannen && leden.length > 1 && !beheer && (
-          <div role="group" aria-label="Wie doet mee?" className="flex flex-wrap items-center gap-2">
+          <div role="group" aria-label="Wie doet mee?" className="flex flex-col gap-2">
             <span className="text-sm font-bold">Ook voor</span>
-            {leden
-              .filter((l) => l.id !== lid.id)
-              .map((l) => {
+            {ringRijen(leden.filter((l) => l.id !== lid.id)).map((rij) => (
+              <div key={rij[0].id} className="flex gap-2">
+              {rij.map((l) => {
                 const aan = ook.includes(l.id);
                 return (
-                  <button key={l.id} type="button" aria-pressed={aan} onClick={() => setOok(aan ? ook.filter((id) => id !== l.id) : [...ook, l.id])} className={`min-h-11 rounded-full border-2 px-4 font-bold ${aan ? "border-accent" : "border-line"}`}>
+                  <button key={l.id} type="button" aria-pressed={aan} onClick={() => setOok(aan ? ook.filter((id) => id !== l.id) : [...ook, l.id])} className={`min-h-11 min-w-0 flex-1 truncate rounded-full border-2 px-2 text-sm font-bold ${aan ? "border-accent" : "border-line"}`}>
                     {aan && <span aria-hidden="true">✓ </span>}
                     {l.naam}
                   </button>
                 );
               })}
+              </div>
+            ))}
           </div>
         )}
         <p className="font-bold">{plannen ? `Tik op de sport voor ${dagLang(dag)}` : `Tik op wat ${lid.naam} deed op ${dagLang(dag)}`}</p>

@@ -35,7 +35,7 @@ export function WieKiezer({ leden, wie, onWijzig }: { leden: Lid[]; wie: string[
   return (
     <fieldset>
       <legend className="mb-1 font-bold">Wie?</legend>
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-2 gap-2">
         {leden.map((l) => {
           const aan = wie.includes(l.id);
           return (
@@ -44,10 +44,10 @@ export function WieKiezer({ leden, wie, onWijzig }: { leden: Lid[]; wie: string[
               type="button"
               aria-pressed={aan}
               onClick={() => onWijzig(aan ? wie.filter((id) => id !== l.id) : [...wie, l.id])}
-              className={`flex min-h-12 items-center gap-2 rounded-full border-2 py-1 pl-1 pr-4 font-bold ${aan ? "border-accent" : "border-line text-muted"}`}
+              className={`flex min-h-12 min-w-0 items-center gap-2 rounded-full border-2 py-1 pl-1 pr-4 font-bold ${aan ? "border-accent" : "border-line text-muted"}`}
             >
               <Avatar naam={l.naam} kleur={l.kleur} alleNamen={namen} size={36} decoratief />
-              {l.naam}
+              <span className="truncate">{l.naam}</span>
             </button>
           );
         })}

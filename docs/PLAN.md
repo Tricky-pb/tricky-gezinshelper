@@ -213,6 +213,7 @@ Doel: het gezin motiveert elkaar met weekdoelen, een vlam-streak en een beloning
 - [x] **6.7** Een gehaalde week telt meteen mee in de streak, op vraag van Tricky (20/12/2026): zodra iedereen zijn weekdoel haalt, ook midden in de week. Te zien op Sport, Vandaag en in het WhatsApp-bericht. *Klaar op 19/12/2026.*
 - [x] **6.8** Elk gerecht aanpassen, op vraag van Tricky (20/12/2026): ook de standaardgerechten, met een eigen versie per gezin en "Terug naar origineel". *Klaar op 19/12/2026.*
 - [x] **6.9** Sportringen op Sport en Vandaag: ouders bovenaan, kinderen eronder, op vraag van Tricky (20/12/2026). *Klaar op 19/12/2026.*
+- [x] **6.10** Symmetrie op vraag van Tricky (20/12/2026): gezinsleden altijd gelijk verdeeld over de rijen (4 = 2 + 2), en een open app laadt een nieuwe versie vanzelf. *Klaar op 19/12/2026.*
 
 ## Fase 7: testers en lancering
 
