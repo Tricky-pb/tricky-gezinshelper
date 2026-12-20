@@ -209,6 +209,7 @@ Doel: het gezin motiveert elkaar met weekdoelen, een vlam-streak en een beloning
 - [x] **6.4** Bestaande demodata overnemen: de gegevens uit de `localStorage` van de demo kopiëren via de console van de browser, en een import in `/instellingen/overnemen`. (Een knop in de demo zelf kan niet: dat is een artifact.) *Klaar op 19/12/2026. De uitleg staat in docs/APP.md en op het scherm zelf.*
 - [x] **6.5** Sport vooraf plannen, op vraag van Tricky (19/12/2026), zoals in de demo: per dag van deze en volgende week, voor één of meer gezinsleden, ook kinderen zonder account. Geplande sport van vandaag staat op Vandaag en in het WhatsApp-bericht; afvinken telt mee voor de ring en de streak. *Klaar op 19/12/2026.*
 - [x] **6.6** Alles in de weekplanning, op vraag van Tricky (19/12/2026): per dag ook de sport en het gerecht, met afvinken, en hetzelfde in het WhatsApp-bericht van de week. *Klaar op 19/12/2026.*
+- [x] **6.7** Een gehaalde week telt meteen mee in de streak, op vraag van Tricky (20/12/2026): zodra iedereen zijn weekdoel haalt, ook midden in de week. Te zien op Sport, Vandaag en in het WhatsApp-bericht. *Klaar op 19/12/2026.*
 
 ## Fase 7: testers en lancering
 

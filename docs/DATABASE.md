@@ -276,14 +276,17 @@ Eén rij per gezin. De app past alleen `max_gemist` rechtstreeks aan; de rest ve
 | `reeks` | boolean[] | Per week: gehaald of niet (voor de vlammetjes) |
 | `gewonnen_id` | uuid, nullable | Gewonnen beloning, tot een nieuwe gekozen wordt |
 | `beste` | smallint, default 0 | Langste reeks |
-| `laatste_week` | date | Maandag van de laatst afgesloten week. Begint een gezin midden in een week, dan telt die week nog niet mee |
+| `laatste_week` | date | Maandag van de laatst afgesloten week. Is met de lopende week een beloning gewonnen en een nieuwe gekozen, dan staat hier de lopende week |
+| `startweek` | date, nullable | Begint een gezin midden in een week: de maandag van die week (= `laatste_week`). Ze telt alleen mee als ze gehaald is. Leeg zodra ze afgesloten is |
 | `bericht` | text, nullable | bv. "De streak is gebroken. Jullie beginnen opnieuw." |
 
-Migratie `supabase/migrations/20261219110000_streak.sql` (stap 5.3 en 5.4).
+Migraties `supabase/migrations/20261219110000_streak.sql` (stap 5.3 en 5.4) en `20261220190000_streak_meteen.sql` (stap 6.7).
 
-Functie `beloning_kiezen(gezin uuid, beloning uuid)`: sluit eerst de voorbije weken af en begint dan opnieuw te tellen voor die beloning.
+De rij bevat alleen afgesloten weken. De lopende week telt de app erbij zodra ze gehaald is (`streakMetWeek` in `src/lib/sport/streak.ts`); ze wordt pas bij het afsluiten bewaard.
 
-Functie `streak_afsluiten(gezin uuid)`: sluit alle weken tussen `laatste_week` en de huidige week af volgens de regels in `docs/APP.md` (hoogstens 8 gemiste weken tegelijk). Wordt aangeroepen bij het openen van Sport; doet niets als alles al afgesloten is. Het rekenwerk zit in de interne `streak_afsluiten_op(gezin, vandaag)`.
+Functie `beloning_kiezen(gezin uuid, beloning uuid)`: sluit eerst de voorbije weken af en begint dan opnieuw te tellen voor die beloning. Was de oude beloning gewonnen met de lopende week, dan telt die week niet ook voor de nieuwe. Het werk zit in de interne `beloning_kiezen_op(gezin, beloning, vandaag)`.
+
+Functie `streak_afsluiten(gezin uuid)`: sluit alle weken tussen `laatste_week` en de huidige week af volgens de regels in `docs/APP.md` (hoogstens 8 gemiste weken tegelijk). Wordt aangeroepen bij het openen van Sport; doet niets als alles al afgesloten is. Het rekenwerk zit in de interne `streak_afsluiten_op(gezin, vandaag)` en `streak_week_gehaald(gezin, week)`.
 
 ### `beloningen`
 

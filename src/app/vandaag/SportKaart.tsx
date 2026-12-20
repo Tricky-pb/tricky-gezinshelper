@@ -5,7 +5,7 @@ import type { Streak } from "@/lib/sport/streak";
 
 /** De sportringen van deze week en de stand van de streak; tik om naar Sport te gaan. */
 export function SportKaart({ leden, logs, streak }: { leden: SportLid[]; logs: SportLog[]; streak: Streak }) {
-  const { gewonnen, beloning, goed } = streak;
+  const { gewonnen, beloning, goed, dezeWeek } = streak;
   const heeftDoel = leden.some((l) => l.doel > 0);
   return (
     <section className="flex flex-col gap-2">
@@ -25,6 +25,7 @@ export function SportKaart({ leden, logs, streak }: { leden: SportLid[]; logs: S
           beloning && (
             <span className="text-center text-sm text-muted">
               🔥 {goed} van {beloning.weken} weken voor {beloning.emoji} {beloning.naam}
+              {dezeWeek && " · deze week telt al mee"}
             </span>
           )
         )}

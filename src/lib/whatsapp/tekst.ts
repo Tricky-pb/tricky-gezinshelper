@@ -5,6 +5,7 @@ import { AFDELINGEN, itemTekst, perAfdeling, type LijstItem } from "@/lib/winkel
 import { dagLang, dagnaam, periode, plusDagen } from "@/lib/datum";
 import type { Soort } from "@/lib/gerechten/gerecht";
 import type { SportOpDag } from "@/lib/sport/sport";
+import type { Streak } from "@/lib/sport/streak";
 
 export const SCHEIDING = "━━━━━━━━━━━━━━━━";
 
@@ -59,6 +60,7 @@ const dagMetNr = (datum: string) => {
   return `${naam[0].toUpperCase()}${naam.slice(1)} ${Number(datum.slice(8))}`;
 };
 
+type StreakStand = Pick<Streak, "gewonnen" | "beloning" | "goed" | "dezeWeek">;
 export type EtenVandaag = { soort: Soort; naam: string; glutenvrijAangepast: boolean };
 
 /** Eén regel per sport, met wie samen gaat; wie al klaar is, staat apart met een vinkje. */
@@ -68,8 +70,14 @@ function sportRegels(sport: SportOpDag[], leden: { id: string; naam: string }[])
   return [...groepen.values()].map((g) => ({ tekst: `${g[0].naam}${namenVan(g.map((s) => s.lidId), leden)}`, klaar: g[0].klaar }));
 }
 
-/** Eten, agenda, geplande sport en taken van één dag. */
-export function vandaagTekst(dag: AgendaDag, eten: EtenVandaag | null, leden: { id: string; naam: string }[], sport: SportOpDag[] = []): string {
+/** Alleen als er iets te vieren is: de week is al gehaald, of de beloning is vrijgespeeld. */
+function streakRegels({ gewonnen, beloning, goed, dezeWeek }: StreakStand): string[] {
+  if (gewonnen) return [`${gewonnen.emoji} ${gewonnen.naam} is vrijgespeeld! 🎉`];
+  return dezeWeek && beloning ? ["Iedereen haalde zijn weekdoel!", `${goed} van ${beloning.weken} weken voor ${beloning.emoji} ${beloning.naam}`] : [];
+}
+
+/** Eten, agenda, geplande sport, taken en de streak van één dag. */
+export function vandaagTekst(dag: AgendaDag, eten: EtenVandaag | null, leden: { id: string; naam: string }[], sport: SportOpDag[] = [], streak: StreakStand | null = null): string {
   const vink = (klaar: boolean) => (klaar ? " ✅" : "");
   const blok = (titel: string, regels: string[]) => (regels.length ? ["", titel, ...regels.map((r) => `> ${r}`)] : []);
   return [
@@ -78,6 +86,7 @@ export function vandaagTekst(dag: AgendaDag, eten: EtenVandaag | null, leden: { 
     ...blok("⏰ *Gepland*", dag.activiteiten.map((a) => `${a.van ? `${uurTekst(a)} ` : ""}${a.titel}${namenVan(a.wie, leden)}${vink(a.klaar)}`)),
     ...blok("🏃 *Sport*", sportRegels(sport, leden).map((r) => `${r.tekst}${vink(r.klaar)}`)),
     ...blok("📌 *Taken*", dag.taken.map((t) => `${t.titel}${namenVan(t.wie, leden)}${vink(t.klaar)}`)),
+    ...blok("🔥 *Sportstreak*", streak ? streakRegels(streak) : []),
     "",
     "💜 _Fijne dag!_ 💜",
   ].join("\n");

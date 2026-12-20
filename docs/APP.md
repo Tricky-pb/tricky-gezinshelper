@@ -165,7 +165,7 @@ Kom erbij in de Gezinshelper van *Gezin Bleys*: samen het weekmenu, de winkellij
 _Tik op de link en log in met je e-mailadres. Geen wachtwoord nodig._
 ```
 
-Vandaag (`vandaagTekst`); een deel zonder inhoud valt weg:
+Vandaag (`vandaagTekst`); een deel zonder inhoud valt weg. De sportstreak staat er alleen bij als de week al gehaald is, of met `> 🍣 Sushi-avond is vrijgespeeld! 🎉` als de beloning gewonnen is:
 
 ```
 ❤️ *TRICKY GEZINSHELPER* ❤️
@@ -183,6 +183,10 @@ _☀️ Vandaag · dinsdag 15 december_
 
 📌 *Taken*
 > Vuilnis buiten zetten · Patriek ✅
+
+🔥 *Sportstreak*
+> Iedereen haalde zijn weekdoel!
+> 2 van 5 weken voor 🍣 Sushi-avond
 
 💜 _Fijne dag!_ 💜
 ```
@@ -253,7 +257,11 @@ Taken (`takenTekst`), alleen de dagen met taken: titel `_✅ Taken · 14 – 20 
 - Anders dan in de demo is er geen status "bezig" en geen herhaling.
 - Weekdoelen: de beheerder past ze voor iedereen aan, een ander lid alleen dat van zichzelf.
 - Een week is **gehaald** als elk gezinslid met een doel minstens zijn doel haalde. Heeft niemand een doel, dan telt de week niet.
-- Afsluiten gebeurt in de database (`streak_afsluiten`) zodra iemand vanaf maandag het scherm Sport opent, en vóór een weekdoel verandert. Was er een paar weken niemand, dan worden die weken alsnog beoordeeld op wat er gelogd is. Begint een gezin midden in een week, dan telt die week nog niet mee.
+- Een gehaalde week telt **meteen** mee, ook midden in de week: `goed + 1`, een vlam erbij, en de beloning is vrijgespeeld als het aantal bereikt is. Dat staat op Sport, op Vandaag en in het WhatsApp-bericht van vandaag.
+  - De lopende week wordt berekend (`streakMetWeek`), niet bewaard. Vinkt iemand een sport terug uit of gaat een doel omhoog, dan valt ze terug tot het weer klopt. Op maandag telt de database ze één keer; daarna verandert ze niet meer.
+  - Kies je een nieuwe beloning nadat de oude met de lopende week gewonnen is, dan is die week opgebruikt: ze telt niet ook voor de nieuwe.
+  - Een gemiste week telt pas als de week voorbij is.
+- Afsluiten gebeurt in de database (`streak_afsluiten`) zodra iemand vanaf maandag het scherm Sport of Vandaag opent, en vóór een weekdoel verandert. Was er een paar weken niemand, dan worden die weken alsnog beoordeeld op wat er gelogd is. Begint een gezin midden in een week, dan telt die week alleen mee als ze gehaald is, nooit als misser.
 - Bij het afsluiten van een week:
   - gehaald: `goed + 1`, anders `gemist + 1`; de week komt in `reeks`
   - `gemist > max_gemist` (standaard 2): streak gebroken, `goed`, `gemist` en `reeks` terug op 0, bericht "De streak is gebroken. Jullie beginnen opnieuw."
