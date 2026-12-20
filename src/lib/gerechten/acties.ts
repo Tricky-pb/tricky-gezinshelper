@@ -7,6 +7,11 @@ import { isFrequentie, type Frequentie } from "./gerecht";
 
 export type Uitslag = { ok: boolean };
 
+/** Een gerecht staat ook op Vandaag, Menu, Agenda en de winkellijst. */
+function ververs() {
+  revalidatePath("/", "layout");
+}
+
 async function zetVoorkeur(gerechtId: string, waarde: { favoriet: boolean } | { frequentie: Frequentie } | { foto_path: string }): Promise<Uitslag> {
   const { supabase, gezin } = await eisGezin();
   const sleutel = { gezin_id: gezin.id, gerecht_id: String(gerechtId) };
@@ -15,7 +20,7 @@ async function zetVoorkeur(gerechtId: string, waarde: { favoriet: boolean } | { 
     .from("gerecht_voorkeuren")
     .upsert({ ...sleutel, ...waarde }, { onConflict: "gezin_id,gerecht_id", ignoreDuplicates: true });
   const { error } = nieuw.error ? nieuw : await supabase.from("gerecht_voorkeuren").update(waarde).match(sleutel);
-  revalidatePath("/gerechten", "layout");
+  ververs();
   return { ok: !error };
 }
 
@@ -33,7 +38,8 @@ export async function zetFrequentie(gerechtId: string, frequentie: string): Prom
 const BUCKET = "gerechten";
 
 /**
- * Bewaart een eigen gerecht (nieuw of aangepast) en gaat naar het recept.
+ * Bewaart een gerecht (nieuw of aangepast) en gaat naar het recept. Van een standaardgerecht bewaren we
+ * een eigen versie voor dit gezin: het origineel is gedeeld met andere gezinnen.
  * formData: id (leeg bij nieuw), de velden van GerechtForm, en foto: een pad in Storage,
  * "weg" om de foto te wissen, of leeg om niets te veranderen.
  */
@@ -48,8 +54,23 @@ export async function gerechtOpslaan(form: FormData): Promise<{ fout: string }> 
   const rij = { ...gelezen.invoer, ...(foto ? { foto_path: foto === "weg" ? null : foto } : {}) };
   let doel = id;
   if (id) {
-    const { data: oud } = await supabase.from("gerechten").select("foto_path").eq("id", id).eq("gezin_id", gezin.id).maybeSingle();
+    const { data: oud } = await supabase.from("gerechten").select("gezin_id, soort, emoji, foto_path").eq("id", id).maybeSingle();
     if (!oud) return { fout: "Dit gerecht bestaat niet meer." };
+    if (!oud.gezin_id) {
+      const versie = { ...gelezen.invoer, ...(oud.soort === gelezen.invoer.soort ? { emoji: oud.emoji } : {}) };
+      const sleutel = { gezin_id: gezin.id, gerecht_id: id };
+      // Eerst wijzigen, anders toevoegen. Geen upsert: die wil ook de sleutel aanpassen (kolomrechten).
+      const { data: gewijzigd, error } = await supabase.from("gerecht_aanpassingen").update(versie).match(sleutel).select("gerecht_id");
+      if (error || (!gewijzigd.length && (await supabase.from("gerecht_aanpassingen").insert({ ...sleutel, ...versie })).error)) {
+        return { fout: "Opslaan lukte niet. Probeer het opnieuw." };
+      }
+      if (foto && foto !== "weg") {
+        const uit = await fotoVervangen(id, foto);
+        if (uit.fout) return { fout: "Het recept is bewaard, maar de foto niet. Probeer de foto opnieuw." };
+      }
+      ververs();
+      redirect(`/gerechten/${id}`);
+    }
     const { error } = await supabase.from("gerechten").update(rij).eq("id", id).eq("gezin_id", gezin.id);
     if (error) return { fout: "Opslaan lukte niet. Probeer het opnieuw." };
     if (foto && oud.foto_path) await supabase.storage.from(BUCKET).remove([oud.foto_path]);
@@ -58,7 +79,7 @@ export async function gerechtOpslaan(form: FormData): Promise<{ fout: string }> 
     if (error) return { fout: "Opslaan lukte niet. Probeer het opnieuw." };
     doel = data.id;
   }
-  revalidatePath("/gerechten", "layout");
+  ververs();
   redirect(`/gerechten/${doel}`);
 }
 
@@ -84,8 +105,17 @@ export async function fotoVervangen(gerechtId: string, pad: string): Promise<{ f
   // Ruim het bestand op dat niemand meer gebruikt: de oude foto, of de nieuwe als bewaren mislukte.
   const weg = ok ? oud : pad;
   if (weg && weg !== (ok ? pad : oud)) await supabase.storage.from(BUCKET).remove([weg]);
-  revalidatePath("/gerechten", "layout");
+  ververs();
   return ok ? {} : { fout: "Bewaren lukte niet. Probeer het opnieuw." };
+}
+
+/** Wist de eigen versie van een standaardgerecht. De foto van het gezin, het hartje en de frequentie blijven. */
+export async function terugNaarOrigineel(id: string): Promise<{ fout: string }> {
+  const { supabase, gezin } = await eisGezin();
+  const { error } = await supabase.from("gerecht_aanpassingen").delete().match({ gezin_id: gezin.id, gerecht_id: String(id) });
+  if (error) return { fout: "Dat lukte niet. Probeer het opnieuw." };
+  ververs();
+  redirect(`/gerechten/${encodeURIComponent(String(id))}`);
 }
 
 /** Wist een eigen gerecht met zijn foto. */
@@ -100,6 +130,6 @@ export async function gerechtWissen(id: string): Promise<{ fout: string }> {
     .maybeSingle();
   if (error || !data) return { fout: "Verwijderen lukte niet. Probeer het opnieuw." };
   if (data.foto_path) await supabase.storage.from(BUCKET).remove([data.foto_path]);
-  revalidatePath("/gerechten", "layout");
+  ververs();
   redirect("/gerechten");
 }

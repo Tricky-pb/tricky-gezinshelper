@@ -101,11 +101,10 @@ async function Recept({ params }: { params: PageProps<"/gerechten/[id]">["params
         <FrequentieKeuze id={g.id} frequentie={g.frequentie} />
       </Card>
 
-      {g.eigen && (
-        <Link href={`/gerechten/${g.id}/aanpassen`} className={knopKlasse("rand")}>
-          Gerecht aanpassen
-        </Link>
-      )}
+      <Link href={`/gerechten/${g.id}/aanpassen`} className={knopKlasse("rand")}>
+        Gerecht aanpassen
+      </Link>
+      {g.aangepast && <p className="-mt-2 text-center text-sm text-muted">Dit is jullie eigen versie van dit gerecht.</p>}
     </article>
   );
 }

@@ -37,6 +37,8 @@ export type Gerecht = Pick<
   soort: Soort;
   /** Zelf toegevoegd door dit gezin. */
   eigen: boolean;
+  /** Standaardgerecht waarvan dit gezin een eigen versie heeft. */
+  aangepast: boolean;
   /** Adres van de foto, of null: dan tonen we de emoji. */
   foto: string | null;
   favoriet: boolean;

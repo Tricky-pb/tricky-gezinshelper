@@ -1,4 +1,4 @@
-// Leest het formulier van een eigen gerecht en controleert het. Pure functie, met tests.
+// Leest het formulier van een gerecht en controleert het. Pure functie, met tests.
 import { isSoort, SOORTEN, type Soort } from "./gerecht";
 
 export type GerechtInvoer = {

@@ -9,15 +9,20 @@ type Supabase = Awaited<ReturnType<typeof createClient>>;
 const VELDEN =
   "id, gezin_id, naam, soort, emoji, foto_path, bereidingstijd_min, glutenvrij, glutenvrij_alternatief, ingredienten, stappen, bron, updated_at" as const;
 
+const VERSIE =
+  "gerecht_id, naam, soort, emoji, bereidingstijd_min, glutenvrij, glutenvrij_alternatief, ingredienten, stappen, bron, updated_at" as const;
+
 type Rij = Omit<Tables<"gerechten">, "created_at">;
 
 async function maakGerechten(supabase: Supabase, gezinId: string, rijen: Rij[]): Promise<Gerecht[]> {
-  const { data: voorkeuren, error } = await supabase
-    .from("gerecht_voorkeuren")
-    .select("gerecht_id, favoriet, frequentie, foto_path")
-    .eq("gezin_id", gezinId);
-  if (error) throw error;
-  const perGerecht = new Map(voorkeuren.map((v) => [v.gerecht_id, v]));
+  const [{ data: voorkeuren, error }, { data: aanpassingen, error: fout }] = await Promise.all([
+    supabase.from("gerecht_voorkeuren").select("gerecht_id, favoriet, frequentie, foto_path").eq("gezin_id", gezinId),
+    supabase.from("gerecht_aanpassingen").select(VERSIE).eq("gezin_id", gezinId),
+  ]);
+  if (error ?? fout) throw error ?? fout;
+  /** De eigen versie van een standaardgerecht gaat overal voor op het origineel. */
+  const versies = new Map((aanpassingen ?? []).map(({ gerecht_id, ...versie }) => [gerecht_id, versie]));
+  const perGerecht = new Map((voorkeuren ?? []).map((v) => [v.gerecht_id, v]));
   /** Pad in Storage: van een eigen gerecht, of de foto die het gezin bij een standaardgerecht zette. */
   const eigenFoto = (r: Rij) => (r.gezin_id ? r.foto_path : (perGerecht.get(r.id)?.foto_path ?? null));
   // Die foto's zijn privé: maak links die een uur werken.
@@ -28,7 +33,7 @@ async function maakGerechten(supabase: Supabase, gezinId: string, rijen: Rij[]):
     data?.forEach((l) => l.path && l.signedUrl && links.set(l.path, l.signedUrl));
   }
   return rijen.map((rij) => {
-    const { gezin_id, foto_path, soort, updated_at, ...rest } = rij;
+    const { gezin_id, foto_path, soort, updated_at, ...rest } = { ...rij, ...versies.get(rij.id) };
     const eigen = eigenFoto(rij);
     const v = perGerecht.get(rest.id);
     return {
@@ -36,6 +41,7 @@ async function maakGerechten(supabase: Supabase, gezinId: string, rijen: Rij[]):
       soort: isSoort(soort) ? soort : "veg",
       gewijzigd: updated_at,
       eigen: gezin_id !== null,
+      aangepast: versies.has(rest.id),
       foto: (eigen && links.get(eigen)) || (gezin_id ? null : foto_path),
       favoriet: v?.favoriet ?? false,
       frequentie: isFrequentie(v?.frequentie) ? v.frequentie : "m",
