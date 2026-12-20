@@ -10,14 +10,14 @@ export type SportOpDag = SportPlan & { naam: string; klaar: boolean };
 export const MAX_DOEL = 14;
 
 /**
- * De rijen met ringen: eerst de ouders (met account), dan de kinderen (zonder). Hoogstens drie op een rij,
- * en gelijk verdeeld: vier wordt 2 + 2, nooit 3 + 1.
+ * De rijen met ringen: hoogstens drie op een rij en gelijk verdeeld op aantal. Vier wordt 2 + 2, vijf 3 + 2,
+ * nooit 3 + 1. Wie een account heeft (de ouders) komt eerst.
  */
 export function ringRijen<L extends { account: boolean }>(leden: L[]): L[][] {
-  return [leden.filter((l) => l.account), leden.filter((l) => !l.account)].flatMap((groep) => {
-    const rijen = Math.ceil(groep.length / 3);
-    return Array.from({ length: rijen }, (_, i) => groep.slice(Math.ceil((i * groep.length) / rijen), Math.ceil(((i + 1) * groep.length) / rijen)));
-  });
+  const opVolgorde = [...leden.filter((l) => l.account), ...leden.filter((l) => !l.account)];
+  const n = opVolgorde.length;
+  const rijen = Math.ceil(n / 3);
+  return Array.from({ length: rijen }, (_, i) => opVolgorde.slice(Math.ceil((i * n) / rijen), Math.ceil(((i + 1) * n) / rijen)));
 }
 
 /** Hoe vaak iemand deze week gesport heeft. Elke sport op elke dag telt één keer. */

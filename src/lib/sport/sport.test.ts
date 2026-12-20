@@ -27,13 +27,13 @@ describe("geplande sport", () => {
     expect(uit.map((s) => [s.datum.slice(8), s.naam, s.lidId, s.klaar])).toEqual([["20", "Dansen", "b", true], ["22", "Judo", "a", true], ["22", "Judo", "b", false], ["22", "Dansen", "b", false]]);
   });
 
-  it("zet ouders boven kinderen, en nooit 3 + 1", () => {
+  it("verdeelt de ringen gelijk over de rijen, ouders eerst", () => {
     const rijen = (patroon: string) => ringRijen([...patroon].map((x, i) => ({ i, account: x === "o" }))).map((r) => r.map((l) => l.i));
     expect(rijen("ookk")).toEqual([[0, 1], [2, 3]]);
     expect(rijen("koko")).toEqual([[1, 3], [0, 2]]);
-    expect(rijen("okkkk")).toEqual([[0], [1, 2], [3, 4]]);
-    expect(rijen("ookkkkk")).toEqual([[0, 1], [2, 3, 4], [5, 6]]);
-    expect(rijen("ooo")).toEqual([[0, 1, 2]]);
+    for (const vier of ["oook", "okkk", "oooo", "kkkk"]) expect(rijen(vier)).toEqual([[0, 1], [2, 3]]);
+    const aantallen = [1, 2, 3, 5, 6, 7, 8].map((n) => rijen("o".repeat(n)).map((r) => r.length));
+    expect(aantallen).toEqual([[1], [2], [3], [3, 2], [3, 3], [3, 2, 2], [3, 3, 2]]);
   });
 
   it("geeft een bolletje per gezinslid", () => {

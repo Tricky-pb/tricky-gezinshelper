@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Welke versie er draait, zodat een open app merkt dat er een nieuwe is (src/components/NieuweVersie.tsx).
+  env: { VERSIE: process.env.VERCEL_GIT_COMMIT_SHA ?? "lokaal" },
   cacheComponents: true,
   partialPrefetching: true,
   // Bij een weggevallen verbinding wachten navigaties en Server Actions, en gaan ze daarna vanzelf door.

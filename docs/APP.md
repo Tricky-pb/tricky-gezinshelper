@@ -71,6 +71,7 @@ Komt er niets of `null`, dan heeft de demo in die browser niets bewaard.
 
 - De app openen zonder verbinding toont `public/offline.html` ("Geen internet", knop Probeer opnieuw) via de service worker `public/sw.js`. Zodra er verbinding is, laadt de app vanzelf. De service worker bewaart bewust geen pagina's of gegevens van het gezin, want die zouden ongemerkt verouderen. Verhoog de versie in `sw.js` als `offline.html` verandert.
 - Valt de verbinding weg terwijl de app open is, dan blijft het scherm staan met bovenaan een melding dat het verouderd kan zijn (`src/components/Verbinding.tsx`). Afvinken en toevoegen wachten en gaan vanzelf door zodra er weer verbinding is, zolang de app open blijft (`experimental.useOffline` van Next.js). Een foto bewaren kan niet zonder internet.
+- Nieuwe versie: een open app vergelijkt bij het openen, terugkomen of wisselen van scherm (hoogstens één keer per minuut) haar versie met `/versie` en herlaadt als er een nieuwe online staat. Niet terwijl iemand iets invult. Code: `src/components/NieuweVersie.tsx`.
 - De service worker werkt alleen in de productieversie, niet met `pnpm dev`.
 
 ### Importeren van een link
@@ -250,7 +251,7 @@ Taken (`takenTekst`), alleen de dagen met taken: titel `_✅ Taken · 14 – 20 
 ## Sport en streak
 
 - Elk gezinslid heeft een weekdoel (aantal keer sporten). In de demo: Patriek 0, Ineke 0, Laurie 3, Leni 3. Een doel 0 telt niet mee.
-- Scherm `/sport` (code: `src/lib/sport`, met tests): een ring per gezinslid (gedaan tegenover weekdoel), boven de ouders (leden met een account) en daaronder de kinderen (zonder account), ook op Vandaag; hoogstens drie op een rij en gelijk verdeeld (`ringRijen`). Tik op een ring om voor die persoon af te vinken. Kies de dag (deze week, niet in de toekomst) en tik op de sporten. Elke sport op elke dag telt één keer. Met "Sporten aanpassen" voeg je er toe of haal je er weg; wat al gelogd is, blijft tellen.
+- Scherm `/sport` (code: `src/lib/sport`, met tests): een ring per gezinslid (gedaan tegenover weekdoel), ook op Vandaag. Hoogstens drie op een rij en gelijk verdeeld op aantal (`ringRijen`): 4 = 2 + 2, 5 = 3 + 2. Leden met een account (de ouders) komen eerst. Tik op een ring om voor die persoon af te vinken. Kies de dag (deze week, niet in de toekomst) en tik op de sporten. Elke sport op elke dag telt één keer. Met "Sporten aanpassen" voeg je er toe of haal je er weg; wat al gelogd is, blijft tellen.
 - Elk gezinslid met een account mag voor iedereen plannen en afvinken, ook voor kinderen zonder account.
 - Plannen: kies een gezinslid, een dag van deze of volgende week en tik op de sport. Met "Ook voor" plan je in één keer voor meer gezinsleden. Voor een dag die nog komt is het altijd plannen; vandaag kies je tussen "Al gedaan" en "Nog plannen"; een voorbije dag kan je alleen afvinken.
 - Geplande sport telt pas mee voor de ring, het weekdoel en de streak als ze afgevinkt is. Afvinken kan op Sport (onder "Gepland op …" of door op de sport te tikken) en voor vandaag ook op Vandaag. Een geplande sport weghalen laat een vinkje staan.
