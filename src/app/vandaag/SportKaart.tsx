@@ -12,7 +12,7 @@ export function SportKaart({ leden, logs, streak }: { leden: SportLid[]; logs: S
       <h2 className="text-lg font-extrabold">Sport deze week</h2>
       <Link href="/sport" className="flex flex-col gap-3 rounded-3xl border border-line bg-card p-4">
         {ringRijen(leden).map((rij) => (
-          <span key={rij[0].id} className="flex justify-center gap-6">
+          <span key={rij[0].id} className="flex justify-evenly gap-2">
             {rij.map((l) => (
               <RingBeeld key={l.id} naam={l.naam} kleur={l.kleur} gedaan={gedaan(logs, l.id)} doel={l.doel} />
             ))}

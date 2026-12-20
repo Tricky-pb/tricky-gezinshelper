@@ -12,7 +12,7 @@ function ververs() {
   revalidatePath("/", "layout");
 }
 
-async function zetVoorkeur(gerechtId: string, waarde: { favoriet: boolean } | { frequentie: Frequentie } | { foto_path: string }): Promise<Uitslag> {
+async function zetVoorkeur(gerechtId: string, waarde: { favoriet: boolean } | { frequentie: Frequentie } | { foto_path: string } | { verborgen: boolean }): Promise<Uitslag> {
   const { supabase, gezin } = await eisGezin();
   const sleutel = { gezin_id: gezin.id, gerecht_id: String(gerechtId) };
   // Geen gewone upsert: die wil ook gezin_id en gerecht_id aanpassen, en dat mag niet (kolomrechten).
@@ -118,7 +118,18 @@ export async function terugNaarOrigineel(id: string): Promise<{ fout: string }> 
   redirect(`/gerechten/${encodeURIComponent(String(id))}`);
 }
 
-/** Wist een eigen gerecht met zijn foto. */
+/** Verwijdert een gerecht voor dit gezin. Het blijft bewaard, zodat het menu klopt en je het kan terugzetten. */
+export async function gerechtVerwijderen(id: string): Promise<{ fout: string }> {
+  const { ok } = await zetVoorkeur(id, { verborgen: true });
+  if (!ok) return { fout: "Verwijderen lukte niet. Probeer het opnieuw." };
+  redirect("/gerechten");
+}
+
+export async function gerechtTerugzetten(id: string): Promise<Uitslag> {
+  return zetVoorkeur(id, { verborgen: false });
+}
+
+/** Wist een eigen gerecht voorgoed, met zijn foto. */
 export async function gerechtWissen(id: string): Promise<{ fout: string }> {
   const { supabase, gezin } = await eisGezin();
   const { data, error } = await supabase
@@ -131,5 +142,5 @@ export async function gerechtWissen(id: string): Promise<{ fout: string }> {
   if (error || !data) return { fout: "Verwijderen lukte niet. Probeer het opnieuw." };
   if (data.foto_path) await supabase.storage.from(BUCKET).remove([data.foto_path]);
   ververs();
-  redirect("/gerechten");
+  redirect("/gerechten/verwijderd");
 }

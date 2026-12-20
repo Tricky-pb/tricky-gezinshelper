@@ -16,7 +16,7 @@ type Rij = Omit<Tables<"gerechten">, "created_at">;
 
 async function maakGerechten(supabase: Supabase, gezinId: string, rijen: Rij[]): Promise<Gerecht[]> {
   const [{ data: voorkeuren, error }, { data: aanpassingen, error: fout }] = await Promise.all([
-    supabase.from("gerecht_voorkeuren").select("gerecht_id, favoriet, frequentie, foto_path").eq("gezin_id", gezinId),
+    supabase.from("gerecht_voorkeuren").select("gerecht_id, favoriet, frequentie, foto_path, verborgen").eq("gezin_id", gezinId),
     supabase.from("gerecht_aanpassingen").select(VERSIE).eq("gezin_id", gezinId),
   ]);
   if (error ?? fout) throw error ?? fout;
@@ -44,12 +44,13 @@ async function maakGerechten(supabase: Supabase, gezinId: string, rijen: Rij[]):
       aangepast: versies.has(rest.id),
       foto: (eigen && links.get(eigen)) || (gezin_id ? null : foto_path),
       favoriet: v?.favoriet ?? false,
+      verborgen: v?.verborgen ?? false,
       frequentie: isFrequentie(v?.frequentie) ? v.frequentie : "m",
     };
   });
 }
 
-/** Alle gerechten die het gezin ziet (standaard en eigen), op naam. */
+/** Alle gerechten van het gezin (standaard en eigen), op naam. Ook de verwijderde (`verborgen`): die kunnen nog op het menu staan. */
 export async function getGerechten(supabase: Supabase, gezinId: string): Promise<Gerecht[]> {
   const { data, error } = await supabase.from("gerechten").select(VELDEN).order("naam");
   if (error) throw error;

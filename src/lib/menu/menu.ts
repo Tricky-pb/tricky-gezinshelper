@@ -16,7 +16,7 @@ export function leesAantallen(json: unknown): Aantallen {
   return { vis: getal(bron.vis), veg: getal(bron.veg), kip: getal(bron.kip), vlees: getal(bron.vlees) };
 }
 
-export type Kandidaat = Pick<Gerecht, "id" | "soort" | "glutenvrij" | "glutenvrij_alternatief" | "frequentie">;
+export type Kandidaat = Pick<Gerecht, "id" | "soort" | "glutenvrij" | "glutenvrij_alternatief" | "frequentie" | "verborgen">;
 export type MenuKeuze = { soort: Soort; gerecht_id: string | null; glutenvrij_aangepast: boolean };
 export type MenuDag = MenuKeuze & { datum: string };
 
@@ -25,14 +25,14 @@ export function moetAangepast(glutenvrij: boolean, g: Pick<Kandidaat, "glutenvri
   return glutenvrij && !g.glutenvrij && !!g.glutenvrij_alternatief;
 }
 
-/** Kiest een gerecht van een soort, gewogen naar frequentie. Geen kandidaat: null. */
+/** Kiest een gerecht van een soort, gewogen naar frequentie; nooit een verwijderd gerecht. Geen kandidaat: null. */
 export function kiesGerecht<K extends Kandidaat>(
   gerechten: K[],
   soort: Soort,
   opties: { gebruikt?: ReadonlySet<string>; glutenvrij: boolean; random: Random },
 ): K | null {
   const kandidaten = gerechten.filter(
-    (g) => g.soort === soort && !opties.gebruikt?.has(g.id) && (!opties.glutenvrij || kanGlutenvrij(g)),
+    (g) => !g.verborgen && g.soort === soort && !opties.gebruikt?.has(g.id) && (!opties.glutenvrij || kanGlutenvrij(g)),
   );
   let rest = opties.random() * kandidaten.reduce((som, g) => som + FREQUENTIES[g.frequentie].gewicht, 0);
   for (const g of kandidaten) {

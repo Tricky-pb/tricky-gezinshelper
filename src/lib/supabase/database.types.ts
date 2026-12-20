@@ -199,6 +199,7 @@ export type Database = {
           gerecht_id: string
           gezin_id: string
           updated_at: string
+          verborgen: boolean
         }
         ComputedFields: never
         Insert: {
@@ -209,6 +210,7 @@ export type Database = {
           gerecht_id: string
           gezin_id: string
           updated_at?: string
+          verborgen?: boolean
         }
         Update: {
           created_at?: string
@@ -218,6 +220,7 @@ export type Database = {
           gerecht_id?: string
           gezin_id?: string
           updated_at?: string
+          verborgen?: boolean
         }
         Relationships: [
           {

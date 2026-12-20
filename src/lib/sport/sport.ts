@@ -10,13 +10,13 @@ export type SportOpDag = SportPlan & { naam: string; klaar: boolean };
 export const MAX_DOEL = 14;
 
 /**
- * De rijen met ringen: hoogstens drie op een rij en gelijk verdeeld op aantal. Vier wordt 2 + 2, vijf 3 + 2,
- * nooit 3 + 1. Wie een account heeft (de ouders) komt eerst.
+ * De rijen met ringen: hoogstens `max` op een rij en gelijk verdeeld op aantal. Vier staan naast elkaar,
+ * vijf wordt 3 + 2, zes 3 + 3. Wie een account heeft (de ouders) komt eerst.
  */
-export function ringRijen<L extends { account: boolean }>(leden: L[]): L[][] {
+export function ringRijen<L extends { account: boolean }>(leden: L[], max = 4): L[][] {
   const opVolgorde = [...leden.filter((l) => l.account), ...leden.filter((l) => !l.account)];
   const n = opVolgorde.length;
-  const rijen = Math.ceil(n / 3);
+  const rijen = Math.ceil(n / max);
   return Array.from({ length: rijen }, (_, i) => opVolgorde.slice(Math.ceil((i * n) / rijen), Math.ceil(((i + 1) * n) / rijen)));
 }
 

@@ -235,7 +235,7 @@ export function Weekmenu({ dagen: opgeslagen, gerechten, glutenvrij }: Props) {
         )}
         {dag && kiezen && (
           <GerechtenFilter
-            gerechten={gerechten}
+            gerechten={gerechten.filter((x) => !x.verborgen)}
             glutenvrij={glutenvrij}
             beginSoort={dag.soort}
             actie={(g) => (

@@ -5,9 +5,10 @@ import Image from "next/image";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { Sheet } from "@/components/Sheet";
-import { gerechtOpslaan, gerechtWissen, terugNaarOrigineel } from "@/lib/gerechten/acties";
+import { gerechtOpslaan, terugNaarOrigineel } from "@/lib/gerechten/acties";
 import { bewaarFoto } from "@/lib/gerechten/foto";
 import { SOORTEN, SOORT_LIJST, type Gerecht } from "@/lib/gerechten/gerecht";
+import { VerwijderKnop } from "./VerwijderKnop";
 
 const veld = "mt-1 w-full rounded-2xl border border-line bg-bg px-4 py-3 text-base";
 
@@ -33,7 +34,7 @@ function Formulier({ gezinId, gerecht, begin }: Props) {
   const [glutenvrij, setGlutenvrij] = useState(gerecht?.glutenvrij ?? false);
   const [nieuweFoto, setNieuweFoto] = useState<Foto | null>(begin?.foto ?? null);
   const [fotoWeg, setFotoWeg] = useState(false);
-  const [wissen, setWissen] = useState(false);
+  const [terug, setTerug] = useState(false);
   /** Gedeeld met andere gezinnen: jullie bewaren een eigen versie. */
   const standaard = !!gerecht && !gerecht.eigen;
   const toon = nieuweFoto?.url ?? (fotoWeg ? null : gerecht?.foto);
@@ -157,39 +158,32 @@ function Formulier({ gezinId, gerecht, begin }: Props) {
         {bezig ? "Bezig…" : "Opslaan"}
       </Button>
 
-      {gerecht && (!standaard || gerecht.aangepast) && (
+      {gerecht?.aangepast && (
         <>
-          <Button variant="tekst" className="text-danger" onClick={() => setWissen(true)}>
-            {standaard ? "Terug naar origineel" : "Gerecht verwijderen"}
+          <Button variant="tekst" className="text-danger" onClick={() => setTerug(true)}>
+            Terug naar origineel
           </Button>
-          <Sheet open={wissen} titel={standaard ? "Terug naar origineel?" : "Gerecht verwijderen?"} onSluit={() => setWissen(false)}>
-            <p>
-              {standaard ? (
-                <>Jullie wijzigingen aan het recept verdwijnen voor het hele gezin. Een eigen foto blijft staan. Dit kan je niet ongedaan maken.</>
-              ) : (
-                <>
-                  <strong>{gerecht.naam}</strong> verdwijnt voor het hele gezin. Dit kan je niet ongedaan maken.
-                </>
-              )}
-            </p>
+          <Sheet open={terug} titel="Terug naar origineel?" onSluit={() => setTerug(false)}>
+            <p>Jullie wijzigingen aan het recept verdwijnen voor het hele gezin. Een eigen foto blijft staan. Dit kan je niet ongedaan maken.</p>
             <Button
               disabled={bezig}
               className="mt-5 w-full"
               onClick={() =>
                 start(async () => {
-                  const uit = await (standaard ? terugNaarOrigineel : gerechtWissen)(gerecht.id);
+                  const uit = await terugNaarOrigineel(gerecht.id);
                   if (uit?.fout) {
-                    setWissen(false);
+                    setTerug(false);
                     setFout(uit.fout);
                   }
                 })
               }
             >
-              {bezig ? "Bezig…" : standaard ? "Ja, terug naar origineel" : "Ja, verwijderen"}
+              {bezig ? "Bezig…" : "Ja, terug naar origineel"}
             </Button>
           </Sheet>
         </>
       )}
+      {gerecht && !gerecht.verborgen && <VerwijderKnop id={gerecht.id} naam={gerecht.naam} />}
     </form>
   );
 }

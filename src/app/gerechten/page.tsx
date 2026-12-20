@@ -11,7 +11,18 @@ export const metadata: Metadata = { title: "Gerechten · Tricky Gezinshelper" };
 
 async function Inhoud() {
   const { supabase, gezin } = await eisGezin();
-  return <Gerechtenboek gerechten={await getGerechten(supabase, gezin.id)} glutenvrij={gezin.glutenvrij} />;
+  const gerechten = await getGerechten(supabase, gezin.id);
+  const weg = gerechten.filter((g) => g.verborgen).length;
+  return (
+    <>
+      <Gerechtenboek gerechten={gerechten.filter((g) => !g.verborgen)} glutenvrij={gezin.glutenvrij} />
+      {weg > 0 && (
+        <Link href="/gerechten/verwijderd" className={knopKlasse("rand")}>
+          🗑️ Verwijderde gerechten ({weg})
+        </Link>
+      )}
+    </>
+  );
 }
 
 export default function GerechtenPage() {

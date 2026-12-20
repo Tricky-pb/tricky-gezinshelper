@@ -55,7 +55,7 @@ export async function kiesVoorDag(datum: string, gerechtId: string): Promise<Men
   if (!isDatum(datum)) return MISLUKT;
   const { supabase, gezin } = await eisGezin();
   const g = await getGerecht(supabase, gezin.id, String(gerechtId));
-  if (!g) return { fout: "Dit gerecht bestaat niet meer." };
+  if (!g || g.verborgen) return { fout: "Dit gerecht bestaat niet meer." };
   const { error } = await supabase
     .from("weekmenu")
     .update({ gerecht_id: g.id, soort: g.soort, glutenvrij_aangepast: moetAangepast(gezin.glutenvrij, g), op_winkellijst: true })

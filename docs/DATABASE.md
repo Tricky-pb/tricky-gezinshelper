@@ -126,8 +126,9 @@ Storage-bucket `gerechten` (migratie `20261219064500_gerechten_fotos.sql`, stap 
 | `favoriet` | boolean, default false | |
 | `frequentie` | text, check in (`2w`, `m`, `s`), default `m` | Elke 2 weken, maandelijks, sporadisch (gewicht 6, 3, 1 in het algoritme) |
 | `foto_path` | text, nullable | Eigen foto van dit gezin bij een standaardgerecht: pad in bucket `gerechten`, altijd onder `<gezin_id>/` (check). Leeg = de standaardfoto. Migratie `20261219120000_gerecht_foto_per_gezin.sql` (stap 6.2) |
+| `verborgen` | boolean, default false | Verwijderd door dit gezin, ook voor standaardgerechten. Terug te zetten. Migratie `20261220210000_gerechten_verbergen.sql` (stap 6.12) |
 
-PK `(gezin_id, gerecht_id)`. Geen rij betekent: geen favoriet, maandelijks. RLS: alleen het eigen gezin, en alleen voor gerechten die dat gezin kan zien.
+PK `(gezin_id, gerecht_id)`. Geen rij betekent: geen favoriet, maandelijks, niet verborgen. RLS: alleen het eigen gezin, en alleen voor gerechten die dat gezin kan zien.
 
 ### `gerecht_aanpassingen`
 
