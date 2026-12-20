@@ -92,6 +92,7 @@ tricky-gezinshelper/
 | `gezinsleden` | Naam, kleur, rol (beheerder of lid), gekoppelde login (optioneel) en sportdoel |
 | `gerechten` | Standaardgerechten (voor iedereen) en eigen gerechten (per gezin), met ingrediënten en stappen |
 | `gerecht_voorkeuren` | Per gezin: favoriet en hoe vaak een gerecht mag terugkomen |
+| `gerecht_aanpassingen` | Per gezin: de eigen versie van een standaardgerecht |
 | `weekmenu` | Gerecht per dag, vastgezet of niet, op de winkellijst of niet |
 | `winkellijst_items` | Wat al in huis is, en extra items die je zelf toevoegt |
 | `taken`, `taak_sjablonen` | Klusjes per gezinslid, en de vaste lijst om snel te kiezen |
@@ -210,6 +211,7 @@ Doel: het gezin motiveert elkaar met weekdoelen, een vlam-streak en een beloning
 - [x] **6.5** Sport vooraf plannen, op vraag van Tricky (19/12/2026), zoals in de demo: per dag van deze en volgende week, voor één of meer gezinsleden, ook kinderen zonder account. Geplande sport van vandaag staat op Vandaag en in het WhatsApp-bericht; afvinken telt mee voor de ring en de streak. *Klaar op 19/12/2026.*
 - [x] **6.6** Alles in de weekplanning, op vraag van Tricky (19/12/2026): per dag ook de sport en het gerecht, met afvinken, en hetzelfde in het WhatsApp-bericht van de week. *Klaar op 19/12/2026.*
 - [x] **6.7** Een gehaalde week telt meteen mee in de streak, op vraag van Tricky (20/12/2026): zodra iedereen zijn weekdoel haalt, ook midden in de week. Te zien op Sport, Vandaag en in het WhatsApp-bericht. *Klaar op 19/12/2026.*
+- [x] **6.8** Elk gerecht aanpassen, op vraag van Tricky (20/12/2026): ook de standaardgerechten, met een eigen versie per gezin en "Terug naar origineel". *Klaar op 19/12/2026.*
 
 ## Fase 7: testers en lancering
 

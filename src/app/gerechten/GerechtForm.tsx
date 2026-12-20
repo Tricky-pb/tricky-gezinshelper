@@ -1,11 +1,11 @@
 "use client";
-// Formulier voor een eigen gerecht: nieuw of aanpassen.
+// Formulier voor een gerecht: nieuw of aanpassen, ook een standaardgerecht.
 import { useEffect, useState, useTransition, type SubmitEvent } from "react";
 import Image from "next/image";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { Sheet } from "@/components/Sheet";
-import { gerechtOpslaan, gerechtWissen } from "@/lib/gerechten/acties";
+import { gerechtOpslaan, gerechtWissen, terugNaarOrigineel } from "@/lib/gerechten/acties";
 import { bewaarFoto } from "@/lib/gerechten/foto";
 import { SOORTEN, SOORT_LIJST, type Gerecht } from "@/lib/gerechten/gerecht";
 
@@ -34,6 +34,8 @@ function Formulier({ gezinId, gerecht, begin }: Props) {
   const [nieuweFoto, setNieuweFoto] = useState<Foto | null>(begin?.foto ?? null);
   const [fotoWeg, setFotoWeg] = useState(false);
   const [wissen, setWissen] = useState(false);
+  /** Gedeeld met andere gezinnen: jullie bewaren een eigen versie. */
+  const standaard = !!gerecht && !gerecht.eigen;
   const toon = nieuweFoto?.url ?? (fotoWeg ? null : gerecht?.foto);
 
   useEffect(() => () => void (nieuweFoto && URL.revokeObjectURL(nieuweFoto.url)), [nieuweFoto]);
@@ -57,7 +59,7 @@ function Formulier({ gezinId, gerecht, begin }: Props) {
   return (
     <form onSubmit={opslaan} className="flex flex-col gap-5">
       <input type="hidden" name="id" value={gerecht?.id ?? ""} />
-      <input type="hidden" name="bron" value={gerecht?.bron ?? begin?.bron ?? ""} />
+      {standaard && !gerecht.aangepast && <p className="text-muted">Wat je hier verandert, geldt alleen voor jullie gezin.</p>}
       <Card className="flex flex-col gap-4">
         <label className="font-bold">
           Naam
@@ -103,15 +105,15 @@ function Formulier({ gezinId, gerecht, begin }: Props) {
                 }}
               />
             </label>
-            {toon && (
+            {(standaard ? nieuweFoto : toon) && (
               <Button
                 variant="tekst"
                 onClick={() => {
                   setNieuweFoto(null);
-                  setFotoWeg(true);
+                  setFotoWeg(!standaard);
                 }}
               >
-                Foto weg
+                {standaard ? "Toch niet" : "Foto weg"}
               </Button>
             )}
           </div>
@@ -126,6 +128,10 @@ function Formulier({ gezinId, gerecht, begin }: Props) {
         <label className="font-bold">
           Bereiding <span className="font-normal text-muted">(één stap per lijn)</span>
           <textarea name="stappen" rows={7} defaultValue={(gerecht ?? begin)?.stappen.join("\n")} className={veld} />
+        </label>
+        <label className="font-bold">
+          Bron <span className="font-normal text-muted">(mag leeg)</span>
+          <input name="bron" maxLength={100} placeholder="bv. het kookboek van oma" defaultValue={gerecht?.bron ?? begin?.bron ?? ""} className={veld} />
         </label>
       </Card>
 
@@ -151,21 +157,27 @@ function Formulier({ gezinId, gerecht, begin }: Props) {
         {bezig ? "Bezig…" : "Opslaan"}
       </Button>
 
-      {gerecht && (
+      {gerecht && (!standaard || gerecht.aangepast) && (
         <>
           <Button variant="tekst" className="text-danger" onClick={() => setWissen(true)}>
-            Gerecht verwijderen
+            {standaard ? "Terug naar origineel" : "Gerecht verwijderen"}
           </Button>
-          <Sheet open={wissen} titel="Gerecht verwijderen?" onSluit={() => setWissen(false)}>
+          <Sheet open={wissen} titel={standaard ? "Terug naar origineel?" : "Gerecht verwijderen?"} onSluit={() => setWissen(false)}>
             <p>
-              <strong>{gerecht.naam}</strong> verdwijnt voor het hele gezin. Dit kan je niet ongedaan maken.
+              {standaard ? (
+                <>Jullie wijzigingen aan het recept verdwijnen voor het hele gezin. Een eigen foto blijft staan. Dit kan je niet ongedaan maken.</>
+              ) : (
+                <>
+                  <strong>{gerecht.naam}</strong> verdwijnt voor het hele gezin. Dit kan je niet ongedaan maken.
+                </>
+              )}
             </p>
             <Button
               disabled={bezig}
               className="mt-5 w-full"
               onClick={() =>
                 start(async () => {
-                  const uit = await gerechtWissen(gerecht.id);
+                  const uit = await (standaard ? terugNaarOrigineel : gerechtWissen)(gerecht.id);
                   if (uit?.fout) {
                     setWissen(false);
                     setFout(uit.fout);
@@ -173,7 +185,7 @@ function Formulier({ gezinId, gerecht, begin }: Props) {
                 })
               }
             >
-              {bezig ? "Bezig…" : "Ja, verwijderen"}
+              {bezig ? "Bezig…" : standaard ? "Ja, terug naar origineel" : "Ja, verwijderen"}
             </Button>
           </Sheet>
         </>

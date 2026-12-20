@@ -12,7 +12,7 @@ async function Inhoud({ params }: { params: PageProps<"/gerechten/[id]/aanpassen
   const { id } = await params;
   const { supabase, gezin } = await eisGezin();
   const gerecht = await getGerecht(supabase, gezin.id, decodeURIComponent(id));
-  if (!gerecht?.eigen) notFound();
+  if (!gerecht) notFound();
   return (
     <>
       <Kop titel="Aanpassen" terug={{ href: `/gerechten/${gerecht.id}`, naam: "Recept" }} />

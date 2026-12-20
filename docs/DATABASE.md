@@ -6,7 +6,7 @@ Eén Supabase-project ("tricky-gezinshelper", regio West EU, Ierland, eu-west-1)
 
 ```
 auth.users ──► gezinsleden ◄── gezinnen ──┬── weekmenu ──► gerechten (standaard of eigen)
- (login)      (naam, kleur)   (instellingen)├── gerecht_voorkeuren
+ (login)      (naam, kleur)   (instellingen)├── gerecht_voorkeuren, gerecht_aanpassingen
                                            ├── winkellijst_items
                                            ├── taken, taak_sjablonen
                                            ├── activiteiten
@@ -128,6 +128,19 @@ Storage-bucket `gerechten` (migratie `20261219064500_gerechten_fotos.sql`, stap 
 | `foto_path` | text, nullable | Eigen foto van dit gezin bij een standaardgerecht: pad in bucket `gerechten`, altijd onder `<gezin_id>/` (check). Leeg = de standaardfoto. Migratie `20261219120000_gerecht_foto_per_gezin.sql` (stap 6.2) |
 
 PK `(gezin_id, gerecht_id)`. Geen rij betekent: geen favoriet, maandelijks. RLS: alleen het eigen gezin, en alleen voor gerechten die dat gezin kan zien.
+
+### `gerecht_aanpassingen`
+
+Migratie: `supabase/migrations/20261220200000_gerecht_aanpassingen.sql` (stap 6.8). De eigen versie van een gezin van een **standaardgerecht**. Geen rij = het origineel. Eigen gerechten (`c_…`) worden rechtstreeks in `gerechten` aangepast.
+
+| Kolom | Type | Uitleg |
+| --- | --- | --- |
+| `gezin_id` | uuid | |
+| `gerecht_id` | text, FK → `gerechten.id` on delete cascade | Alleen een standaardgerecht (RLS) |
+| `naam`, `soort`, `emoji`, `bereidingstijd_min`, `glutenvrij`, `glutenvrij_alternatief`, `ingredienten`, `stappen`, `bron` | zoals in `gerechten` | Altijd de volledige versie, niet alleen wat verschilt |
+| `created_at`, `updated_at` | timestamptz | |
+
+PK `(gezin_id, gerecht_id)`. RLS: alleen het eigen gezin. De foto staat in `gerecht_voorkeuren.foto_path`. Samenvoegen gebeurt op één plaats: `src/lib/gerechten/server.ts`.
 
 ### `weekmenu`
 
