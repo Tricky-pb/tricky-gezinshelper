@@ -1,6 +1,6 @@
 // Weekdoelen en de streak (docs/APP.md). Pure functies, met tests. Het afsluiten van een week doet de database.
 
-export type SportLid = { id: string; naam: string; kleur: number; doel: number; magDoel: boolean };
+export type SportLid = { id: string; naam: string; kleur: number; doel: number; magDoel: boolean; /** Heeft een eigen account. Zonder account = kind. */ account: boolean };
 export type Sport = { id: string; naam: string };
 export type SportLog = { lidId: string; sportId: string | null; datum: string };
 /** Vooraf gepland. Gedaan = er is ook een log van hetzelfde lid, dezelfde sport en dezelfde dag. */
@@ -8,6 +8,17 @@ export type SportPlan = { lidId: string; sportId: string; datum: string };
 export type SportOpDag = SportPlan & { naam: string; klaar: boolean };
 
 export const MAX_DOEL = 14;
+
+/**
+ * De rijen met ringen: eerst de ouders (met account), dan de kinderen (zonder). Hoogstens drie op een rij,
+ * en gelijk verdeeld: vier wordt 2 + 2, nooit 3 + 1.
+ */
+export function ringRijen<L extends { account: boolean }>(leden: L[]): L[][] {
+  return [leden.filter((l) => l.account), leden.filter((l) => !l.account)].flatMap((groep) => {
+    const rijen = Math.ceil(groep.length / 3);
+    return Array.from({ length: rijen }, (_, i) => groep.slice(Math.ceil((i * groep.length) / rijen), Math.ceil(((i + 1) * groep.length) / rijen)));
+  });
+}
 
 /** Hoe vaak iemand deze week gesport heeft. Elke sport op elke dag telt één keer. */
 export function gedaan(logs: SportLog[], lidId: string): number {

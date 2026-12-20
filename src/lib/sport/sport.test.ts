@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { dagBolletjes, gedaan, geplandOpDag, sportInPeriode, weekGehaald, weekTekst, type SportLid, type SportLog } from "./sport";
+import { ringRijen, dagBolletjes, gedaan, geplandOpDag, sportInPeriode, weekGehaald, weekTekst, type SportLid, type SportLog } from "./sport";
 
-const lid = (id: string, doel: number): SportLid => ({ id, naam: id.toUpperCase(), kleur: 0, doel, magDoel: true });
+const lid = (id: string, doel: number): SportLid => ({ id, naam: id.toUpperCase(), kleur: 0, doel, magDoel: true, account: true });
 const log = (lidId: string, n: number): SportLog[] => Array.from({ length: n }, (_, i) => ({ lidId, sportId: `s${i}`, datum: "2026-12-14" }));
 
 describe("geplande sport", () => {
@@ -25,6 +25,15 @@ describe("geplande sport", () => {
     const meer = [...logs, { lidId: "b", sportId: "s2", datum: "2026-12-20" }, { lidId: "b", sportId: null, datum: "2026-12-20" }];
     const uit = sportInPeriode(planning, meer, sporten, leden, "2026-12-20", D);
     expect(uit.map((s) => [s.datum.slice(8), s.naam, s.lidId, s.klaar])).toEqual([["20", "Dansen", "b", true], ["22", "Judo", "a", true], ["22", "Judo", "b", false], ["22", "Dansen", "b", false]]);
+  });
+
+  it("zet ouders boven kinderen, en nooit 3 + 1", () => {
+    const rijen = (patroon: string) => ringRijen([...patroon].map((x, i) => ({ i, account: x === "o" }))).map((r) => r.map((l) => l.i));
+    expect(rijen("ookk")).toEqual([[0, 1], [2, 3]]);
+    expect(rijen("koko")).toEqual([[1, 3], [0, 2]]);
+    expect(rijen("okkkk")).toEqual([[0], [1, 2], [3, 4]]);
+    expect(rijen("ookkkkk")).toEqual([[0, 1], [2, 3, 4], [5, 6]]);
+    expect(rijen("ooo")).toEqual([[0, 1, 2]]);
   });
 
   it("geeft een bolletje per gezinslid", () => {

@@ -15,7 +15,7 @@ export async function getSportLeden({ supabase, gezin, userId }: Context): Promi
   const beheerder = ik?.rol === "beheerder";
   return {
     ikId: ik?.id ?? null,
-    leden: data.map((l) => ({ id: l.id, naam: l.naam, kleur: l.kleur, doel: l.sport_doel, magDoel: beheerder || l.user_id === userId })),
+    leden: data.map((l) => ({ id: l.id, naam: l.naam, kleur: l.kleur, doel: l.sport_doel, magDoel: beheerder || l.user_id === userId, account: l.user_id !== null })),
   };
 }
 
